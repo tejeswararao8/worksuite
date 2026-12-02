@@ -60,7 +60,8 @@ public class SecurityConfig implements WebMvcConfigurer {
         "/api/v1/tenants/register",
         "/actuator/health",
         "/swagger-ui/**",
-        "/v3/api-docs/**"
+        "/v3/api-docs/**",
+        "/ws-chat/**"   // WebSocket handshake — JWT validated inside STOMP interceptor
     };
 
     // ─────────────────────────────────────────────
