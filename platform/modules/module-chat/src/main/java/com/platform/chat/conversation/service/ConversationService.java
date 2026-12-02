@@ -186,8 +186,9 @@ public class ConversationService {
         // For DIRECT, use the other user's name as conversation name
         String name = conv.getName();
         if (conv.getType() == ConversationType.DIRECT && otherUserId != null) {
+            final UUID otherId = otherUserId;
             name = memberInfos.stream()
-                .filter(m -> m.getUserId().equals(otherUserId))
+                .filter(m -> m.getUserId().equals(otherId))
                 .map(ChatDto.MemberInfo::getName)
                 .findFirst().orElse("Unknown");
         }

@@ -186,11 +186,7 @@
 <!--                <artifactId>spring-boot-starter-amqp</artifactId>-->
 <!--            </dependency>-->
 
-            <!-- MongoDB -->
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-data-mongodb</artifactId>
-            </dependency>
+            <!-- MongoDB: version managed by spring-boot-starter-parent -->
 
             <!-- Valkey / Redis (Spring Data Redis + Lettuce) -->
 <!--            <dependency>-->
