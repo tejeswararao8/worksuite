@@ -20,6 +20,7 @@
     "reports":      "Reports",
     "roles":        "Roles & Permissions",
     "audit":        "Audit Logs",
+    "chat":         "Chat",
     "logout":       "Logout"
   },
   "auth": {

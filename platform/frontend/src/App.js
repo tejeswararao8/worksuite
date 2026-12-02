@@ -28,6 +28,7 @@ import ReportsPage       from './pages/reports/ReportsPage';
 import RolesPage         from './pages/roles/RolesPage';
 import AuditPage         from './pages/audit/AuditPage';
 import ProfilePage       from './pages/profile/ProfilePage';
+import ChatPage          from './pages/chat/ChatPage';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 60000 } },
@@ -69,6 +70,7 @@ function AppRoutes() {
                 <Route path="/roles"        element={<RolesPage />} />
                 <Route path="/audit"        element={<AuditPage />} />
                 <Route path="/profile"      element={<ProfilePage />} />
+                <Route path="/chat"         element={<ChatPage />} />
                 <Route path="*"             element={<Navigate to={ROUTES.DASHBOARD} replace />} />
               </Routes>
             </AppLayout>

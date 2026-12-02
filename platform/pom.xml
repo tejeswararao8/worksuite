@@ -33,6 +33,7 @@
         <module>core/core-messaging</module>
         <module>core/core-search</module>
         <module>modules/module-hr</module>
+        <module>modules/module-chat</module>
         <module>app</module>
     </modules>
 
@@ -216,6 +217,11 @@
             <dependency>
                 <groupId>com.platform</groupId>
                 <artifactId>module-hr</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-chat</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

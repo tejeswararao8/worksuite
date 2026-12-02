@@ -17,6 +17,27 @@ spring:
   cache:
     type: redis
 
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/platform}
+      auto-index-creation: true
+
+  redis:
+    host: ${VALKEY_HOST:localhost}
+    port: ${VALKEY_PORT:6379}
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASS:guest}
+
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  access-key: ${MINIO_ACCESS_KEY:minioadmin}
+  secret-key: ${MINIO_SECRET_KEY:minioadmin}
+  bucket-name: ${MINIO_BUCKET:chat-files}
+
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
     port: ${MAIL_PORT:587}

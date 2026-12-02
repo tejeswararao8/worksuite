@@ -75,6 +75,12 @@
             <artifactId>module-hr</artifactId>
         </dependency>
 
+        <!-- Chat Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-chat</artifactId>
+        </dependency>
+
         <!-- PostgreSQL driver -->
         <dependency>
             <groupId>org.postgresql</groupId>

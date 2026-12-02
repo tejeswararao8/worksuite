@@ -207,6 +207,47 @@ export const companyApi = {
   update:  (id, data) => api.put(`/companies/${id}`, data),
 };
 
+// ─── Chat ────────────────────────────────────────────────────────────────────
+export const chatApi = {
+  // Conversations
+  getConversations:    ()              => api.get('/chat/conversations'),
+  createDirect:        (data)          => api.post('/chat/conversations/direct', data),
+  createGroup:         (data)          => api.post('/chat/conversations/group', data),
+  updateGroup:         (id, data)      => api.put(`/chat/conversations/${id}`, data),
+  addMembers:          (id, data)      => api.post(`/chat/conversations/${id}/members`, data),
+  removeMember:        (id, userId)    => api.delete(`/chat/conversations/${id}/members/${userId}`),
+  leaveGroup:          (id)            => api.post(`/chat/conversations/${id}/leave`),
+  markRead:            (id)            => api.post(`/chat/conversations/${id}/read`),
+
+  // Messages
+  getMessages:         (convId, p)     => api.get(`/chat/conversations/${convId}/messages`, { params: p }),
+  sendMessage:         (convId, data)  => api.post(`/chat/conversations/${convId}/messages`, data),
+  editMessage:         (msgId, data)   => api.put(`/chat/messages/${msgId}`, data),
+  deleteMessage:       (msgId, data)   => api.delete(`/chat/messages/${msgId}`, { data }),
+  pinMessage:          (msgId, data)   => api.post(`/chat/messages/${msgId}/pin`, data),
+  forwardMessage:      (msgId, data)   => api.post(`/chat/messages/${msgId}/forward`, data),
+  reactToMessage:      (msgId, data)   => api.post(`/chat/messages/${msgId}/reactions`, data),
+  getPinnedMessages:   (convId)        => api.get(`/chat/conversations/${convId}/pinned`),
+
+  // File upload
+  uploadFile:          (convId, form)  => api.post(`/chat/conversations/${convId}/files`, form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+
+  // Search
+  searchMessages:      (params)        => api.get('/chat/search/messages', { params }),
+  searchConversations: (params)        => api.get('/chat/search/conversations', { params }),
+
+  // Channels (Teams-like)
+  getChannels:         ()              => api.get('/chat/channels'),
+  createChannel:       (data)          => api.post('/chat/channels', data),
+  updateChannel:       (id, data)      => api.put(`/chat/channels/${id}`, data),
+  deleteChannel:       (id)            => api.delete(`/chat/channels/${id}`),
+
+  // Presence
+  updatePresence:      (data)          => api.post('/chat/presence', data),
+};
+
 // ─── Audit Logs ───────────────────────────────────────────────────────────────
 export const auditApi = {
   getAll:      (params)            => api.get('/audit-logs', { params }),
