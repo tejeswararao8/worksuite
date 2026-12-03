@@ -653,6 +653,211 @@ stateDiagram-v2
 </div>
 </div>
 
+<!-- DIAGRAM 11: Login Flow & Role-Based Routing -->
+<div class="section">
+<div class="section-title">11. Login Flow — One Page, Four Destinations</div>
+<div class="diagram-box">
+<div class="mermaid">
+flowchart TD
+    START(["🌐 worksuite.com/login\nOne login page for everyone"])
+    FORM["Enter email + password"]
+    API["POST /api/v1/auth/login"]
+
+    subgraph VALIDATE["Backend Validation"]
+        V1["Find user by email"]
+        V2{"Password\ncorrect?"}
+        V3{"Account\nactive?"}
+        V4{"Company\nsuspended?"}
+        V5["Load role + permissions"]
+        V6["Issue JWT Token"]
+        ERR1["401 Invalid credentials"]
+        ERR2["403 Account suspended"]
+        ERR3["403 Company suspended"]
+    end
+
+    subgraph JWT["JWT Token Contains"]
+        J1["userId\ncompanyId\nrole\npermissions[]"]
+    end
+
+    subgraph ROUTING["Frontend Route Decision"]
+        R1{"What is\nthe role?"}
+    end
+
+    subgraph SA["👑 SUPER ADMIN"]
+        SA1["/super-admin/dashboard"]
+        SA2["Manage all tenants"]
+        SA3["Create / Suspend / Delete companies"]
+        SA4["Configure modules per company"]
+        SA5["Billing and pricing"]
+        SA6["Platform analytics"]
+    end
+
+    subgraph TA["🏢 TENANT ADMIN"]
+        TA1["/dashboard"]
+        TA2["Their company only"]
+        TA3["Manage users and roles"]
+        TA4["Company settings"]
+        TA5["View all modules enabled for them"]
+    end
+
+    subgraph HR["👤 HR MANAGER / HR ADMIN"]
+        HR1["/hr/dashboard"]
+        HR2["Permission-based views"]
+        HR3["EMPLOYEE_READ → view employees"]
+        HR4["EMPLOYEE_WRITE → create/edit"]
+        HR5["LEAVE_APPROVE → approve leaves"]
+        HR6["REPORT_EXPORT → download reports"]
+    end
+
+    subgraph EMP["🙋 EMPLOYEE"]
+        E1["/my/dashboard"]
+        E2["Own data only"]
+        E3["My profile"]
+        E4["My leave requests"]
+        E5["My payslips"]
+        E6["My assets and documents"]
+    end
+
+    START --> FORM --> API
+    API --> V1 --> V2
+    V2 -->|"No"| ERR1
+    V2 -->|"Yes"| V3
+    V3 -->|"No"| ERR2
+    V3 -->|"Yes"| V4
+    V4 -->|"Yes"| ERR3
+    V4 -->|"No"| V5 --> V6 --> J1
+    J1 --> R1
+    R1 -->|"SUPER_ADMIN"| SA1
+    R1 -->|"TENANT_ADMIN"| TA1
+    R1 -->|"HR_MANAGER / HR_ADMIN"| HR1
+    R1 -->|"EMPLOYEE"| E1
+    SA1 --> SA2 & SA3 & SA4 & SA5 & SA6
+    TA1 --> TA2 & TA3 & TA4 & TA5
+    HR1 --> HR2 & HR3 & HR4 & HR5 & HR6
+    E1 --> E2 & E3 & E4 & E5 & E6
+
+    style START fill:#1e3a5f,stroke:#3b82f6
+    style VALIDATE fill:#1e2a1e,stroke:#22c55e
+    style JWT fill:#2a1e3a,stroke:#a855f7
+    style ROUTING fill:#1e2a2a,stroke:#06b6d4
+    style SA fill:#3a1e1e,stroke:#ef4444
+    style TA fill:#1e3a5f,stroke:#3b82f6
+    style HR fill:#1e3a2f,stroke:#22c55e
+    style EMP fill:#2a2a1e,stroke:#eab308
+    style ERR1 fill:#3a1e1e,stroke:#ef4444
+    style ERR2 fill:#3a1e1e,stroke:#ef4444
+    style ERR3 fill:#3a1e1e,stroke:#ef4444
+</div>
+</div>
+</div>
+
+<!-- DIAGRAM 12: Super Admin Tenant Management -->
+<div class="section">
+<div class="section-title">12. Super Admin — Tenant Lifecycle</div>
+<div class="diagram-box">
+<div class="mermaid">
+flowchart LR
+    subgraph SUPERADMIN["👑 You — Super Admin"]
+        SA["Super Admin Dashboard"]
+    end
+
+    subgraph TENANT_ACTIONS["Tenant Management Actions"]
+        CREATE["➕ Create Tenant\nCompany name, email\nAssign plan\nCreate admin user"]
+        SUSPEND["⏸️ Suspend Tenant\nBlock all logins\nData preserved\nstatus = SUSPENDED"]
+        ACTIVATE["▶️ Activate Tenant\nRe-enable logins\nstatus = ACTIVE"]
+        DELETE["🗑️ Delete Tenant\nSoft delete\nisActive = false\nData retained 90 days"]
+        MODULES["⚙️ Configure Modules\nEnable HR module\nEnable Chat module\nEnable Helpdesk\nEnable Video"]
+        BILLING["💳 Billing & Pricing\nAssign plan\nBasic / Pro / Enterprise\nView invoices\nSuspend on non-payment"]
+    end
+
+    subgraph TENANT_STATUS["Tenant Status Flow"]
+        TRIAL(["TRIAL\n14 days free"])
+        ACTIVE(["ACTIVE\nFully operational"])
+        SUSPENDED(["SUSPENDED\nLogin blocked"])
+        CANCELLED(["CANCELLED\nData deletion queued"])
+    end
+
+    subgraph COMPANIES["Companies (Tenants)"]
+        C1["🏢 Company A\nHR + Chat enabled"]
+        C2["🏢 Company B\nHR + Helpdesk enabled"]
+        C3["🏢 Company C\nAll modules enabled"]
+    end
+
+    SA --> CREATE & SUSPEND & ACTIVATE & DELETE & MODULES & BILLING
+    CREATE --> TRIAL
+    TRIAL -->|"subscribes"| ACTIVE
+    TRIAL -->|"no payment"| SUSPENDED
+    ACTIVE -->|"suspend action"| SUSPENDED
+    SUSPENDED -->|"activate action"| ACTIVE
+    ACTIVE -->|"delete action"| CANCELLED
+    SUSPENDED -->|"delete action"| CANCELLED
+    MODULES --> C1 & C2 & C3
+    BILLING --> C1 & C2 & C3
+
+    style SUPERADMIN fill:#3a1e1e,stroke:#ef4444
+    style TENANT_ACTIONS fill:#1e3a5f,stroke:#3b82f6
+    style TENANT_STATUS fill:#1e3a2f,stroke:#22c55e
+    style COMPANIES fill:#2a1e3a,stroke:#a855f7
+    style TRIAL fill:#2a2a1e,stroke:#eab308
+    style ACTIVE fill:#1e3a2f,stroke:#22c55e
+    style SUSPENDED fill:#3a1e1e,stroke:#ef4444
+    style CANCELLED fill:#2a1e1e,stroke:#6b7280
+</div>
+</div>
+</div>
+
+<!-- DIAGRAM 13: What Each User Sees -->
+<div class="section">
+<div class="section-title">13. What Each User Type Sees After Login</div>
+<div class="diagram-box">
+<div class="mermaid">
+graph TB
+    subgraph SUPER["👑 Super Admin — You"]
+        direction TB
+        S1["📊 Platform Dashboard\nTotal tenants, revenue, usage"]
+        S2["🏢 Tenant List\nAll companies"]
+        S3["⚙️ Module Config\nPer company toggles"]
+        S4["💳 Billing Panel\nPlans, invoices, payments"]
+        S5["📈 Analytics\nActive users, feature usage"]
+        S6["🔍 Audit Logs\nAll platform activity"]
+    end
+
+    subgraph TADMIN["🏢 Tenant Admin — Company Owner"]
+        direction TB
+        T1["📊 Company Dashboard\nHeadcount, attendance summary"]
+        T2["👥 User Management\nCreate users, assign roles"]
+        T3["🏗️ Company Setup\nBranches, departments"]
+        T4["⚙️ Settings\nCompany profile, logo"]
+        T5["📦 Enabled Modules\nOnly what Super Admin enabled"]
+    end
+
+    subgraph HRMANAGER["👤 HR Manager — Permission Based"]
+        direction TB
+        H1["👥 Employees\nIf EMPLOYEE_READ permission"]
+        H2["🏖️ Leave Requests\nIf LEAVE_APPROVE permission"]
+        H3["📍 Attendance\nIf ATTENDANCE_MANAGE permission"]
+        H4["📊 HR Reports\nIf REPORT_EXPORT permission"]
+        H5["🔄 Transfers\nIf TRANSFER_MANAGE permission"]
+    end
+
+    subgraph EMPLOYEE["🙋 Employee — Own Data Only"]
+        direction TB
+        E1["👤 My Profile\nPersonal info, photo"]
+        E2["🏖️ My Leaves\nApply, view status"]
+        E3["📍 My Attendance\nPunch in/out, history"]
+        E4["💰 My Payslips\nDownload PDF"]
+        E5["📁 My Documents\nUpload, view expiry"]
+        E6["🎫 My Tickets\nRaise helpdesk requests"]
+    end
+
+    style SUPER fill:#3a1e1e,stroke:#ef4444
+    style TADMIN fill:#1e3a5f,stroke:#3b82f6
+    style HRMANAGER fill:#1e3a2f,stroke:#22c55e
+    style EMPLOYEE fill:#2a2a1e,stroke:#eab308
+</div>
+</div>
+</div>
+
 <script>
 mermaid.initialize({
     startOnLoad: true,

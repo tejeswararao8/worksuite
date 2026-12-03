@@ -1,9 +1,9 @@
 spring:
   datasource:
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:platform_db}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    username: ${DB_USERNAME:platform_user}
-    password: ${DB_PASSWORD:platform_pass}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:vvesolutions_db}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2
@@ -11,16 +11,62 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
     show-sql: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/company_chat_db}
+
+  redis:
+    host: ${VALKEY_HOST:localhost}
+    port: ${VALKEY_PORT:6379}
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASS}
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KC_ISSUER_URI:http://localhost:8080/realms/vve-platform}
 
   flyway:
-    enabled: true
+    enabled: false
+
+  cache:
+    type: redis
+
+keycloak:
+  auth-server-url: ${KC_URL:http://localhost:8080}
+  realm: ${KC_REALM:vve-platform}
+  admin:
+    client-id: ${KC_ADMIN_CLIENT_ID:admin-cli}
+    username: ${KC_ADMIN_USERNAME}
+    password: ${KC_ADMIN_PASSWORD}
+
+opensearch:
+  host: ${OPENSEARCH_HOST:localhost}
+  port: ${OPENSEARCH_PORT:9200}
+  scheme: ${OPENSEARCH_SCHEME:http}
+
+platform:
+  storage:
+    minio:
+      endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+      access-key: ${MINIO_ACCESS_KEY}
+      secret-key: ${MINIO_SECRET_KEY}
+      bucket: ${MINIO_BUCKET:vve-documents}
+  logging:
+    slow-threshold-ms: 500
 
 logging:
   level:
-    com.platform: INFO
+    com.platform: DEBUG
     org.springframework.security: WARN

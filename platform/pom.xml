@@ -29,7 +29,23 @@
         <module>core/core-workflow</module>
         <module>core/core-config</module>
         <module>core/core-reporting</module>
+        <module>core/core-cache</module>
+        <module>core/core-messaging</module>
+        <module>core/core-search</module>
         <module>modules/module-hr</module>
+        <module>modules/module-chat</module>
+        <module>modules/module-attendance</module>
+        <module>modules/module-leave</module>
+        <module>modules/module-performance</module>
+        <module>modules/module-recruitment</module>
+        <module>modules/module-projects</module>
+        <module>modules/module-helpdesk</module>
+        <module>modules/module-timesheet</module>
+        <module>modules/module-expense</module>
+        <module>modules/module-announcements</module>
+        <module>modules/module-reminders</module>
+        <module>modules/module-calendar</module>
+        <module>modules/module-workflow</module>
         <module>app</module>
     </modules>
 
@@ -42,6 +58,8 @@
         <springdoc.version>2.5.0</springdoc.version>
         <poi.version>5.2.5</poi.version>
         <caffeine.version>3.1.8</caffeine.version>
+        <pdfbox.version>3.0.3</pdfbox.version>
+        <opensearch.version>2.10.1</opensearch.version>
     </properties>
 
     <dependencyManagement>
@@ -160,14 +178,129 @@
                 <version>5.9</version>
             </dependency>
 
-            <!-- PDF -->
+            <!-- PDF - Apache PDFBox (Apache 2.0) -->
             <dependency>
-                <groupId>com.itextpdf</groupId>
-                <artifactId>itext7-core</artifactId>
-                <version>8.0.4</version>
-                <type>pom</type>
+                <groupId>org.apache.pdfbox</groupId>
+                <artifactId>pdfbox</artifactId>
+                <version>${pdfbox.version}</version>
             </dependency>
+
+            <!-- OpenSearch Java Client -->
+            <dependency>
+                <groupId>org.opensearch.client</groupId>
+                <artifactId>opensearch-java</artifactId>
+                <version>${opensearch.version}</version>
+            </dependency>
+
+            <!-- RabbitMQ -->
+<!--            <dependency>-->
+<!--                <groupId>org.springframework.boot</groupId>-->
+<!--                <artifactId>spring-boot-starter-amqp</artifactId>-->
+<!--            </dependency>-->
+
+            <!-- MongoDB: version managed by spring-boot-starter-parent -->
+
+            <!-- Valkey / Redis (Spring Data Redis + Lettuce) -->
+<!--            <dependency>-->
+<!--                <groupId>org.springframework.boot</groupId>-->
+<!--                <artifactId>spring-boot-starter-data-redis</artifactId>-->
+<!--            </dependency>-->
+
+            <!-- Internal modules - cache, messaging, search -->
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>core-cache</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>core-messaging</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>core-search</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-hr</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-chat</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-attendance</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-leave</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-performance</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-recruitment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-projects</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-helpdesk</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-timesheet</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-expense</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-announcements</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-reminders</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-calendar</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-workflow</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>8.5.17</version>
+            </dependency>
+
+
         </dependencies>
+
     </dependencyManagement>
 
     <!-- Common dependencies for ALL modules -->

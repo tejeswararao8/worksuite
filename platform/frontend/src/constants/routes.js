@@ -2,12 +2,13 @@ import {
   LayoutDashboard, Users, Building2, GitBranch, Briefcase,
   Package, FileText, Bell, BarChart2, ArrowLeftRight,
   TrendingUp, UserCheck, Shield, UserCog, ClipboardList,
-  UserX, Building, ScrollText, UsersRound,
+  UserX, Building, ScrollText, UsersRound, MessageSquare,
 } from 'lucide-react';
 
 export const ROUTES = {
   LOGIN:        '/login',
   DASHBOARD:    '/dashboard',
+  CHAT:         '/chat',
   EMPLOYEES:    '/employees',
   DEPARTMENTS:  '/departments',
   BRANCHES:     '/branches',
@@ -48,6 +49,7 @@ export const NAV_ITEMS = [
   { to: ROUTES.PROBATION,    icon: UserCheck,       labelKey: 'nav.probation',    group: 'Lifecycle' },
   { to: ROUTES.ONBOARDING,   icon: UserCheck,       labelKey: 'nav.onboarding',   group: 'Lifecycle' },
   { to: ROUTES.OFFBOARDING,  icon: UserX,           labelKey: 'nav.offboarding',  group: 'Lifecycle' },
+  { to: ROUTES.CHAT,         icon: MessageSquare,   labelKey: 'nav.chat',         group: null },
   { to: ROUTES.NOTIFICATIONS,icon: Bell,            labelKey: 'nav.notifications',group: null },
   { to: ROUTES.REPORTS,      icon: BarChart2,       labelKey: 'nav.reports',      group: null },
   { to: ROUTES.ROLES,        icon: Shield,          labelKey: 'nav.roles',        group: 'Admin' },
