@@ -48,6 +48,27 @@ export default function MessageInput({
     if (member) insertMention(member);
   }, [members, insertMention]);
 
+  const uploadMutation = useMutation({
+    mutationFn: (file) => {
+      const form = new FormData();
+      form.append('file', file);
+      return chatApi.uploadFile(conversationId, form);
+    },
+    onSuccess: (res) => {
+      const { fileId, type } = res.data.data;
+      onSend({ conversationId, content: '', type, fileId, replyTo: replyTo?.id });
+      onClearReply?.();
+      qc.invalidateQueries({ queryKey: ['messages', conversationId] });
+    },
+    onError: () => toast.error('File upload failed'),
+  });
+
+  const triggerMention = useCallback(() => {
+    setText((t) => (t.endsWith('@') ? t : t + '@'));
+    setMentionQuery('');
+    setMentionIndex(0);
+  }, []);
+
   const handleFileChange = useCallback((e) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -89,21 +110,6 @@ export default function MessageInput({
       handleSend();
     }
   };
-
-  const uploadMutation = useMutation({
-    mutationFn: (file) => {
-      const form = new FormData();
-      form.append('file', file);
-      return chatApi.uploadFile(conversationId, form);
-    },
-    onSuccess: (res) => {
-      const { fileId, type } = res.data.data;
-      onSend({ conversationId, content: '', type, fileId, replyTo: replyTo?.id });
-      onClearReply?.();
-      qc.invalidateQueries({ queryKey: ['messages', conversationId] });
-    },
-    onError: () => toast.error('File upload failed'),
-  });
 
   const handleSend = (scheduledAt = null) => {
     const trimmed = text.trim();

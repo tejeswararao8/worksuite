@@ -129,17 +129,17 @@ export default function AssetsPage() {
   });
 
   // ── mutations ──────────────────────────────────────────────────────────────
-  const mut = (fn, msg) => useMutation({
+  const useAssetMutation = (fn, msg) => useMutation({
     mutationFn: fn,
     onSuccess: () => { toast.success(msg); qc.invalidateQueries(['assets']); close(); },
     onError: (e) => toast.error(e?.response?.data?.message || 'Action failed'),
   });
 
-  const createMut    = mut((d) => assetApi.create(d),                          'Asset added');
-  const assignMut    = mut((d) => assetApi.assign(selected?.id, d),            'Asset assigned');
-  const returnMut    = mut((d) => assetApi.returnAsset(selected?.id, d),       'Asset returned');
-  const repairMut    = mut((d) => assetApi.sendToRepair(selected?.id, d),      'Sent to repair');
-  const repairedMut  = mut((d) => assetApi.markRepaired(selected?.id, d.notes),'Marked as repaired');
+  const createMut    = useAssetMutation((d) => assetApi.create(d),                          'Asset added');
+  const assignMut    = useAssetMutation((d) => assetApi.assign(selected?.id, d),            'Asset assigned');
+  const returnMut    = useAssetMutation((d) => assetApi.returnAsset(selected?.id, d),       'Asset returned');
+  const repairMut    = useAssetMutation((d) => assetApi.sendToRepair(selected?.id, d),      'Sent to repair');
+  const repairedMut  = useAssetMutation((d) => assetApi.markRepaired(selected?.id, d.notes),'Marked as repaired');
   const retireMut    = useMutation({
     mutationFn: (id) => assetApi.retire(id),
     onSuccess: () => { toast.success('Asset retired'); qc.invalidateQueries(['assets']); },
