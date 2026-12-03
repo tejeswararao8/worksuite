@@ -34,6 +34,18 @@
         <module>core/core-search</module>
         <module>modules/module-hr</module>
         <module>modules/module-chat</module>
+        <module>modules/module-attendance</module>
+        <module>modules/module-leave</module>
+        <module>modules/module-performance</module>
+        <module>modules/module-recruitment</module>
+        <module>modules/module-projects</module>
+        <module>modules/module-helpdesk</module>
+        <module>modules/module-timesheet</module>
+        <module>modules/module-expense</module>
+        <module>modules/module-announcements</module>
+        <module>modules/module-reminders</module>
+        <module>modules/module-calendar</module>
+        <module>modules/module-workflow</module>
         <module>app</module>
     </modules>
 
@@ -218,6 +230,66 @@
             <dependency>
                 <groupId>com.platform</groupId>
                 <artifactId>module-chat</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-attendance</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-leave</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-performance</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-recruitment</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-projects</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-helpdesk</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-timesheet</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-expense</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-announcements</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-reminders</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-calendar</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.platform</groupId>
+                <artifactId>module-workflow</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

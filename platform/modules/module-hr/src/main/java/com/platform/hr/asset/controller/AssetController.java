@@ -95,6 +95,29 @@ public class AssetController {
         return ResponseEntity.ok(ApiResponse.success("Asset returned", assetService.returnAsset(id, request)));
     }
 
+    @PutMapping("/{id}/repair")
+    @PreAuthorize("hasAnyAuthority('ASSET_WRITE')")
+    @Operation(summary = "Send asset to repair")
+    public ResponseEntity<ApiResponse<AssetDto.Response>> sendToRepair(
+            @PathVariable UUID id, @Valid @RequestBody AssetDto.RepairRequest request) {
+        return ResponseEntity.ok(ApiResponse.success("Asset sent to repair", assetService.sendToRepair(id, request)));
+    }
+
+    @PutMapping("/{id}/repaired")
+    @PreAuthorize("hasAnyAuthority('ASSET_WRITE')")
+    @Operation(summary = "Mark asset as repaired and available")
+    public ResponseEntity<ApiResponse<AssetDto.Response>> markRepaired(
+            @PathVariable UUID id, @RequestParam(required = false) String notes) {
+        return ResponseEntity.ok(ApiResponse.success("Asset marked as repaired", assetService.markRepaired(id, notes)));
+    }
+
+    @GetMapping("/{id}/history")
+    @PreAuthorize("hasAnyAuthority('ASSET_READ')")
+    @Operation(summary = "Get full history of an asset")
+    public ResponseEntity<ApiResponse<List<AssetDto.HistoryResponse>>> getHistory(@PathVariable UUID id) {
+        return ResponseEntity.ok(ApiResponse.success(assetService.getHistory(id)));
+    }
+
     @DeleteMapping("/{id}/retire")
     @PreAuthorize("hasAnyAuthority('ASSET_WRITE')")
     @Operation(summary = "Retire asset")

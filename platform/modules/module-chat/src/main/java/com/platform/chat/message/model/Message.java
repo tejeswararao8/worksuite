@@ -66,6 +66,8 @@ public class Message {
 
     private boolean pinned;
 
+    private Instant scheduledAt;   // null = send immediately
+
     @CreatedDate
     private Instant createdAt;
 

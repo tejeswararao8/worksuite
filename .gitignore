@@ -24,3 +24,7 @@ Thumbs.db
 .env.development.local
 .env.test.local
 .env.production.local
+
+# ── Backend secrets (never commit real credentials) ──
+**/application-secrets.yml
+**/application-prod.yml

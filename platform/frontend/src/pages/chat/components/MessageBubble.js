@@ -2,11 +2,21 @@ import { useState, useRef } from 'react';
 import { format } from 'date-fns';
 import {
   Check, CheckCheck, Clock, MoreVertical,
-  Reply, Edit2, Trash2, Pin, Forward, Copy,
+  Reply, Edit2, Trash2, Pin, Forward, Copy, Bookmark, BookmarkCheck,
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 
-const EMOJIS = ['👍', '❤️', '😂', '😮', '👏', '😢'];
+const QUICK_REACTIONS = ['👍', '❤️', '😂', '😮', '👏', '😢'];
+
+const EMOJI_CATEGORIES = [
+  { label: 'People', emojis: ['😀','😂','😍','🥰','😎','🤔','😅','😭','😡','🥳','😴','🤯','😇','🤩','😬','🙄','😤','🤗','😏','😶'] },
+  { label: 'Gestures', emojis: ['👍','👎','👏','🙌','🤝','🤜','✌️','🤞','👌','🤌','🫶','💪','🙏','👋','🤙','☝️','👆','👇','👈','👉'] },
+  { label: 'Hearts', emojis: ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💔','❤️‍🔥','💕','💞','💓','💗','💖','💘','💝','💟','♥️'] },
+  { label: 'Nature', emojis: ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐨','🐯','🦁','🐮','🐷','🐸','🐵','🐔','🐧','🐦','🦆','🦅'] },
+  { label: 'Food', emojis: ['🍎','🍊','🍋','🍇','🍓','🍔','🍕','🌮','🍜','🍣','🍦','🎂','☕','🧃','🍺','🥂','🍷','🧋','🥤','🍵'] },
+  { label: 'Objects', emojis: ['🎉','🎊','🎁','🏆','🥇','🎯','🔥','⚡','✨','💫','🌟','⭐','🌈','☀️','🌙','❄️','💎','🔑','📱','💻'] },
+  { label: 'Symbols', emojis: ['✅','❌','⚠️','💯','🔴','🟡','🟢','🔵','⬆️','⬇️','➡️','⬅️','🔄','💬','📢','🔔','🔕','❓','❗','💡'] },
+];
 
 const STATUS_ICON = {
   SENDING:   <Clock size={12} className="text-slate-400" />,
@@ -23,11 +33,15 @@ export default function MessageBubble({
   onDelete,
   onPin,
   onForward,
+  onSave,
+  onUnsave,
+  isSaved,
 }) {
   const { user } = useAuth();
   const isMine = message.senderId === user?.userId;
   const [showMenu, setShowMenu] = useState(false);
   const [showEmoji, setShowEmoji] = useState(false);
+  const [emojiTab, setEmojiTab] = useState(0);
   const menuRef = useRef(null);
 
   const handleCopy = () => {
@@ -142,16 +156,30 @@ export default function MessageBubble({
             😊
           </button>
           {showEmoji && (
-            <div className="absolute bottom-8 left-0 bg-white shadow-lg rounded-xl p-2 flex gap-1 z-10 border border-slate-100">
-              {EMOJIS.map((e) => (
-                <button
-                  key={e}
-                  onClick={() => { onReact({ messageId: message.id, emoji: e }); setShowEmoji(false); }}
-                  className="text-lg hover:scale-125 transition-transform"
-                >
-                  {e}
-                </button>
-              ))}
+            <div className="absolute bottom-8 left-0 bg-white shadow-xl rounded-xl z-20 border border-slate-100 w-72">
+              {/* Quick reactions */}
+              <div className="flex gap-1 px-3 pt-2 pb-1 border-b border-slate-100">
+                {QUICK_REACTIONS.map((e) => (
+                  <button key={e} onClick={() => { onReact({ messageId: message.id, emoji: e }); setShowEmoji(false); }}
+                    className="text-xl hover:scale-125 transition-transform p-0.5">{e}</button>
+                ))}
+              </div>
+              {/* Category tabs */}
+              <div className="flex gap-0.5 px-2 pt-1 overflow-x-auto">
+                {EMOJI_CATEGORIES.map((cat, i) => (
+                  <button key={cat.label} onClick={() => setEmojiTab(i)}
+                    className={`text-xs px-2 py-0.5 rounded-full whitespace-nowrap transition-colors ${
+                      emojiTab === i ? 'bg-indigo-100 text-indigo-700 font-medium' : 'text-slate-500 hover:bg-slate-100'
+                    }`}>{cat.label}</button>
+                ))}
+              </div>
+              {/* Emoji grid */}
+              <div className="grid grid-cols-10 gap-0.5 p-2 max-h-36 overflow-y-auto">
+                {EMOJI_CATEGORIES[emojiTab].emojis.map((e) => (
+                  <button key={e} onClick={() => { onReact({ messageId: message.id, emoji: e }); setShowEmoji(false); }}
+                    className="text-lg hover:scale-125 transition-transform p-0.5 rounded hover:bg-slate-100">{e}</button>
+                ))}
+              </div>
             </div>
           )}
         </div>
@@ -177,6 +205,10 @@ export default function MessageBubble({
               <MenuItem icon={<Copy size={13} />} label="Copy" onClick={handleCopy} />
               <MenuItem icon={<Forward size={13} />} label="Forward" onClick={() => { onForward(message); setShowMenu(false); }} />
               <MenuItem icon={<Pin size={13} />} label={message.pinned ? 'Unpin' : 'Pin'} onClick={() => { onPin({ messageId: message.id, pin: !message.pinned }); setShowMenu(false); }} />
+              {isSaved
+                ? <MenuItem icon={<BookmarkCheck size={13} />} label="Unsave" onClick={() => { onUnsave(message); setShowMenu(false); }} />
+                : <MenuItem icon={<Bookmark size={13} />} label="Save" onClick={() => { onSave(message); setShowMenu(false); }} />
+              }
               {isMine && !message.deletedForEveryone && (
                 <>
                   <MenuItem icon={<Edit2 size={13} />} label="Edit" onClick={() => { onEdit(message); setShowMenu(false); }} />

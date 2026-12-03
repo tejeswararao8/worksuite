@@ -17,6 +17,8 @@ public class UserPresence {
 
     private PresenceStatus status;
 
+    private String customStatus;  // e.g. "In a meeting"
+
     private Instant lastActiveAt;
 
     @TimeToLive

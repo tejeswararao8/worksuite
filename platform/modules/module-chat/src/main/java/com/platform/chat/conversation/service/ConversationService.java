@@ -22,6 +22,11 @@ public class ConversationService {
 
     private final ConversationRepository conversationRepository;
     private final PresenceService presenceService;
+    private MessageService messageService;  // set via setter to avoid circular dependency
+
+    public void setMessageService(MessageService messageService) {
+        this.messageService = messageService;
+    }
 
     public List<ChatDto.ConversationResponse> getMyConversations(UUID userId) {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
@@ -135,6 +140,15 @@ public class ConversationService {
         conversationRepository.save(conv);
     }
 
+    public List<UUID> getNonMutedMemberIds(String conversationId) {
+        return conversationRepository.findById(conversationId)
+            .map(conv -> conv.getMembers().stream()
+                .filter(m -> !m.isNotificationsMuted())
+                .map(Conversation.ConversationMember::getUserId)
+                .collect(Collectors.toList()))
+            .orElse(List.of());
+    }
+
     public Conversation getById(String conversationId) {
         return conversationRepository.findById(conversationId)
             .orElseThrow(() -> new IllegalArgumentException("Conversation not found: " + conversationId));
@@ -205,6 +219,8 @@ public class ConversationService {
             .isPrivate(conv.isPrivate())
             .lastMessage(conv.getLastMessage())
             .lastMessageAt(conv.getLastMessageAt())
+            .unreadCount(messageService != null
+                ? (int) messageService.countUnread(conv.getId(), currentUserId) : 0)
             .createdAt(conv.getCreatedAt())
             .build();
     }

@@ -22,7 +22,7 @@ export function useWebSocket({ onMessage, onTyping, onPresence, onReadReceipt })
       connectHeaders: { Authorization: `Bearer ${token}` },
       reconnectDelay: 5000,
       onConnect: () => {
-        // Subscribe to personal queue for incoming messages
+        if (!token) return; // CWE-306: reject unauthenticated connections
         const s1 = client.subscribe('/user/queue/messages', (frame) => {
           onMessage?.(JSON.parse(frame.body));
         });
@@ -36,6 +36,12 @@ export function useWebSocket({ onMessage, onTyping, onPresence, onReadReceipt })
           onReadReceipt?.(JSON.parse(frame.body));
         });
         subscriptionsRef.current = [s1, s2, s3, s4];
+      },
+      onStompError: (frame) => {
+        if (frame.headers?.message?.includes('Unauthorized') ||
+            frame.headers?.message?.includes('401')) {
+          client.deactivate();
+        }
       },
     });
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { X, UserPlus, UserMinus, LogOut, Edit2, Check } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { chatApi } from '../../../api/services';
@@ -31,6 +31,10 @@ export default function GroupInfoPanel({ conversation, onClose }) {
     onError: () => toast.error('Failed to leave group'),
   });
 
+  const handleRemove = useCallback((userId) => removeMutation.mutate(userId), [removeMutation]);
+  const handleLeave  = useCallback(() => leaveMutation.mutate(), [leaveMutation]);
+  const handleSaveName = useCallback(() => updateMutation.mutate({ name }), [updateMutation, name]);
+
   return (
     <div className="absolute right-0 top-14 w-72 bg-white shadow-xl border border-slate-200 rounded-xl z-20 overflow-hidden">
       <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
@@ -53,7 +57,7 @@ export default function GroupInfoPanel({ conversation, onClose }) {
                   className="flex-1 border border-slate-200 rounded px-2 py-1 text-sm outline-none focus:ring-2 focus:ring-indigo-400"
                   autoFocus
                 />
-                <button onClick={() => updateMutation.mutate({ name })} className="text-indigo-600">
+                <button onClick={handleSaveName} className="text-indigo-600">
                   <Check size={16} />
                 </button>
               </div>
@@ -90,7 +94,7 @@ export default function GroupInfoPanel({ conversation, onClose }) {
             </div>
             {isAdmin && m.userId !== user?.userId && (
               <button
-                onClick={() => removeMutation.mutate(m.userId)}
+                onClick={() => handleRemove(m.userId)}
                 className="text-red-400 hover:text-red-600 p-1"
                 title="Remove"
               >
@@ -104,7 +108,7 @@ export default function GroupInfoPanel({ conversation, onClose }) {
       {/* Actions */}
       <div className="px-4 py-3 border-t border-slate-100 space-y-1">
         <button
-          onClick={() => leaveMutation.mutate()}
+          onClick={handleLeave}
           className="flex items-center gap-2 w-full text-sm text-red-500 hover:bg-red-50 px-2 py-1.5 rounded-lg transition-colors"
         >
           <LogOut size={14} /> Leave Group

@@ -80,6 +80,7 @@ public class ChatDto {
         private Instant editedAt;
         private boolean deletedForEveryone;
         private boolean pinned;
+        private Instant scheduledAt;
         private Instant createdAt;
     }
 
@@ -91,6 +92,7 @@ public class ChatDto {
         private String replyTo;
         private String fileId;
         private String threadId;
+        private Instant scheduledAt;  // null = send immediately
     }
 
     @Getter @Setter @NoArgsConstructor @AllArgsConstructor
@@ -137,12 +139,14 @@ public class ChatDto {
     public static class UpdatePresenceRequest {
         @NotNull
         private PresenceStatus status;
+        private String customStatus;  // e.g. "In a meeting", "On vacation"
     }
 
     @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
     public static class PresenceResponse {
         private UUID userId;
         private PresenceStatus status;
+        private String customStatus;
         private Instant lastActiveAt;
     }
 
@@ -161,6 +165,28 @@ public class ChatDto {
         private String conversationId;
         private UUID userId;
         private Instant readAt;
+    }
+
+    @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+    public static class MentionEvent {
+        private String conversationId;
+        private String messageId;
+        private UUID mentionedBy;
+        private String mentionedByName;
+        private String content;
+    }
+
+    // ── Saved Messages (Bookmarks) ────────────────────────────────────────────
+
+    @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+    public static class SavedMessageResponse {
+        private String id;
+        private String messageId;
+        private String conversationId;
+        private String content;
+        private String senderName;
+        private Instant savedAt;
+        private Instant originalCreatedAt;
     }
 
     // ── Shared inner types ────────────────────────────────────────────────────

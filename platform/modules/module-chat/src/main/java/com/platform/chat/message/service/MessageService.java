@@ -6,6 +6,7 @@ import com.platform.chat.message.model.Message;
 import com.platform.chat.message.model.Message.*;
 import com.platform.chat.message.repository.MessageRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class MessageService {
@@ -31,6 +33,10 @@ public class MessageService {
             .findByConversationIdAndDeletedForEveryoneFalseOrderByCreatedAtAsc(
                 conversationId, PageRequest.of(page, size, Sort.by("createdAt").ascending()))
             .map(this::toResponse);
+    }
+
+    public long countUnread(String conversationId, UUID userId) {
+        return messageRepository.countUnreadForUser(conversationId, userId);
     }
 
     public ChatDto.MessageResponse send(String conversationId, UUID senderId, String senderName,
@@ -55,10 +61,24 @@ public class MessageService {
             .replyToId(request.getReplyTo())
             .replyToContent(replyContent)
             .threadId(request.getThreadId())
+            .scheduledAt(request.getScheduledAt())
             .status(MessageStatus.SENT)
             .build();
 
         Message saved = messageRepository.save(message);
+
+        // If scheduled for future, store only — dispatcher will send it later
+        if (request.getScheduledAt() != null && request.getScheduledAt().isAfter(Instant.now())) {
+            return toResponse(saved);
+        }
+
+        // Increment parent thread reply count
+        if (request.getThreadId() != null) {
+            messageRepository.findById(request.getThreadId()).ifPresent(parent -> {
+                parent.setThreadReplyCount(parent.getThreadReplyCount() + 1);
+                messageRepository.save(parent);
+            });
+        }
 
         // Update conversation last message
         conversationService.updateLastMessage(conversationId,
@@ -66,10 +86,41 @@ public class MessageService {
 
         ChatDto.MessageResponse response = toResponse(saved);
 
-        // Push to all conversation members via WebSocket
+        // Push to all conversation members via WebSocket (skip muted members)
+        conversationService.getNonMutedMemberIds(conversationId).forEach(memberId ->
+            messagingTemplate.convertAndSendToUser(
+                memberId.toString(), "/queue/messages", response));
         messagingTemplate.convertAndSend("/topic/conversation." + conversationId, response);
 
+        // Parse @mentions and notify mentioned users
+        if (request.getContent() != null) {
+            parseMentions(request.getContent()).forEach(mentionedUserId ->
+                messagingTemplate.convertAndSendToUser(
+                    mentionedUserId.toString(), "/queue/mentions",
+                    ChatDto.MentionEvent.builder()
+                        .conversationId(conversationId)
+                        .messageId(saved.getId())
+                        .mentionedBy(senderId)
+                        .mentionedByName(senderName)
+                        .content(request.getContent())
+                        .build()));
+        }
+
         return response;
+    }
+
+    private List<UUID> parseMentions(String content) {
+        List<UUID> mentioned = new ArrayList<>();
+        java.util.regex.Matcher m = java.util.regex.Pattern
+            .compile("@([0-9a-fA-F\\-]{36})").matcher(content);
+        while (m.find()) {
+            try {
+                mentioned.add(UUID.fromString(m.group(1)));
+            } catch (IllegalArgumentException e) {
+                log.debug("Skipping invalid UUID in mention: {} — {}", m.group(1), e.getMessage());
+            }
+        }
+        return mentioned;
     }
 
     public ChatDto.MessageResponse edit(String messageId, UUID userId, ChatDto.EditMessageRequest request) {
@@ -131,6 +182,24 @@ public class MessageService {
     public List<ChatDto.MessageResponse> getPinned(String conversationId) {
         return messageRepository.findByConversationIdAndPinnedTrue(conversationId)
             .stream().map(this::toResponse).collect(Collectors.toList());
+    }
+
+    public List<ChatDto.MessageResponse> getScheduled(String conversationId, UUID userId) {
+        return messageRepository
+            .findByConversationIdAndDeletedForEveryoneFalseOrderByCreatedAtAsc(
+                conversationId, PageRequest.of(0, 200))
+            .stream()
+            .filter(m -> m.getScheduledAt() != null && m.getSenderId().equals(userId))
+            .map(this::toResponse)
+            .collect(Collectors.toList());
+    }
+
+    public void cancelScheduled(String messageId, UUID userId) {
+        Message message = getAndValidateOwner(messageId, userId);
+        if (message.getScheduledAt() == null) {
+            throw new IllegalStateException("Message is not scheduled");
+        }
+        messageRepository.delete(message);
     }
 
     public void markRead(String conversationId, UUID userId) {
@@ -218,6 +287,7 @@ public class MessageService {
             .editedAt(m.getEditedAt())
             .deletedForEveryone(m.isDeletedForEveryone())
             .pinned(m.isPinned())
+            .scheduledAt(m.getScheduledAt())
             .createdAt(m.getCreatedAt())
             .build();
     }

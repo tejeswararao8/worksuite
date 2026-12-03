@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WorkSuite — UI Mockups</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',sans-serif;background:#f1f5f9;color:#1e293b;}
+h1{text-align:center;padding:36px 0 6px;font-size:2rem;color:#4f46e5;font-weight:800;}
+.subtitle{text-align:center;color:#64748b;margin-bottom:40px;font-size:1rem;}
+.screen-label{text-align:center;padding:28px 0 10px;font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:3px;text-transform:uppercase;}
+.screen{max-width:1100px;margin:0 auto 60px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.10);display:flex;min-height:620px;}
+
+/* SIDEBAR */
+.sb{width:220px;min-width:220px;background:#1e1b4b;display:flex;flex-direction:column;}
+.sb-logo{display:flex;align-items:center;gap:10px;padding:22px 18px 16px;font-weight:800;font-size:16px;color:#fff;}
+.sb-logo-icon{width:32px;height:32px;background:#4f46e5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.sb-sec{font-size:10px;font-weight:700;color:#6366f1;letter-spacing:2px;padding:14px 18px 4px;text-transform:uppercase;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 18px;font-size:13px;color:#a5b4fc;cursor:pointer;}
+.sb-item:hover,.sb-item.on{background:#312e81;color:#fff;border-left:3px solid #818cf8;}
+.sb-item.on{color:#fff;font-weight:600;}
+.sb-icon{font-size:15px;width:20px;text-align:center;}
+.sb-badge{margin-left:auto;background:#4f46e5;color:#fff;font-size:10px;padding:1px 7px;border-radius:10px;}
+.sb-bottom{margin-top:auto;padding:14px 18px;border-top:1px solid #312e81;}
+.sb-user{display:flex;align-items:center;gap:10px;font-size:13px;color:#a5b4fc;}
+.sb-avatar{width:30px;height:30px;background:#4f46e5;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#f8fafc;}
+.topbar{display:flex;align-items:center;padding:12px 24px;border-bottom:1px solid #e2e8f0;background:#fff;gap:10px;}
+.topbar-title{font-size:15px;font-weight:700;color:#1e293b;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.search{display:flex;align-items:center;gap:8px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:6px 14px;font-size:13px;color:#94a3b8;width:200px;}
+.notif{width:32px;height:32px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;position:relative;}
+.notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;background:#ef4444;border-radius:50%;}
+.content{padding:24px;flex:1;overflow-y:auto;}
+
+/* STAT CARDS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;}
+.stat-icon{font-size:22px;margin-bottom:8px;}
+.stat-val{font-size:26px;font-weight:800;color:#1e293b;}
+.stat-lbl{font-size:12px;color:#94a3b8;margin-top:2px;}
+.stat-chg{font-size:11px;color:#22c55e;margin-top:4px;}
+.stat-chg.down{color:#ef4444;}
+
+/* CARDS ROW */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;}
+.card-title{font-size:13px;font-weight:700;color:#1e293b;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.card-title span{font-size:11px;color:#6366f1;font-weight:600;cursor:pointer;}
+
+/* TABLE */
+.tbl-wrap{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.tbl-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #f1f5f9;}
+.tbl-bar-title{font-size:13px;font-weight:700;color:#1e293b;}
+.tbl-search{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 12px;font-size:12px;color:#94a3b8;margin-left:auto;width:180px;}
+.btn{padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;display:inline-flex;align-items:center;gap:5px;}
+.btn-primary{background:#4f46e5;color:#fff;}
+.btn-secondary{background:#fff;color:#374151;border:1px solid #e2e8f0;}
+.btn-sm{padding:4px 10px;font-size:11px;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:#f8fafc;}
+th{text-align:left;font-size:11px;font-weight:600;color:#64748b;padding:10px 16px;border-bottom:1px solid #f1f5f9;}
+td{padding:12px 16px;font-size:13px;color:#374151;border-bottom:1px solid #f8fafc;}
+tr:last-child td{border-bottom:none;}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.chip-green{background:#dcfce7;color:#16a34a;}
+.chip-blue{background:#dbeafe;color:#1d4ed8;}
+.chip-yellow{background:#fef9c3;color:#ca8a04;}
+.chip-red{background:#fee2e2;color:#dc2626;}
+.chip-purple{background:#ede9fe;color:#7c3aed;}
+.chip-gray{background:#f1f5f9;color:#475569;}
+.avatar-sm{width:28px;height:28px;border-radius:50%;background:#4f46e5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;margin-right:8px;}
+
+/* BAR CHART */
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:100px;padding-bottom:20px;position:relative;}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;border-radius:4px 4px 0 0;background:#e0e7ff;position:relative;transition:height .3s;}
+.bar.hi{background:#4f46e5;}
+.bar-lbl{font-size:10px;color:#94a3b8;margin-top:4px;}
+.bar-val{font-size:10px;color:#4f46e5;font-weight:700;position:absolute;top:-16px;left:50%;transform:translateX(-50%);}
+
+/* DONUT */
+.donut-wrap{display:flex;align-items:center;gap:20px;}
+.donut{width:80px;height:80px;border-radius:50%;background:conic-gradient(#4f46e5 0% 62%,#22c55e 62% 80%,#f59e0b 80% 92%,#e2e8f0 92% 100%);display:flex;align-items:center;justify-content:center;}
+.donut-inner{width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#1e293b;}
+.legend{display:flex;flex-direction:column;gap:7px;}
+.leg-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#374151;}
+.leg-dot{width:9px;height:9px;border-radius:50%;}
+
+/* PRESENCE DOT */
+.pdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px;}
+.pdot-green{background:#22c55e;}
+.pdot-yellow{background:#f59e0b;}
+.pdot-gray{background:#94a3b8;}
+
+/* FORM */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:12px;font-weight:600;color:#374151;}
+.fg input,.fg select,.fg textarea{border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;font-size:13px;color:#374151;outline:none;background:#fff;}
+.fg input:focus,.fg select:focus{border-color:#4f46e5;}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;}
+</style>
+</head>
+<body>
+<h1>🏢 WorkSuite</h1>
+<p class="subtitle">Frontend UI Mockups — All Major Screens</p>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 1: DASHBOARD -->
+<div class="screen-label">Screen 1 — Dashboard</div>
+<div class="screen">
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item on"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item"><span class="sb-icon">🏖️</span>Leave<span class="sb-badge">4</span></div>
+    <div class="sb-item"><span class="sb-icon">📍</span>Attendance</div>
+    <div class="sb-item"><span class="sb-icon">💬</span>Chat<span class="sb-badge">12</span></div>
+    <div class="sb-sec">HR</div>
+    <div class="sb-item"><span class="sb-icon">📈</span>Performance</div>
+    <div class="sb-item"><span class="sb-icon">🎯</span>Recruitment</div>
+    <div class="sb-item"><span class="sb-icon">💳</span>Expense</div>
+    <div class="sb-item"><span class="sb-icon">📌</span>Projects</div>
+    <div class="sb-sec">Admin</div>
+    <div class="sb-item"><span class="sb-icon">⚙️</span>Settings</div>
+    <div class="sb-item"><span class="sb-icon">🔍</span>Audit Logs</div>
+    <div class="sb-bottom">
+      <div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <div class="search">🔍 Search anything...</div>
+        <div class="notif">🔔<div class="notif-dot"></div></div>
+        <div class="sb-avatar" style="width:32px;height:32px;">TR</div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">👥</div><div class="stat-val">248</div><div class="stat-lbl">Total Employees</div><div class="stat-chg">↑ 12 this month</div></div>
+        <div class="stat"><div class="stat-icon">🏖️</div><div class="stat-val">18</div><div class="stat-lbl">Pending Leaves</div><div class="stat-chg down">↑ 3 new today</div></div>
+        <div class="stat"><div class="stat-icon">📍</div><div class="stat-val">94%</div><div class="stat-lbl">Attendance Today</div><div class="stat-chg">↑ 2% vs yesterday</div></div>
+        <div class="stat"><div class="stat-icon">🎯</div><div class="stat-val">7</div><div class="stat-lbl">Open Positions</div><div class="stat-chg">3 interviews today</div></div>
+      </div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title">Headcount by Department <span>View all</span></div>
+          <div class="bar-chart">
+            <div class="bar-wrap"><div class="bar hi" style="height:80px;"><span class="bar-val">62</span></div><div class="bar-lbl">IT</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:55px;"><span class="bar-val">43</span></div><div class="bar-lbl">HR</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:70px;"><span class="bar-val">55</span></div><div class="bar-lbl">Sales</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:40px;"><span class="bar-val">31</span></div><div class="bar-lbl">Ops</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:30px;"><span class="bar-val">24</span></div><div class="bar-lbl">Fin</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:20px;"><span class="bar-val">18</span></div><div class="bar-lbl">Mkt</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Leave Status This Month</div>
+          <div class="donut-wrap">
+            <div class="donut"><div class="donut-inner">248</div></div>
+            <div class="legend">
+              <div class="leg-item"><div class="leg-dot" style="background:#4f46e5;"></div>Approved — 62%</div>
+              <div class="leg-item"><div class="leg-dot" style="background:#22c55e;"></div>Pending — 18%</div>
+              <div class="leg-item"><div class="leg-dot" style="background:#f59e0b;"></div>Rejected — 12%</div>
+              <div class="leg-item"><div class="leg-dot" style="background:#e2e8f0;"></div>Cancelled — 8%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-bar"><div class="tbl-bar-title">Recent Leave Requests</div><div class="tbl-search">🔍 Search...</div><button class="btn btn-primary btn-sm">+ New</button></div>
+        <table>
+          <thead><tr><th>Employee</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><span class="avatar-sm">AK</span>Ahmed Khalid</td><td>Annual Leave</td><td>Jul 10</td><td>Jul 14</td><td>5</td><td><span class="chip chip-yellow">Pending</span></td><td><button class="btn btn-primary btn-sm">Approve</button></td></tr>
+            <tr><td><span class="avatar-sm">SR</span>Sara Rashid</td><td>Sick Leave</td><td>Jul 8</td><td>Jul 9</td><td>2</td><td><span class="chip chip-green">Approved</span></td><td><button class="btn btn-secondary btn-sm">View</button></td></tr>
+            <tr><td><span class="avatar-sm">MJ</span>Mohammed J.</td><td>Emergency</td><td>Jul 7</td><td>Jul 7</td><td>1</td><td><span class="chip chip-red">Rejected</span></td><td><button class="btn btn-secondary btn-sm">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 2: EMPLOYEES -->
+<div class="screen-label">Screen 2 — Employees</div>
+<div class="screen">
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item on"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item"><span class="sb-icon">🏖️</span>Leave</div>
+    <div class="sb-item"><span class="sb-icon">📍</span>Attendance</div>
+    <div class="sb-item"><span class="sb-icon">💬</span>Chat</div>
+    <div class="sb-sec">HR</div>
+    <div class="sb-item"><span class="sb-icon">📈</span>Performance</div>
+    <div class="sb-item"><span class="sb-icon">🎯</span>Recruitment</div>
+    <div class="sb-item"><span class="sb-icon">💳</span>Expense</div>
+    <div class="sb-bottom"><div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div></div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title">Employees</div>
+      <div class="topbar-right">
+        <div class="search">🔍 Search employees...</div>
+        <button class="btn btn-primary">+ Add Employee</button>
+      </div>
+    </div>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">👥</div><div class="stat-val">248</div><div class="stat-lbl">Total</div></div>
+        <div class="stat"><div class="stat-icon">✅</div><div class="stat-val">231</div><div class="stat-lbl">Active</div></div>
+        <div class="stat"><div class="stat-icon">🆕</div><div class="stat-val">12</div><div class="stat-lbl">New This Month</div></div>
+        <div class="stat"><div class="stat-icon">🚪</div><div class="stat-val">3</div><div class="stat-lbl">Resigned</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-bar">
+          <div class="tbl-bar-title">All Employees</div>
+          <div class="tbl-search">🔍 Search...</div>
+          <button class="btn btn-secondary btn-sm" style="margin-left:8px;">⬇ Export</button>
+          <button class="btn btn-secondary btn-sm">🔽 Filter</button>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Employee ID</th><th>Department</th><th>Designation</th><th>Branch</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><span class="avatar-sm">AK</span>Ahmed Khalid</td><td>EMP-001</td><td>IT</td><td>Sr. Developer</td><td>Dubai HQ</td><td><span class="chip chip-green">Active</span></td><td><button class="btn btn-secondary btn-sm">View</button></td></tr>
+            <tr><td><span class="avatar-sm">SR</span>Sara Rashid</td><td>EMP-002</td><td>HR</td><td>HR Manager</td><td>Dubai HQ</td><td><span class="chip chip-green">Active</span></td><td><button class="btn btn-secondary btn-sm">View</button></td></tr>
+            <tr><td><span class="avatar-sm">MJ</span>Mohammed J.</td><td>EMP-003</td><td>Sales</td><td>Sales Executive</td><td>Abu Dhabi</td><td><span class="chip chip-yellow">Probation</span></td><td><button class="btn btn-secondary btn-sm">View</button></td></tr>
+            <tr><td><span class="avatar-sm">FA</span>Fatima Al-A.</td><td>EMP-004</td><td>Finance</td><td>Accountant</td><td>Dubai HQ</td><td><span class="chip chip-green">Active</span></td><td><button class="btn btn-secondary btn-sm">View</button></td></tr>
+            <tr><td><span class="avatar-sm">OM</span>Omar Malik</td><td>EMP-005</td><td>Operations</td><td>Ops Manager</td><td>Sharjah</td><td><span class="chip chip-red">Resigned</span></td><td><button class="btn btn-secondary btn-sm">View</button></td></tr>
+          </tbody>
+        </table>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;font-size:12px;color:#64748b;">
+          <span>Showing 1–5 of 248</span>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-secondary btn-sm">← Prev</button>
+            <button class="btn btn-primary btn-sm">1</button>
+            <button class="btn btn-secondary btn-sm">2</button>
+            <button class="btn btn-secondary btn-sm">3</button>
+            <button class="btn btn-secondary btn-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 3: CHAT -->
+<div class="screen-label">Screen 3 — Chat</div>
+<div class="screen" style="min-height:680px;">
+  <!-- Sidebar -->
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item"><span class="sb-icon">🏖️</span>Leave</div>
+    <div class="sb-item on"><span class="sb-icon">💬</span>Chat<span class="sb-badge">12</span></div>
+    <div class="sb-bottom"><div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div></div>
+  </div>
+  <!-- Chat panel -->
+  <div style="display:flex;flex:1;overflow:hidden;">
+    <!-- Conversation list -->
+    <div style="width:260px;background:#1e293b;display:flex;flex-direction:column;border-right:1px solid #334155;">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #334155;">
+        <span style="color:#818cf8;font-weight:700;font-size:15px;">Chat</span>
+        <div style="display:flex;gap:6px;">
+          <button style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">🔖</button>
+          <button style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer;">+</button>
+        </div>
+      </div>
+      <div style="padding:10px 12px;">
+        <div style="background:#0f172a;border-radius:8px;padding:7px 12px;display:flex;align-items:center;gap:6px;font-size:12px;color:#64748b;">🔍 Search...</div>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:8px 0;">
+        <div style="font-size:10px;font-weight:700;color:#6366f1;letter-spacing:2px;padding:8px 14px 4px;text-transform:uppercase;">Direct Messages</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#312e81;cursor:pointer;">
+          <div style="position:relative;"><div class="sb-avatar" style="width:32px;height:32px;">AK</div><span class="pdot pdot-green" style="position:absolute;bottom:0;right:0;border:2px solid #1e293b;"></span></div>
+          <div style="flex:1;min-width:0;"><div style="color:#fff;font-size:13px;font-weight:600;">Ahmed Khalid</div><div style="color:#94a3b8;font-size:11px;truncate;">Sure, I'll send it now</div></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;"><span style="font-size:10px;color:#64748b;">10:42</span><span style="background:#4f46e5;color:#fff;font-size:10px;border-radius:10px;padding:1px 6px;">3</span></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;">
+          <div style="position:relative;"><div class="sb-avatar" style="width:32px;height:32px;background:#0891b2;">SR</div><span class="pdot pdot-yellow" style="position:absolute;bottom:0;right:0;border:2px solid #1e293b;"></span></div>
+          <div style="flex:1;min-width:0;"><div style="color:#a5b4fc;font-size:13px;">Sara Rashid</div><div style="color:#64748b;font-size:11px;">In a meeting 🟡</div></div>
+          <span style="font-size:10px;color:#64748b;">09:15</span>
+        </div>
+        <div style="font-size:10px;font-weight:700;color:#6366f1;letter-spacing:2px;padding:8px 14px 4px;text-transform:uppercase;">Groups</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;">
+          <div class="sb-avatar" style="width:32px;height:32px;background:#7c3aed;">IT</div>
+          <div style="flex:1;min-width:0;"><div style="color:#a5b4fc;font-size:13px;">IT Team</div><div style="color:#64748b;font-size:11px;">📎 design_v2.fig</div></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;"><span style="font-size:10px;color:#64748b;">Yesterday</span><span style="background:#4f46e5;color:#fff;font-size:10px;border-radius:10px;padding:1px 6px;">9</span></div>
+        </div>
+        <div style="font-size:10px;font-weight:700;color:#6366f1;letter-spacing:2px;padding:8px 14px 4px;text-transform:uppercase;">Channels</div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;">
+          <div style="color:#94a3b8;font-size:16px;width:32px;text-align:center;">#</div>
+          <div style="flex:1;"><div style="color:#a5b4fc;font-size:13px;">general</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;">
+          <div style="color:#94a3b8;font-size:16px;width:32px;text-align:center;">#</div>
+          <div style="flex:1;"><div style="color:#a5b4fc;font-size:13px;">announcements</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- Chat area -->
+    <div style="flex:1;display:flex;flex-direction:column;background:#f8fafc;">
+      <!-- Chat header -->
+      <div style="display:flex;align-items:center;padding:12px 18px;border-bottom:1px solid #e2e8f0;background:#fff;gap:12px;">
+        <div style="position:relative;"><div class="sb-avatar" style="width:36px;height:36px;">AK</div><span class="pdot pdot-green" style="position:absolute;bottom:0;right:0;border:2px solid #fff;"></span></div>
+        <div><div style="font-weight:700;font-size:14px;color:#1e293b;">Ahmed Khalid</div><div style="font-size:11px;color:#22c55e;">Online</div></div>
+        <div style="margin-left:auto;display:flex;gap:4px;">
+          <button style="background:none;border:none;font-size:16px;cursor:pointer;padding:6px;border-radius:8px;" title="Pin">📌</button>
+          <button style="background:none;border:none;font-size:16px;cursor:pointer;padding:6px;border-radius:8px;" title="Search">🔍</button>
+          <button style="background:none;border:none;font-size:16px;cursor:pointer;padding:6px;border-radius:8px;" title="Call">📞</button>
+          <button style="background:none;border:none;font-size:16px;cursor:pointer;padding:6px;border-radius:8px;" title="Video">📹</button>
+        </div>
+      </div>
+      <!-- Messages -->
+      <div style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <div style="text-align:center;font-size:11px;color:#94a3b8;margin:8px 0;">— Today —</div>
+        <!-- Incoming -->
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <div class="sb-avatar" style="width:28px;height:28px;font-size:11px;">AK</div>
+          <div style="max-width:60%;">
+            <div style="font-size:11px;color:#6366f1;font-weight:600;margin-bottom:3px;">Ahmed Khalid</div>
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:13px;color:#1e293b;box-shadow:0 1px 4px rgba(0,0,0,0.06);">Hey, can you review the leave policy document I shared?</div>
+            <div style="font-size:10px;color:#94a3b8;margin-top:3px;">10:38</div>
+          </div>
+        </div>
+        <!-- Outgoing -->
+        <div style="display:flex;align-items:flex-end;gap:8px;flex-direction:row-reverse;">
+          <div style="max-width:60%;">
+            <div style="background:#4f46e5;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:13px;color:#fff;">Sure! Give me 10 minutes, I'll check it now 👍</div>
+            <div style="font-size:10px;color:#94a3b8;margin-top:3px;text-align:right;">10:40 ✓✓</div>
+          </div>
+        </div>
+        <!-- Incoming with reaction -->
+        <div style="display:flex;align-items:flex-end;gap:8px;">
+          <div class="sb-avatar" style="width:28px;height:28px;font-size:11px;">AK</div>
+          <div style="max-width:60%;">
+            <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:13px;color:#1e293b;box-shadow:0 1px 4px rgba(0,0,0,0.06);">Sure, I'll send it now</div>
+            <div style="display:flex;gap:4px;margin-top:4px;"><span style="background:#f1f5f9;border-radius:20px;padding:2px 8px;font-size:12px;">👍 2</span><span style="background:#f1f5f9;border-radius:20px;padding:2px 8px;font-size:12px;">❤️ 1</span></div>
+            <div style="font-size:10px;color:#94a3b8;margin-top:3px;">10:42</div>
+          </div>
+        </div>
+        <!-- Typing indicator -->
+        <div style="display:flex;align-items:center;gap:8px;padding:4px 0;">
+          <div class="sb-avatar" style="width:24px;height:24px;font-size:10px;">AK</div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 14px;display:flex;gap:4px;align-items:center;">
+            <span style="width:6px;height:6px;background:#94a3b8;border-radius:50%;animation:bounce 1s infinite;"></span>
+            <span style="width:6px;height:6px;background:#94a3b8;border-radius:50%;animation:bounce 1s .15s infinite;"></span>
+            <span style="width:6px;height:6px;background:#94a3b8;border-radius:50%;animation:bounce 1s .3s infinite;"></span>
+          </div>
+          <span style="font-size:11px;color:#94a3b8;">Ahmed is typing...</span>
+        </div>
+      </div>
+      <!-- Input area -->
+      <div style="border-top:1px solid #e2e8f0;background:#fff;padding:12px 16px;">
+        <div style="display:flex;gap:6px;margin-bottom:8px;">
+          <button style="background:none;border:none;font-size:12px;font-weight:700;color:#64748b;padding:3px 7px;border-radius:5px;cursor:pointer;border:1px solid #e2e8f0;">B</button>
+          <button style="background:none;border:none;font-size:12px;font-style:italic;color:#64748b;padding:3px 7px;border-radius:5px;cursor:pointer;border:1px solid #e2e8f0;">I</button>
+          <button style="background:none;border:none;font-size:12px;font-family:monospace;color:#64748b;padding:3px 7px;border-radius:5px;cursor:pointer;border:1px solid #e2e8f0;">`</button>
+          <button style="background:none;border:none;font-size:12px;color:#64748b;padding:3px 7px;border-radius:5px;cursor:pointer;border:1px solid #e2e8f0;">@</button>
+          <button style="background:none;border:none;font-size:12px;color:#64748b;padding:3px 7px;border-radius:5px;cursor:pointer;border:1px solid #e2e8f0;">🕐</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button style="background:none;border:none;font-size:18px;cursor:pointer;color:#64748b;">📎</button>
+          <div style="flex:1;border:1px solid #e2e8f0;border-radius:12px;padding:9px 14px;font-size:13px;color:#94a3b8;background:#f8fafc;">Type a message... (@ to mention, Shift+Enter for new line)</div>
+          <button style="background:none;border:none;font-size:18px;cursor:pointer;color:#64748b;">😊</button>
+          <button style="background:#4f46e5;border:none;border-radius:10px;padding:9px 14px;color:#fff;font-size:14px;cursor:pointer;">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 4: ATTENDANCE -->
+<div class="screen-label">Screen 4 — Attendance</div>
+<div class="screen">
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item"><span class="sb-icon">🏖️</span>Leave</div>
+    <div class="sb-item on"><span class="sb-icon">📍</span>Attendance</div>
+    <div class="sb-item"><span class="sb-icon">💬</span>Chat</div>
+    <div class="sb-bottom"><div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div></div>
+  </div>
+  <div class="main">
+    <div class="topbar"><div class="topbar-title">Attendance</div><div class="topbar-right"><div class="search">🔍 Search...</div><button class="btn btn-primary">⬇ Export</button></div></div>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">✅</div><div class="stat-val">218</div><div class="stat-lbl">Present Today</div><div class="stat-chg">94% attendance</div></div>
+        <div class="stat"><div class="stat-icon">❌</div><div class="stat-val">14</div><div class="stat-lbl">Absent Today</div><div class="stat-chg down">6% absent</div></div>
+        <div class="stat"><div class="stat-icon">⏰</div><div class="stat-val">23</div><div class="stat-lbl">Late Arrivals</div><div class="stat-chg down">↑ 5 vs yesterday</div></div>
+        <div class="stat"><div class="stat-icon">🏠</div><div class="stat-val">8</div><div class="stat-lbl">Work From Home</div><div class="stat-chg">Approved</div></div>
+      </div>
+      <div class="row2">
+        <div class="card">
+          <div class="card-title">My Attendance — July 2025</div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;">
+            <div style="font-size:10px;color:#94a3b8;padding:4px;">S</div><div style="font-size:10px;color:#94a3b8;padding:4px;">M</div><div style="font-size:10px;color:#94a3b8;padding:4px;">T</div><div style="font-size:10px;color:#94a3b8;padding:4px;">W</div><div style="font-size:10px;color:#94a3b8;padding:4px;">T</div><div style="font-size:10px;color:#94a3b8;padding:4px;">F</div><div style="font-size:10px;color:#94a3b8;padding:4px;">S</div>
+            <div style="padding:6px;font-size:12px;color:#94a3b8;"></div>
+            <div style="padding:6px;font-size:12px;background:#dcfce7;border-radius:6px;color:#16a34a;font-weight:600;">1</div>
+            <div style="padding:6px;font-size:12px;background:#dcfce7;border-radius:6px;color:#16a34a;font-weight:600;">2</div>
+            <div style="padding:6px;font-size:12px;background:#dcfce7;border-radius:6px;color:#16a34a;font-weight:600;">3</div>
+            <div style="padding:6px;font-size:12px;background:#dcfce7;border-radius:6px;color:#16a34a;font-weight:600;">4</div>
+            <div style="padding:6px;font-size:12px;background:#f1f5f9;border-radius:6px;color:#94a3b8;">5</div>
+            <div style="padding:6px;font-size:12px;background:#f1f5f9;border-radius:6px;color:#94a3b8;">6</div>
+            <div style="padding:6px;font-size:12px;background:#dcfce7;border-radius:6px;color:#16a34a;font-weight:600;">7</div>
+            <div style="padding:6px;font-size:12px;background:#fee2e2;border-radius:6px;color:#dc2626;font-weight:600;">8</div>
+            <div style="padding:6px;font-size:12px;background:#dcfce7;border-radius:6px;color:#16a34a;font-weight:600;">9</div>
+            <div style="padding:6px;font-size:12px;background:#fef9c3;border-radius:6px;color:#ca8a04;font-weight:600;">10</div>
+            <div style="padding:6px;font-size:12px;background:#dcfce7;border-radius:6px;color:#16a34a;font-weight:600;">11</div>
+            <div style="padding:6px;font-size:12px;background:#f1f5f9;border-radius:6px;color:#94a3b8;">12</div>
+            <div style="padding:6px;font-size:12px;background:#f1f5f9;border-radius:6px;color:#94a3b8;">13</div>
+            <div style="padding:6px;font-size:12px;background:#4f46e5;border-radius:6px;color:#fff;font-weight:700;">14</div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:12px;font-size:11px;">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#dcfce7;border-radius:3px;display:inline-block;"></span>Present</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#fee2e2;border-radius:3px;display:inline-block;"></span>Absent</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#fef9c3;border-radius:3px;display:inline-block;"></span>Late</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;background:#f1f5f9;border-radius:3px;display:inline-block;"></span>Weekend</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Today's Summary</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8fafc;border-radius:8px;"><span style="font-size:13px;color:#374151;">Clock In</span><span style="font-size:14px;font-weight:700;color:#16a34a;">09:02 AM</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8fafc;border-radius:8px;"><span style="font-size:13px;color:#374151;">Clock Out</span><span style="font-size:13px;color:#94a3b8;">Not yet</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8fafc;border-radius:8px;"><span style="font-size:13px;color:#374151;">Hours Worked</span><span style="font-size:14px;font-weight:700;color:#4f46e5;">5h 42m</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;background:#f8fafc;border-radius:8px;"><span style="font-size:13px;color:#374151;">Shift</span><span style="font-size:13px;color:#374151;">Morning (9AM–6PM)</span></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px;">🔴 Clock Out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 5: PERFORMANCE -->
+<div class="screen-label">Screen 5 — Performance</div>
+<div class="screen">
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item on"><span class="sb-icon">📈</span>Performance</div>
+    <div class="sb-item"><span class="sb-icon">🎯</span>Recruitment</div>
+    <div class="sb-bottom"><div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div></div>
+  </div>
+  <div class="main">
+    <div class="topbar"><div class="topbar-title">Performance</div><div class="topbar-right"><button class="btn btn-primary">+ New Appraisal</button></div></div>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">📋</div><div class="stat-val">24</div><div class="stat-lbl">Active Appraisals</div></div>
+        <div class="stat"><div class="stat-icon">🎯</div><div class="stat-val">186</div><div class="stat-lbl">Goals Set</div></div>
+        <div class="stat"><div class="stat-icon">⭐</div><div class="stat-val">4.2</div><div class="stat-lbl">Avg Rating</div></div>
+        <div class="stat"><div class="stat-icon">✅</div><div class="stat-val">68%</div><div class="stat-lbl">Goals Completed</div></div>
+      </div>
+      <div class="row2">
+        <div class="tbl-wrap">
+          <div class="tbl-bar"><div class="tbl-bar-title">Appraisal Cycles</div><button class="btn btn-primary btn-sm">+ New</button></div>
+          <table>
+            <thead><tr><th>Employee</th><th>Period</th><th>Rating</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="avatar-sm">AK</span>Ahmed Khalid</td><td>Q2 2025</td><td>⭐ 4.5</td><td><span class="chip chip-green">Completed</span></td></tr>
+              <tr><td><span class="avatar-sm">SR</span>Sara Rashid</td><td>Q2 2025</td><td>⭐ 4.2</td><td><span class="chip chip-yellow">In Review</span></td></tr>
+              <tr><td><span class="avatar-sm">MJ</span>Mohammed J.</td><td>Q2 2025</td><td>—</td><td><span class="chip chip-blue">Self Review</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">Rating Distribution</div>
+          <div class="bar-chart">
+            <div class="bar-wrap"><div class="bar" style="height:20px;"><span class="bar-val">4</span></div><div class="bar-lbl">1★</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:30px;"><span class="bar-val">8</span></div><div class="bar-lbl">2★</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:50px;"><span class="bar-val">22</span></div><div class="bar-lbl">3★</div></div>
+            <div class="bar-wrap"><div class="bar hi" style="height:80px;"><span class="bar-val">48</span></div><div class="bar-lbl">4★</div></div>
+            <div class="bar-wrap"><div class="bar" style="height:60px;"><span class="bar-val">36</span></div><div class="bar-lbl">5★</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 6: RECRUITMENT -->
+<div class="screen-label">Screen 6 — Recruitment</div>
+<div class="screen">
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item on"><span class="sb-icon">🎯</span>Recruitment</div>
+    <div class="sb-bottom"><div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div></div>
+  </div>
+  <div class="main">
+    <div class="topbar"><div class="topbar-title">Recruitment</div><div class="topbar-right"><button class="btn btn-primary">+ Post Job</button></div></div>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">📋</div><div class="stat-val">7</div><div class="stat-lbl">Open Positions</div></div>
+        <div class="stat"><div class="stat-icon">👤</div><div class="stat-val">84</div><div class="stat-lbl">Total Applicants</div></div>
+        <div class="stat"><div class="stat-icon">🗓️</div><div class="stat-val">12</div><div class="stat-lbl">Interviews Today</div></div>
+        <div class="stat"><div class="stat-icon">✅</div><div class="stat-val">3</div><div class="stat-lbl">Offers Sent</div></div>
+      </div>
+      <!-- Kanban pipeline -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;">
+        <div style="background:#f8fafc;border-radius:10px;padding:12px;">
+          <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Applied <span style="background:#e2e8f0;border-radius:10px;padding:1px 7px;font-size:10px;">24</span></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:#1e293b;">Rania Hassan</div><div style="font-size:11px;color:#64748b;">Sr. Developer</div><div style="margin-top:6px;"><span class="chip chip-blue" style="font-size:10px;">New</span></div></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;"><div style="font-size:12px;font-weight:600;color:#1e293b;">Tariq Noor</div><div style="font-size:11px;color:#64748b;">Sr. Developer</div><div style="margin-top:6px;"><span class="chip chip-blue" style="font-size:10px;">New</span></div></div>
+        </div>
+        <div style="background:#f8fafc;border-radius:10px;padding:12px;">
+          <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Screening <span style="background:#e2e8f0;border-radius:10px;padding:1px 7px;font-size:10px;">18</span></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:#1e293b;">Layla Ahmed</div><div style="font-size:11px;color:#64748b;">UX Designer</div><div style="margin-top:6px;"><span class="chip chip-yellow" style="font-size:10px;">In Progress</span></div></div>
+        </div>
+        <div style="background:#f8fafc;border-radius:10px;padding:12px;">
+          <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Interview <span style="background:#e2e8f0;border-radius:10px;padding:1px 7px;font-size:10px;">12</span></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:8px;"><div style="font-size:12px;font-weight:600;color:#1e293b;">Khalid Mansoor</div><div style="font-size:11px;color:#64748b;">Product Manager</div><div style="margin-top:6px;"><span class="chip chip-purple" style="font-size:10px;">Round 2</span></div></div>
+        </div>
+        <div style="background:#f8fafc;border-radius:10px;padding:12px;">
+          <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Offer <span style="background:#e2e8f0;border-radius:10px;padding:1px 7px;font-size:10px;">3</span></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;"><div style="font-size:12px;font-weight:600;color:#1e293b;">Nour Al-Din</div><div style="font-size:11px;color:#64748b;">DevOps Engineer</div><div style="margin-top:6px;"><span class="chip chip-green" style="font-size:10px;">Offer Sent</span></div></div>
+        </div>
+        <div style="background:#f8fafc;border-radius:10px;padding:12px;">
+          <div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">Hired <span style="background:#dcfce7;border-radius:10px;padding:1px 7px;font-size:10px;color:#16a34a;">5</span></div>
+          <div style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;"><div style="font-size:12px;font-weight:600;color:#1e293b;">Amira Saleh</div><div style="font-size:11px;color:#64748b;">Data Analyst</div><div style="margin-top:6px;"><span class="chip chip-green" style="font-size:10px;">✓ Hired</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 7: LOGIN -->
+<div class="screen-label">Screen 7 — Login</div>
+<div class="screen" style="min-height:500px;">
+  <div style="flex:1;background:linear-gradient(135deg,#4f46e5 0%,#312e81 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px;color:#fff;">
+    <div style="font-size:32px;font-weight:800;margin-bottom:12px;">WorkSuite</div>
+    <div style="font-size:15px;opacity:0.85;text-align:center;line-height:1.7;max-width:280px;">All-in-one HR platform for modern teams. Manage your entire workforce from one place.</div>
+    <div style="margin-top:32px;display:flex;flex-direction:column;gap:14px;width:100%;max-width:280px;">
+      <div style="display:flex;align-items:center;gap:12px;font-size:14px;"><div style="width:22px;height:22px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div>Employee Management</div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:14px;"><div style="width:22px;height:22px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div>Leave & Attendance</div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:14px;"><div style="width:22px;height:22px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div>Real-time Chat & Collaboration</div>
+      <div style="display:flex;align-items:center;gap:12px;font-size:14px;"><div style="width:22px;height:22px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;">✓</div>Performance & Recruitment</div>
+    </div>
+  </div>
+  <div style="width:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 40px;background:#fff;">
+    <div style="display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#1e293b;margin-bottom:32px;"><div style="width:36px;height:36px;background:#4f46e5;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;">W</div>WorkSuite</div>
+    <div style="font-size:22px;font-weight:700;color:#1e293b;margin-bottom:6px;align-self:flex-start;">Welcome back</div>
+    <div style="font-size:13px;color:#94a3b8;margin-bottom:28px;align-self:flex-start;">Sign in to your account</div>
+    <div style="width:100%;display:flex;flex-direction:column;gap:16px;">
+      <div class="fg"><label>Email Address</label><input type="email" placeholder="you@company.com" style="width:100%;"/></div>
+      <div class="fg"><label>Password</label><input type="password" placeholder="••••••••" style="width:100%;"/></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;"><label style="display:flex;align-items:center;gap:6px;color:#374151;cursor:pointer;"><input type="checkbox"/> Remember me</label><a href="#" style="color:#4f46e5;text-decoration:none;font-weight:600;">Forgot password?</a></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:15px;">Sign In</button>
+    </div>
+    <div style="font-size:12px;color:#94a3b8;margin-top:24px;text-align:center;">Protected by Keycloak SSO · Multi-tenant secure login</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 8: CALENDAR -->
+<div class="screen-label">Screen 8 — Calendar</div>
+<div class="screen">
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item on"><span class="sb-icon">📅</span>Calendar</div>
+    <div class="sb-item"><span class="sb-icon">💬</span>Chat</div>
+    <div class="sb-bottom"><div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div></div>
+  </div>
+  <div class="main">
+    <div class="topbar"><div class="topbar-title">Calendar — July 2025</div><div class="topbar-right"><button class="btn btn-secondary">← Prev</button><button class="btn btn-secondary">Next →</button><button class="btn btn-primary">+ Add Event</button></div></div>
+    <div class="content" style="display:grid;grid-template-columns:1fr 280px;gap:16px;">
+      <div class="card" style="padding:16px;">
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:600;color:#94a3b8;padding:6px;">Sun</div><div style="font-size:11px;font-weight:600;color:#94a3b8;padding:6px;">Mon</div><div style="font-size:11px;font-weight:600;color:#94a3b8;padding:6px;">Tue</div><div style="font-size:11px;font-weight:600;color:#94a3b8;padding:6px;">Wed</div><div style="font-size:11px;font-weight:600;color:#94a3b8;padding:6px;">Thu</div><div style="font-size:11px;font-weight:600;color:#94a3b8;padding:6px;">Fri</div><div style="font-size:11px;font-weight:600;color:#94a3b8;padding:6px;">Sat</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;">
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">1</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">2</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">3</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">4</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f1f5f9;"><div style="font-size:12px;color:#94a3b8;">5</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f1f5f9;"><div style="font-size:12px;color:#94a3b8;">6</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">7</div><div style="background:#4f46e5;color:#fff;font-size:10px;border-radius:4px;padding:1px 4px;margin-top:3px;">📅 Team Meeting</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">8</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">9</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">10</div><div style="background:#ef4444;color:#fff;font-size:10px;border-radius:4px;padding:1px 4px;margin-top:3px;">🎌 Holiday</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f8fafc;"><div style="font-size:12px;font-weight:600;color:#374151;">11</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f1f5f9;"><div style="font-size:12px;color:#94a3b8;">12</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#f1f5f9;"><div style="font-size:12px;color:#94a3b8;">13</div></div>
+          <div style="min-height:70px;padding:6px;border-radius:6px;background:#ede9fe;border:2px solid #4f46e5;"><div style="font-size:12px;font-weight:700;color:#4f46e5;">14</div><div style="font-size:10px;color:#4f46e5;font-weight:600;">Today</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card">
+          <div class="card-title">July 14 Events</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="border-left:3px solid #4f46e5;padding:8px 10px;background:#f8fafc;border-radius:0 8px 8px 0;">
+              <div style="font-size:12px;font-weight:700;color:#1e293b;">Q3 Planning Meeting</div>
+              <div style="font-size:11px;color:#64748b;">10:00 AM – 11:30 AM</div>
+              <div style="margin-top:4px;"><span class="chip chip-blue" style="font-size:10px;">Meeting</span></div>
+              <button style="margin-top:6px;background:none;border:none;color:#4f46e5;font-size:11px;font-weight:600;cursor:pointer;padding:0;">💬 Open Meeting Chat</button>
+            </div>
+            <div style="border-left:3px solid #22c55e;padding:8px 10px;background:#f8fafc;border-radius:0 8px 8px 0;">
+              <div style="font-size:12px;font-weight:700;color:#1e293b;">Ahmed Birthday 🎂</div>
+              <div style="font-size:11px;color:#64748b;">All Day</div>
+              <div style="margin-top:4px;"><span class="chip chip-green" style="font-size:10px;">Birthday</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Upcoming</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+            <div style="display:flex;justify-content:space-between;"><span style="color:#374151;">Jul 18 — Company Event</span><span class="chip chip-purple" style="font-size:10px;">Event</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#374151;">Jul 21 — Public Holiday</span><span class="chip chip-red" style="font-size:10px;">Holiday</span></div>
+            <div style="display:flex;justify-content:space-between;"><span style="color:#374151;">Jul 25 — HR Review</span><span class="chip chip-blue" style="font-size:10px;">Meeting</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ SCREEN 9: HELPDESK -->
+<div class="screen-label">Screen 9 — Helpdesk</div>
+<div class="screen">
+  <div class="sb">
+    <div class="sb-logo"><div class="sb-logo-icon">W</div>WorkSuite</div>
+    <div class="sb-sec">Main</div>
+    <div class="sb-item"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item"><span class="sb-icon">👥</span>Employees</div>
+    <div class="sb-item on"><span class="sb-icon">🎫</span>Helpdesk</div>
+    <div class="sb-bottom"><div class="sb-user"><div class="sb-avatar">TR</div><div><div style="color:#fff;font-size:12px;font-weight:600;">Tejeswara R.</div><div style="font-size:11px;color:#6366f1;">HR Admin</div></div></div></div>
+  </div>
+  <div class="main">
+    <div class="topbar"><div class="topbar-title">Helpdesk</div><div class="topbar-right"><button class="btn btn-primary">+ New Ticket</button></div></div>
+    <div class="content">
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">🎫</div><div class="stat-val">42</div><div class="stat-lbl">Open Tickets</div></div>
+        <div class="stat"><div class="stat-icon">⏳</div><div class="stat-val">18</div><div class="stat-lbl">In Progress</div></div>
+        <div class="stat"><div class="stat-icon">✅</div><div class="stat-val">124</div><div class="stat-lbl">Resolved</div></div>
+        <div class="stat"><div class="stat-icon">⚡</div><div class="stat-val">4.2h</div><div class="stat-lbl">Avg Resolution</div></div>
+      </div>
+      <div class="tbl-wrap">
+        <div class="tbl-bar"><div class="tbl-bar-title">All Tickets</div><div class="tbl-search">🔍 Search...</div><button class="btn btn-secondary btn-sm">🔽 Filter</button></div>
+        <table>
+          <thead><tr><th>Ticket ID</th><th>Subject</th><th>Raised By</th><th>Priority</th><th>Status</th><th>Assigned To</th><th>Created</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600;color:#4f46e5;">#TKT-0042</td><td>Cannot access payslip portal</td><td><span class="avatar-sm">AK</span>Ahmed K.</td><td><span class="chip chip-red">High</span></td><td><span class="chip chip-yellow">Open</span></td><td>IT Support</td><td>Jul 14</td></tr>
+            <tr><td style="font-weight:600;color:#4f46e5;">#TKT-0041</td><td>Leave balance incorrect</td><td><span class="avatar-sm">SR</span>Sara R.</td><td><span class="chip chip-yellow">Medium</span></td><td><span class="chip chip-blue">In Progress</span></td><td>HR Team</td><td>Jul 13</td></tr>
+            <tr><td style="font-weight:600;color:#4f46e5;">#TKT-0040</td><td>Laptop keyboard not working</td><td><span class="avatar-sm">MJ</span>Mohammed J.</td><td><span class="chip chip-gray">Low</span></td><td><span class="chip chip-green">Resolved</span></td><td>IT Support</td><td>Jul 12</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+</style>
+<div style="text-align:center;padding:40px;color:#94a3b8;font-size:13px;">
+  WorkSuite UI Mockups — 9 Screens: Dashboard · Employees · Chat · Attendance · Performance · Recruitment · Login · Calendar · Helpdesk
+</div>
+</body>
+</html>

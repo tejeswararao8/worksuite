@@ -29,7 +29,10 @@ public class PresenceController {
     public ResponseEntity<ApiResponse<Void>> updatePresence(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody ChatDto.UpdatePresenceRequest request) {
-        presenceService.updateStatus(UUID.fromString(jwt.getSubject()), request.getStatus());
+        presenceService.updateStatus(
+            UUID.fromString(jwt.getSubject()),
+            request.getStatus(),
+            request.getCustomStatus());
         return ResponseEntity.ok(ApiResponse.success("Presence updated", null));
     }
 

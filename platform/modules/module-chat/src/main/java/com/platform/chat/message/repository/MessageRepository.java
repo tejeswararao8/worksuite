@@ -19,8 +19,8 @@ public interface MessageRepository extends MongoRepository<Message, String> {
 
     List<Message> findByThreadId(String threadId);
 
-    // Full-text search within a conversation
-    @Query("{ 'conversationId': ?0, 'content': { $regex: ?1, $options: 'i' }, 'deletedForEveryone': false }")
+    // Full-text search within a conversation (pass null conversationId for global search)
+    @Query("{ $and: [ { $or: [ { 'conversationId': ?0 }, { $expr: { $eq: [?0, null] } } ] }, { 'content': { $regex: ?1, $options: 'i' } }, { 'deletedForEveryone': false } ] }")
     Page<Message> searchByContent(String conversationId, String query, Pageable pageable);
 
     // Search with date range
@@ -30,4 +30,12 @@ public interface MessageRepository extends MongoRepository<Message, String> {
     // Search by sender
     @Query("{ 'conversationId': ?0, 'senderId': ?1, 'deletedForEveryone': false }")
     Page<Message> findBySender(String conversationId, UUID senderId, Pageable pageable);
+
+    // Count messages not yet read by a specific user (excluding their own)
+    @Query("{ 'conversationId': ?0, 'senderId': { $ne: ?1 }, 'deletedForEveryone': false, 'readBy.userId': { $ne: ?1 } }")
+    long countUnreadForUser(String conversationId, UUID userId);
+
+    // Find scheduled messages due for dispatch
+    @Query("{ 'scheduledAt': { $ne: null, $lte: ?0 }, 'status': 'SENT' }")
+    List<Message> findDueScheduledMessages(Instant now);
 }

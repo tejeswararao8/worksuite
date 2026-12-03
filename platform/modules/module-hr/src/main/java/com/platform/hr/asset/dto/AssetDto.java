@@ -2,8 +2,10 @@ package com.platform.hr.asset.dto;
 
 import com.platform.hr.asset.entity.Asset.AssetStatus;
 import com.platform.hr.asset.entity.Asset.AssetType;
+import com.platform.hr.asset.entity.AssetHistory.EventType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -46,6 +48,25 @@ public class AssetDto {
     public static class ReturnRequest {
         private String notes;
         private AssetStatus newStatus;
+    }
+
+    @Data
+    public static class RepairRequest {
+        @NotBlank private String vendor;
+        private Double repairCost;
+        private String notes;
+    }
+
+    @Data @Builder
+    public static class HistoryResponse {
+        private UUID id;
+        private EventType eventType;
+        private String employeeName;
+        private UUID performedBy;
+        private LocalDateTime eventAt;
+        private String notes;
+        private String vendor;
+        private Double repairCost;
     }
 
     @Data

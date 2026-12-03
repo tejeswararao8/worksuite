@@ -28,9 +28,13 @@ public class PresenceService {
         broadcast(userId, PresenceStatus.OFFLINE);
     }
 
+    public void updateStatus(UUID userId, PresenceStatus status, String customStatus) {
+        save(userId, status, customStatus);
+        broadcast(userId, status, customStatus);
+    }
+
     public void updateStatus(UUID userId, PresenceStatus status) {
-        save(userId, status);
-        broadcast(userId, status);
+        updateStatus(userId, status, null);
     }
 
     public PresenceStatus getStatus(UUID userId) {
@@ -44,6 +48,7 @@ public class PresenceService {
             .map(p -> ChatDto.PresenceResponse.builder()
                 .userId(p.getUserId())
                 .status(p.getStatus())
+                .customStatus(p.getCustomStatus())
                 .lastActiveAt(p.getLastActiveAt())
                 .build())
             .orElse(ChatDto.PresenceResponse.builder()
@@ -52,23 +57,32 @@ public class PresenceService {
                 .build());
     }
 
-    private void save(UUID userId, PresenceStatus status) {
+    private void save(UUID userId, PresenceStatus status, String customStatus) {
         UserPresence presence = UserPresence.builder()
             .userId(userId)
             .status(status)
+            .customStatus(customStatus)
             .lastActiveAt(Instant.now())
             .ttl(status == PresenceStatus.ONLINE ? 60L : 300L)
             .build();
         presenceRepository.save(presence);
     }
 
-    private void broadcast(UUID userId, PresenceStatus status) {
+    private void save(UUID userId, PresenceStatus status) {
+        save(userId, status, null);
+    }
+
+    private void broadcast(UUID userId, PresenceStatus status, String customStatus) {
         ChatDto.PresenceResponse event = ChatDto.PresenceResponse.builder()
             .userId(userId)
             .status(status)
+            .customStatus(customStatus)
             .lastActiveAt(Instant.now())
             .build();
-        // Broadcast to all subscribers watching this user's presence
         messagingTemplate.convertAndSend("/topic/presence." + userId, event);
+    }
+
+    private void broadcast(UUID userId, PresenceStatus status) {
+        broadcast(userId, status, null);
     }
 }

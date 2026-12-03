@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useChat } from '../../hooks/useChat';
 import { useWebSocket } from '../../hooks/useWebSocket';
 import { usePresence } from '../../hooks/usePresence';
 import { useTyping } from '../../hooks/useTyping';
 import { useAuth } from '../../context/AuthContext';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { chatApi } from '../../api/services';
+import toast from 'react-hot-toast';
 
 import ConversationList from './components/ConversationList';
 import ChatHeader from './components/ChatHeader';
@@ -11,12 +14,17 @@ import MessageThread from './components/MessageThread';
 import MessageInput from './components/MessageInput';
 import MessageSearch from './components/MessageSearch';
 import EditMessageModal from './components/EditMessageModal';
+import ForwardMessageModal from './components/ForwardMessageModal';
+import SavedMessagesPanel from './components/SavedMessagesPanel';
 
 export default function ChatPage() {
   const { user } = useAuth();
+  const qc = useQueryClient();
   const [replyTo, setReplyTo] = useState(null);
   const [editingMessage, setEditingMessage] = useState(null);
+  const [forwardingMessage, setForwardingMessage] = useState(null);
   const [showSearch, setShowSearch] = useState(false);
+  const [showSaved, setShowSaved] = useState(false);
 
   const {
     conversations, loadingConversations,
@@ -41,7 +49,24 @@ export default function ChatPage() {
     conversationId: activeConversationId,
   });
 
+  // Saved messages
+  const { data: savedMessages = [] } = useQuery({
+    queryKey: ['saved-messages'],
+    queryFn: () => chatApi.getSavedMessages().then((r) => r.data.data),
+  });
+
+  const saveMutation = useMutation({
+    mutationFn: (messageId) => chatApi.saveMessage(messageId),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['saved-messages'] }); toast.success('Message saved'); },
+  });
+
+  const unsaveMutation = useMutation({
+    mutationFn: (messageId) => chatApi.unsaveMessage(messageId),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['saved-messages'] }); toast.success('Removed from saved'); },
+  });
+
   const activeConversation = conversations.find((c) => c.id === activeConversationId);
+  const savedMessageIdSet = useMemo(() => new Set(savedMessages.map((s) => s.messageId)), [savedMessages]);
 
   return (
     <div className="flex h-[calc(100vh-56px)] bg-slate-50 overflow-hidden">
@@ -53,6 +78,7 @@ export default function ChatPage() {
         onSelect={selectConversation}
         getStatus={getStatus}
         currentUserId={user?.userId}
+        onShowSaved={() => setShowSaved((s) => !s)}
       />
 
       {/* Center: chat area */}
@@ -76,10 +102,10 @@ export default function ChatPage() {
               onEdit={setEditingMessage}
               onDelete={deleteMessage}
               onPin={pinMessage}
-              onForward={(msg) => {
-                // Forward: open new conversation picker — simplified to copy content
-                navigator.clipboard.writeText(msg.content);
-              }}
+              onForward={setForwardingMessage}
+              onSave={(msg) => saveMutation.mutate(msg.id)}
+              onUnsave={(msg) => unsaveMutation.mutate(msg.id)}
+              savedMessageIds={savedMessageIdSet}
             />
 
             <MessageInput
@@ -88,6 +114,7 @@ export default function ChatPage() {
               onClearReply={() => setReplyTo(null)}
               onSend={sendMessage}
               onKeyPress={onKeyPress}
+              members={activeConversation?.members || []}
             />
           </>
         ) : (
@@ -103,12 +130,30 @@ export default function ChatPage() {
         />
       )}
 
+      {/* Right: saved messages panel */}
+      {showSaved && (
+        <SavedMessagesPanel
+          savedMessages={savedMessages}
+          onUnsave={(id) => unsaveMutation.mutate(id)}
+          onClose={() => setShowSaved(false)}
+        />
+      )}
+
       {/* Edit modal */}
       {editingMessage && (
         <EditMessageModal
           message={editingMessage}
           onSave={editMessage}
           onClose={() => setEditingMessage(null)}
+        />
+      )}
+
+      {/* Forward modal */}
+      {forwardingMessage && (
+        <ForwardMessageModal
+          message={forwardingMessage}
+          conversations={conversations}
+          onClose={() => setForwardingMessage(null)}
         />
       )}
     </div>

@@ -81,6 +81,78 @@
             <artifactId>module-chat</artifactId>
         </dependency>
 
+        <!-- Attendance Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-attendance</artifactId>
+        </dependency>
+
+        <!-- Leave Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-leave</artifactId>
+        </dependency>
+
+        <!-- Performance Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-performance</artifactId>
+        </dependency>
+
+        <!-- Recruitment Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-recruitment</artifactId>
+        </dependency>
+
+        <!-- Projects Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-projects</artifactId>
+        </dependency>
+
+        <!-- Helpdesk Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-helpdesk</artifactId>
+        </dependency>
+
+        <!-- Timesheet Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-timesheet</artifactId>
+        </dependency>
+
+        <!-- Expense Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-expense</artifactId>
+        </dependency>
+
+        <!-- Announcements Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-announcements</artifactId>
+        </dependency>
+
+        <!-- Reminders Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-reminders</artifactId>
+        </dependency>
+
+        <!-- Calendar Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-calendar</artifactId>
+        </dependency>
+
+        <!-- Workflow Module -->
+        <dependency>
+            <groupId>com.platform</groupId>
+            <artifactId>module-workflow</artifactId>
+        </dependency>
+
         <!-- PostgreSQL driver -->
         <dependency>
             <groupId>org.postgresql</groupId>

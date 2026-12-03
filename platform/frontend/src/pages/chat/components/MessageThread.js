@@ -14,6 +14,9 @@ export default function MessageThread({
   onDelete,
   onPin,
   onForward,
+  onSave,
+  onUnsave,
+  savedMessageIds = new Set(),
 }) {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -46,6 +49,9 @@ export default function MessageThread({
               onDelete={onDelete}
               onPin={onPin}
               onForward={onForward}
+              onSave={onSave}
+              onUnsave={onUnsave}
+              isSaved={savedMessageIds.has(msg.id)}
             />
           </div>
         );

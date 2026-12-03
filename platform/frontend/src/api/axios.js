@@ -4,8 +4,10 @@ import storageService from '../services/storageService';
 // Custom event — AuthContext listens to this to trigger logout without coupling to router
 export const AUTH_LOGOUT_EVENT = 'hrms:auth:logout';
 
+const API_BASE = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8081/api/v1';
+
 const api = axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL || 'http://localhost:8081/api/v1',
+  baseURL: API_BASE,
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -32,7 +34,7 @@ api.interceptors.response.use(
       if (refreshToken) {
         try {
           const { data } = await axios.post(
-            `${process.env.REACT_APP_API_BASE_URL || 'http://localhost:8081/api/v1'}/auth/refresh`,
+            `${API_BASE}/auth/refresh`,
             { refreshToken }
           );
           const newToken = data.data.accessToken;

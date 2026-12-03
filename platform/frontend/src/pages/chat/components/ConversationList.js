@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, Plus, Hash, Users, User } from 'lucide-react';
+import { Search, Plus, Hash, Users, User, Bookmark } from 'lucide-react';
 import { format } from 'date-fns';
 import PresenceDot from './PresenceDot';
 import NewConversationModal from './NewConversationModal';
@@ -11,6 +11,7 @@ export default function ConversationList({
   onSelect,
   getStatus,
   currentUserId,
+  onShowSaved,
 }) {
   const [search, setSearch] = useState('');
   const [showModal, setShowModal] = useState(false);
@@ -28,13 +29,22 @@ export default function ConversationList({
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-4 border-b border-slate-700">
         <span className="font-semibold text-indigo-400 text-lg">Chat</span>
-        <button
-          onClick={() => setShowModal(true)}
-          className="p-1.5 rounded-lg hover:bg-slate-700 transition-colors"
-          title="New conversation"
-        >
-          <Plus size={18} />
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            onClick={onShowSaved}
+            className="p-1.5 rounded-lg hover:bg-slate-700 transition-colors"
+            title="Saved messages"
+          >
+            <Bookmark size={16} />
+          </button>
+          <button
+            onClick={() => setShowModal(true)}
+            className="p-1.5 rounded-lg hover:bg-slate-700 transition-colors"
+            title="New conversation"
+          >
+            <Plus size={18} />
+          </button>
+        </div>
       </div>
 
       {/* Search */}

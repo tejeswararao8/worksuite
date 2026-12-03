@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
@@ -19,18 +20,23 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 @RestController
 @RequiredArgsConstructor
+@Validated
 @SecurityRequirement(name = "bearerAuth")
 @Tag(name = "Chat - Messages")
 public class MessageController {
+
+    private static final Pattern SAFE_SEARCH = Pattern.compile("[^\\w\\s@#\\-]");
 
     private final MessageService messageService;
     private final MinioClient minioClient;
@@ -54,7 +60,7 @@ public class MessageController {
     }
 
     @PostMapping("/chat/conversations/{conversationId}/messages")
-    @Operation(summary = "Send a message")
+    @Operation(summary = "Send a message (set scheduledAt for future delivery)")
     public ResponseEntity<ApiResponse<ChatDto.MessageResponse>> send(
             @PathVariable String conversationId,
             @AuthenticationPrincipal Jwt jwt,
@@ -66,6 +72,24 @@ public class MessageController {
                 jwt.getClaimAsString("name"),
                 extractCompanyId(jwt),
                 request)));
+    }
+
+    @GetMapping("/chat/conversations/{conversationId}/scheduled")
+    @Operation(summary = "Get my scheduled messages for a conversation")
+    public ResponseEntity<ApiResponse<List<ChatDto.MessageResponse>>> getScheduled(
+            @PathVariable String conversationId,
+            @AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok(ApiResponse.success(
+            messageService.getScheduled(conversationId, UUID.fromString(jwt.getSubject()))));
+    }
+
+    @DeleteMapping("/chat/messages/{messageId}/scheduled")
+    @Operation(summary = "Cancel a scheduled message")
+    public ResponseEntity<ApiResponse<Void>> cancelScheduled(
+            @PathVariable String messageId,
+            @AuthenticationPrincipal Jwt jwt) {
+        messageService.cancelScheduled(messageId, UUID.fromString(jwt.getSubject()));
+        return ResponseEntity.ok(ApiResponse.success("Scheduled message cancelled", null));
     }
 
     @PutMapping("/chat/messages/{messageId}")
@@ -186,13 +210,15 @@ public class MessageController {
     @Operation(summary = "Search messages")
     public ResponseEntity<ApiResponse<Page<ChatDto.MessageResponse>>> searchMessages(
             @RequestParam String conversationId,
-            @RequestParam String q,
+            @RequestParam @Size(min = 1, max = 200) String q,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant to,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size) {
+        // Sanitize: strip special chars, then quote remaining string for safe regex use
+        String safeQuery = Pattern.quote(SAFE_SEARCH.matcher(q).replaceAll(""));
         return ResponseEntity.ok(ApiResponse.success(
-            messageService.search(conversationId, q, from, to, page, size)));
+            messageService.search(conversationId, safeQuery, from, to, page, size)));
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
