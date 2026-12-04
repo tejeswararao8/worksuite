@@ -1,10 +1,10 @@
 package com.platform.expense.expense.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.expense.expense.dto.ExpenseDto;
 import com.platform.expense.expense.service.ExpenseService;
-import com.platform.security.user.UserPrincipal;
+import com.platform.security.CurrentUser;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,7 +15,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
@@ -56,8 +55,8 @@ public class ExpenseController {
     @PreAuthorize("hasAnyAuthority('EXPENSE_APPROVE')")
     @Operation(summary = "Approve expense")
     public ResponseEntity<ApiResponse<ExpenseDto.Response>> approve(
-        @PathVariable UUID id, @AuthenticationPrincipal UserPrincipal principal) {
-        return ResponseEntity.ok(ApiResponse.success("Expense approved", service.approve(id, principal.getId())));
+        @PathVariable UUID id, @CurrentUser UUID currentUserId) {
+        return ResponseEntity.ok(ApiResponse.success("Expense approved", service.approve(id, currentUserId)));
     }
 
     @PutMapping("/{id}/reject")

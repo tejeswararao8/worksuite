@@ -1,7 +1,7 @@
 package com.platform.announcements.announcement.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.announcements.announcement.dto.AnnouncementDto;
 import com.platform.announcements.announcement.service.AnnouncementService;
 import io.swagger.v3.oas.annotations.Operation;

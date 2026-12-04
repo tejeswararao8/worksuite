@@ -1,7 +1,7 @@
 package com.platform.hr.separation.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.hr.separation.dto.SeparationDto;
 import com.platform.hr.separation.service.SeparationService;
 import com.platform.security.user.UserPrincipal;

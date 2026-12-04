@@ -1,7 +1,7 @@
 package com.platform.performance.okr.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.performance.okr.dto.OkrDto;
 import com.platform.performance.okr.service.OkrService;
 import io.swagger.v3.oas.annotations.Operation;

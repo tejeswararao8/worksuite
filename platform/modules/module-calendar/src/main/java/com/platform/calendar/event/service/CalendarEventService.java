@@ -1,6 +1,6 @@
 package com.platform.calendar.event.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.calendar.event.dto.CalendarEventDto;
 import com.platform.calendar.event.entity.CalendarEvent;
 import com.platform.calendar.event.repository.CalendarEventRepository;

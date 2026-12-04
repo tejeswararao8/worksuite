@@ -1,6 +1,6 @@
 package com.platform.leave.holiday.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.leave.holiday.dto.HolidayDto;
 import com.platform.leave.holiday.entity.Holiday;
 import com.platform.leave.holiday.repository.HolidayRepository;

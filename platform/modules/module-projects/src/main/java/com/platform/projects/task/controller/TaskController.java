@@ -1,7 +1,7 @@
 package com.platform.projects.task.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.projects.task.dto.TaskDto;
 import com.platform.projects.task.service.TaskService;
 import io.swagger.v3.oas.annotations.Operation;

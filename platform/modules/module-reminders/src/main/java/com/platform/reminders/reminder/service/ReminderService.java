@@ -1,7 +1,7 @@
 package com.platform.reminders.reminder.service;
 
-import com.platform.api.exception.PlatformException;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PlatformException;
+import com.platform.api.PagedResponse;
 import com.platform.notification.Notification;
 import com.platform.notification.NotificationRequest;
 import com.platform.notification.NotificationService;

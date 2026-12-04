@@ -16,7 +16,7 @@ import com.platform.notification.NotificationRequest;
 import com.platform.notification.NotificationService;
 import com.platform.security.user.UserPrincipal;
 import com.platform.tenancy.TenantContext;
-import com.platform.workflow.WorkflowService;
+import com.platform.workflow.instance.service.WorkflowEngineService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
@@ -35,7 +35,7 @@ public class PromotionService {
     private final PromotionRepository promotionRepository;
     private final EmployeeRepository employeeRepository;
     private final DesignationRepository designationRepository;
-    private final WorkflowService workflowService;
+    private final WorkflowEngineService workflowService;
     private final NotificationService notificationService;
 
     @Auditable(entity = "Promotion", action = AuditLog.AuditAction.CREATE)
@@ -79,7 +79,7 @@ public class PromotionService {
 
         // Start workflow
         try {
-            workflowService.start("PROMOTION", saved.getId(), UserPrincipal.currentUserId(), companyId);
+            workflowService.startWorkflow("PROMOTION", saved.getId(), UserPrincipal.currentUserId());
         } catch (Exception e) {
             log.warn("No workflow definition for PROMOTION — auto-approving: {}", e.getMessage());
             saved.setStatus(PromotionStatus.APPROVED);

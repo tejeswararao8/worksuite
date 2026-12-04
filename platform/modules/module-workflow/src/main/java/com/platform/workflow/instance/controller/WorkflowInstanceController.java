@@ -1,6 +1,6 @@
 package com.platform.workflow.instance.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.security.CurrentUser;
 import com.platform.workflow.definition.dto.WorkflowDto.*;
 import com.platform.workflow.instance.service.WorkflowEngineService;

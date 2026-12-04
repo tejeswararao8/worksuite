@@ -1,7 +1,7 @@
 package com.platform.attendance.overtime.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.attendance.overtime.dto.OvertimeDto;
 import com.platform.attendance.overtime.service.OvertimeService;
 import com.platform.security.user.UserPrincipal;

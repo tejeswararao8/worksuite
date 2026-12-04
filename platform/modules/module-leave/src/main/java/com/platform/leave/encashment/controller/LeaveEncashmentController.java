@@ -1,6 +1,6 @@
 package com.platform.leave.encashment.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.leave.encashment.dto.LeaveEncashmentDto;
 import com.platform.leave.encashment.service.LeaveEncashmentService;
 import com.platform.security.CurrentUser;

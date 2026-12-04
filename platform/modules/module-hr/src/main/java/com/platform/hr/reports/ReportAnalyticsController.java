@@ -1,6 +1,6 @@
 package com.platform.hr.reports;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.tenancy.TenantContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -31,7 +31,7 @@ public class ReportAnalyticsController {
         return ResponseEntity.ok(ApiResponse.success(service.headcountByBranch(companyId)));
     }
 
-    /** Headcount trend — monthly new hires over last N months */
+    /** Headcount trend â€” monthly new hires over last N months */
     @GetMapping("/headcount/trend")
     public ResponseEntity<ApiResponse<?>> headcountTrend(@RequestParam(defaultValue = "12") int months) {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
@@ -108,7 +108,7 @@ public class ReportAnalyticsController {
         return ResponseEntity.ok(ApiResponse.success(service.expenseTrend(companyId, months)));
     }
 
-    /** Recruitment funnel — applications by stage */
+    /** Recruitment funnel â€” applications by stage */
     @GetMapping("/recruitment/funnel")
     public ResponseEntity<ApiResponse<?>> recruitmentFunnel() {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
@@ -122,7 +122,7 @@ public class ReportAnalyticsController {
         return ResponseEntity.ok(ApiResponse.success(service.timeToHire(companyId, months)));
     }
 
-    /** Timesheet utilization — logged vs expected hours by employee */
+    /** Timesheet utilization â€” logged vs expected hours by employee */
     @GetMapping("/timesheet/utilization")
     public ResponseEntity<ApiResponse<?>> timesheetUtilization(
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
@@ -141,7 +141,7 @@ public class ReportAnalyticsController {
         return ResponseEntity.ok(ApiResponse.success(service.ratingDistribution(companyId, y)));
     }
 
-    /** Dashboard KPI summary — single call for all top-level numbers */
+    /** Dashboard KPI summary â€” single call for all top-level numbers */
     @GetMapping("/kpi-summary")
     public ResponseEntity<ApiResponse<?>> kpiSummary() {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());

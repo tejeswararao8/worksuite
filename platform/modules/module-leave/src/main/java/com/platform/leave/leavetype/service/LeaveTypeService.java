@@ -1,6 +1,6 @@
 package com.platform.leave.leavetype.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.leave.leavetype.dto.LeaveTypeDto;
 import com.platform.leave.leavetype.entity.LeaveType;
 import com.platform.leave.leavetype.repository.LeaveTypeRepository;

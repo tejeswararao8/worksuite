@@ -1,7 +1,7 @@
 package com.platform.performance.feedback.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.performance.feedback.dto.FeedbackDto;
 import com.platform.performance.feedback.service.FeedbackService;
 import com.platform.security.user.UserPrincipal;

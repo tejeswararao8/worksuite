@@ -1,6 +1,7 @@
 package com.platform.hr.separation.dto;
 
 import com.platform.hr.separation.entity.SeparationRequest.FnFStatus;
+import com.platform.hr.separation.entity.SeparationRequest.NoticeBuyoutStatus;
 import com.platform.hr.separation.entity.SeparationRequest.SeparationStatus;
 import com.platform.hr.separation.entity.SeparationRequest.SeparationType;
 import jakarta.validation.constraints.NotNull;
@@ -50,7 +51,7 @@ public class SeparationDto {
 
     @Data
     public static class NoticeBuyoutApprovalRequest {
-        @NotNull private SeparationRequest.NoticeBuyoutStatus status;
+        @NotNull private NoticeBuyoutStatus status;
     }
 
     @Data
@@ -78,7 +79,7 @@ public class SeparationDto {
         private Boolean noticeBuyoutRequested;
         private Integer noticeBuyoutDays;
         private Double noticeBuyoutAmount;
-        private SeparationRequest.NoticeBuyoutStatus noticeBuyoutStatus;
+        private NoticeBuyoutStatus noticeBuyoutStatus;
         private UUID noticeBuyoutApprovedBy;
         private LocalDateTime createdAt;
     }

@@ -1,7 +1,7 @@
 package com.platform.performance.appraisal.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.performance.appraisal.dto.AppraisalDto;
 import com.platform.performance.appraisal.service.AppraisalService;
 import io.swagger.v3.oas.annotations.Operation;

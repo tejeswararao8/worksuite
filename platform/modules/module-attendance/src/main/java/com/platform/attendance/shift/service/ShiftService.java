@@ -3,7 +3,7 @@ package com.platform.attendance.shift.service;
 import com.platform.attendance.shift.dto.ShiftDto;
 import com.platform.attendance.shift.entity.Shift;
 import com.platform.attendance.shift.repository.ShiftRepository;
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.tenancy.TenantContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

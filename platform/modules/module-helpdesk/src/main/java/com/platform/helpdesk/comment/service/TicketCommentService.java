@@ -1,6 +1,6 @@
 package com.platform.helpdesk.comment.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.helpdesk.comment.dto.TicketCommentDto;
 import com.platform.helpdesk.comment.entity.TicketComment;
 import com.platform.helpdesk.comment.repository.TicketCommentRepository;

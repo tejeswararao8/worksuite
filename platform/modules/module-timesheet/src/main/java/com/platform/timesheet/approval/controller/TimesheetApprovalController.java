@@ -1,8 +1,8 @@
 package com.platform.timesheet.approval.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
-import com.platform.security.user.UserPrincipal;
+import com.platform.api.PagedResponse;
+import com.platform.security.CurrentUser;
 import com.platform.timesheet.approval.dto.TimesheetApprovalDto;
 import com.platform.timesheet.approval.service.TimesheetApprovalService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,7 +15,6 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
@@ -49,7 +48,7 @@ public class TimesheetApprovalController {
     public ResponseEntity<ApiResponse<TimesheetApprovalDto.Response>> review(
         @PathVariable UUID id,
         @Valid @RequestBody TimesheetApprovalDto.ReviewRequest req,
-        @AuthenticationPrincipal UserPrincipal principal) {
-        return ResponseEntity.ok(ApiResponse.success("Timesheet reviewed", service.review(id, req, principal.getId())));
+        @CurrentUser UUID currentUserId) {
+        return ResponseEntity.ok(ApiResponse.success("Timesheet reviewed", service.review(id, req, currentUserId)));
     }
 }

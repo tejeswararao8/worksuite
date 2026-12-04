@@ -2,7 +2,7 @@ package com.platform.attendance.attendance.controller;
 
 import com.platform.attendance.attendance.dto.AttendanceLogDto;
 import com.platform.attendance.attendance.service.AttendanceService;
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.security.CurrentUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

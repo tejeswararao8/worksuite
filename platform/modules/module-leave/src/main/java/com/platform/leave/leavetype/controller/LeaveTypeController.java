@@ -1,6 +1,6 @@
 package com.platform.leave.leavetype.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.leave.leavetype.dto.LeaveTypeDto;
 import com.platform.leave.leavetype.service.LeaveTypeService;
 import lombok.RequiredArgsConstructor;

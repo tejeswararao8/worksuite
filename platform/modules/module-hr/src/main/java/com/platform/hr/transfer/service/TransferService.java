@@ -19,7 +19,7 @@ import com.platform.notification.NotificationRequest;
 import com.platform.notification.NotificationService;
 import com.platform.security.user.UserPrincipal;
 import com.platform.tenancy.TenantContext;
-import com.platform.workflow.WorkflowService;
+import com.platform.workflow.instance.service.WorkflowEngineService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
@@ -43,7 +43,7 @@ public class TransferService {
     private final DepartmentRepository departmentRepository;
     private final BranchRepository branchRepository;
     private final TeamRepository teamRepository;
-    private final WorkflowService workflowService;
+    private final WorkflowEngineService workflowService;
     private final NotificationService notificationService;
 
     @Auditable(entity = "Transfer", action = AuditLog.AuditAction.CREATE)
@@ -74,8 +74,7 @@ public class TransferService {
 
         // Start workflow approval
         try {
-            var instance = workflowService.start("TRANSFER", saved.getId(),
-                UserPrincipal.currentUserId(), companyId);
+            var instance = workflowService.startWorkflow("TRANSFER", saved.getId(), UserPrincipal.currentUserId());
             saved.setApprovedBy(null);
             transferRepository.save(saved);
             log.info("Transfer workflow started: {}", instance.getId());

@@ -1,6 +1,6 @@
 package com.platform.workflow.definition.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.tenancy.TenantContext;
 import com.platform.workflow.definition.dto.WorkflowDto.*;
 import com.platform.workflow.definition.entity.WorkflowDefinition;

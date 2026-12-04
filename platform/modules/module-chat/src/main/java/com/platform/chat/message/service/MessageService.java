@@ -244,7 +244,7 @@ public class MessageService {
             .orElseThrow(() -> new IllegalArgumentException("Message not found"));
         targetConversationIds.forEach(convId ->
             send(convId, senderId, senderName, companyId,
-                new ChatDto.SendMessageRequest(original.getType(), original.getContent(), null, null, null)));
+                new ChatDto.SendMessageRequest(original.getType(), original.getContent(), null, null, null, null)));
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────

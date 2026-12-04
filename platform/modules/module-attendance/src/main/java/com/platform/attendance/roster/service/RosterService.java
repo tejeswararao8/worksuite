@@ -1,6 +1,6 @@
 package com.platform.attendance.roster.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.audit.AuditLog;
 import com.platform.audit.Auditable;
 import com.platform.attendance.roster.dto.RosterDto;

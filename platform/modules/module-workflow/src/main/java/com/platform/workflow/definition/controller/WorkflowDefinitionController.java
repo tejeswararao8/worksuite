@@ -1,6 +1,6 @@
 package com.platform.workflow.definition.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.workflow.definition.dto.WorkflowDto.*;
 import com.platform.workflow.definition.service.WorkflowDefinitionService;
 import lombok.RequiredArgsConstructor;

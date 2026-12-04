@@ -1,6 +1,6 @@
 package com.platform.leave.encashment.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.leave.balance.entity.LeaveBalance;
 import com.platform.leave.balance.repository.LeaveBalanceRepository;
 import com.platform.leave.encashment.dto.LeaveEncashmentDto;

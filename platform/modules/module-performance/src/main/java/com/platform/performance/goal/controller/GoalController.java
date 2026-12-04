@@ -1,7 +1,7 @@
 package com.platform.performance.goal.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.performance.goal.dto.GoalDto;
 import com.platform.performance.goal.service.GoalService;
 import io.swagger.v3.oas.annotations.Operation;

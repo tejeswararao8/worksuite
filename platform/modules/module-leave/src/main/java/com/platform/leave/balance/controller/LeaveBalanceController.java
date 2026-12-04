@@ -1,6 +1,6 @@
 package com.platform.leave.balance.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.leave.balance.dto.LeaveBalanceDto;
 import com.platform.leave.balance.service.LeaveBalanceService;
 import com.platform.security.CurrentUser;

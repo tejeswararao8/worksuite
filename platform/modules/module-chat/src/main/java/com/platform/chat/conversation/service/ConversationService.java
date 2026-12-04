@@ -5,6 +5,7 @@ import com.platform.chat.conversation.model.Conversation.ConversationMember;
 import com.platform.chat.conversation.model.Conversation.ConversationType;
 import com.platform.chat.conversation.repository.ConversationRepository;
 import com.platform.chat.dto.ChatDto;
+import com.platform.chat.message.service.MessageService;
 import com.platform.chat.presence.service.PresenceService;
 import com.platform.tenancy.TenantContext;
 import lombok.RequiredArgsConstructor;

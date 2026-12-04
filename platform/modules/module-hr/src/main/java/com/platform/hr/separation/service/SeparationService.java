@@ -66,9 +66,9 @@ public class SeparationService {
     }
 
     @Transactional(readOnly = true)
-    public com.platform.api.response.PagedResponse<SeparationDto.Response> list(Pageable pageable) {
+    public com.platform.api.PagedResponse<SeparationDto.Response> list(Pageable pageable) {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
-        return com.platform.api.response.PagedResponse.of(
+        return com.platform.api.PagedResponse.of(
             repository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toResponse));
     }
 

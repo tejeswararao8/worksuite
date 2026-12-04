@@ -1,7 +1,7 @@
 package com.platform.leave.request.controller;
 
-import com.platform.api.response.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.ApiResponse;
+import com.platform.api.PagedResponse;
 import com.platform.leave.request.dto.LeaveRequestDto;
 import com.platform.leave.request.service.LeaveRequestService;
 import com.platform.security.CurrentUser;

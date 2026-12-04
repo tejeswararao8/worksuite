@@ -1,7 +1,7 @@
 package com.platform.hr.position.service;
 
 import com.platform.api.PlatformException;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.audit.AuditLog;
 import com.platform.audit.Auditable;
 import com.platform.hr.department.repository.DepartmentRepository;

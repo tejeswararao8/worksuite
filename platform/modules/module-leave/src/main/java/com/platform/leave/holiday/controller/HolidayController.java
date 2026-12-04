@@ -1,6 +1,6 @@
 package com.platform.leave.holiday.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.leave.holiday.dto.HolidayDto;
 import com.platform.leave.holiday.service.HolidayService;
 import lombok.RequiredArgsConstructor;

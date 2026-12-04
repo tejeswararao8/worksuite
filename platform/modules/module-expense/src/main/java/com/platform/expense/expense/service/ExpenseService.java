@@ -1,7 +1,7 @@
 package com.platform.expense.expense.service;
 
-import com.platform.api.exception.PlatformException;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PlatformException;
+import com.platform.api.PagedResponse;
 import com.platform.audit.AuditLog;
 import com.platform.audit.Auditable;
 import com.platform.expense.category.repository.ExpenseCategoryRepository;

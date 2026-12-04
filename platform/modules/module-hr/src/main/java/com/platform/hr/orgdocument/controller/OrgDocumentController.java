@@ -1,7 +1,7 @@
 package com.platform.hr.orgdocument.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.hr.orgdocument.dto.OrgDocumentDto;
 import com.platform.hr.orgdocument.entity.OrgDocument.DocumentCategory;
 import com.platform.hr.orgdocument.service.OrgDocumentService;

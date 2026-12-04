@@ -1,6 +1,6 @@
 package com.platform.recruitment.interview.service;
 
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.audit.AuditLog;
 import com.platform.audit.Auditable;
 import com.platform.notification.Notification;

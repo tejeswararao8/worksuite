@@ -1,6 +1,6 @@
 package com.platform.leave.carryforward.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.leave.carryforward.service.CarryForwardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

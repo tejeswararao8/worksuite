@@ -1,0 +1,6 @@
+
+# Local backend env (secrets)
+app/.env
+
+# Runtime logs
+app/backend.log*

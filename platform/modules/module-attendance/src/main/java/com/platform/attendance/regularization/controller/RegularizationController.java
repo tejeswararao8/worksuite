@@ -2,8 +2,8 @@ package com.platform.attendance.regularization.controller;
 
 import com.platform.attendance.regularization.dto.RegularizationDto;
 import com.platform.attendance.regularization.service.RegularizationService;
-import com.platform.api.response.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.ApiResponse;
+import com.platform.api.PagedResponse;
 import com.platform.security.CurrentUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;

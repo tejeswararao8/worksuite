@@ -16,6 +16,7 @@
 
     <dependencies>
         <dependency><groupId>com.platform</groupId><artifactId>core-tenancy</artifactId></dependency>
+        <dependency><groupId>com.platform</groupId><artifactId>module-chat</artifactId></dependency>
         <dependency><groupId>com.platform</groupId><artifactId>core-api</artifactId></dependency>
         <dependency><groupId>com.platform</groupId><artifactId>core-security</artifactId></dependency>
         <dependency><groupId>com.platform</groupId><artifactId>core-notification</artifactId></dependency>

@@ -1,7 +1,7 @@
 package com.platform.reminders.reminder.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.reminders.reminder.dto.ReminderDto;
 import com.platform.reminders.reminder.service.ReminderService;
 import io.swagger.v3.oas.annotations.Operation;

@@ -1,7 +1,8 @@
 package com.platform.hr.orgdocument.service;
 
-import com.platform.api.exception.PlatformException;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PlatformException;
+import com.platform.api.PagedResponse;
+import com.platform.audit.AuditLog;
 import com.platform.audit.Auditable;
 import com.platform.document.MinioStorageService;
 import com.platform.hr.orgdocument.dto.OrgDocumentDto;
@@ -24,9 +25,9 @@ public class OrgDocumentService {
     private final OrgDocumentRepository repository;
     private final MinioStorageService storageService;
 
-    @Auditable(entity = "OrgDocument", action = "UPLOAD")
+    @Auditable(entity = "OrgDocument", action = AuditLog.AuditAction.CREATE)
     public OrgDocumentDto.Response upload(OrgDocumentDto.UploadRequest req, MultipartFile file, UUID uploadedBy) {
-        UUID companyId = TenantContext.getTenantId();
+        UUID companyId = UUID.fromString(TenantContext.getTenantId());
         try {
             String filePath = storageService.store(file, companyId.toString(), "org-documents", companyId.toString());
             OrgDocument doc = OrgDocument.builder()
@@ -49,7 +50,7 @@ public class OrgDocumentService {
     }
 
     public PagedResponse<OrgDocumentDto.Response> list(DocumentCategory category, Pageable pageable) {
-        UUID companyId = TenantContext.getTenantId();
+        UUID companyId = UUID.fromString(TenantContext.getTenantId());
         var page = category != null
             ? repository.findByCompanyIdAndCategoryAndIsActiveTrue(companyId, category, pageable)
             : repository.findByCompanyIdAndIsActiveTrue(companyId, pageable);
@@ -65,14 +66,14 @@ public class OrgDocumentService {
         }
     }
 
-    @Auditable(entity = "OrgDocument", action = "DELETE")
+    @Auditable(entity = "OrgDocument", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
         OrgDocument doc = findActive(id);
         doc.setIsActive(false);
         repository.save(doc);
     }
 
-    // ── helpers ──────────────────────────────────────────────────────────────
+    // â”€â”€ helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
     private OrgDocument findActive(UUID id) {
         return repository.findById(id)

@@ -1,7 +1,7 @@
 package com.platform.projects.project.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.projects.project.dto.ProjectDto;
 import com.platform.projects.project.entity.Project.ProjectStatus;
 import com.platform.projects.project.service.ProjectService;

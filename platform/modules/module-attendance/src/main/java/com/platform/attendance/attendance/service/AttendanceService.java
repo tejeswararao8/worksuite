@@ -3,7 +3,7 @@ package com.platform.attendance.attendance.service;
 import com.platform.attendance.attendance.dto.AttendanceLogDto;
 import com.platform.attendance.attendance.entity.AttendanceLog;
 import com.platform.attendance.attendance.repository.AttendanceLogRepository;
-import com.platform.api.exception.PlatformException;
+import com.platform.api.PlatformException;
 import com.platform.tenancy.TenantContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

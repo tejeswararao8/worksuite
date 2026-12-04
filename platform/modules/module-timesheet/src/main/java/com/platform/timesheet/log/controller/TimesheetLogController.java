@@ -1,7 +1,7 @@
 package com.platform.timesheet.log.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.timesheet.log.dto.TimesheetLogDto;
 import com.platform.timesheet.log.service.TimesheetLogService;
 import io.swagger.v3.oas.annotations.Operation;

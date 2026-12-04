@@ -1,6 +1,6 @@
 package com.platform.leave.compoff.controller;
 
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import com.platform.leave.compoff.dto.CompOffDto;
 import com.platform.leave.compoff.service.CompOffService;
 import com.platform.security.CurrentUser;

@@ -1,7 +1,7 @@
 package com.platform.recruitment.job.controller;
 
 import com.platform.api.ApiResponse;
-import com.platform.api.response.PagedResponse;
+import com.platform.api.PagedResponse;
 import com.platform.recruitment.job.dto.JobPostingDto;
 import com.platform.recruitment.job.service.JobPostingService;
 import io.swagger.v3.oas.annotations.Operation;

@@ -2,7 +2,7 @@ package com.platform.attendance.shift.controller;
 
 import com.platform.attendance.shift.dto.ShiftDto;
 import com.platform.attendance.shift.service.ShiftService;
-import com.platform.api.response.ApiResponse;
+import com.platform.api.ApiResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
