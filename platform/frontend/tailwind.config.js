@@ -7,18 +7,24 @@ module.exports = {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       colors: {
-        canvas: '#f8fafc',
-        // Navigation surface tokens (sidebar + drawer).
+        // Application surfaces and text
+        canvas: '#F5F7FC',
+        ink: '#172033',
+        line: '#E5EAF2',
+        // Brand accents
+        brand: { primary: '#4F46E5', blue: '#2563EB', violet: '#7C3AED', cyan: '#06B6D4' },
+        // Sidebar surface tokens
         nav: {
-          bg: '#0e1729',
-          raised: '#16213a',
-          line: 'rgba(255, 255, 255, 0.06)',
-          hover: 'rgba(255, 255, 255, 0.05)',
-          active: 'rgba(129, 140, 248, 0.15)',
-          text: '#9aa8c0',
-          strong: '#eef2fb',
-          muted: '#5d6b86',
-          accent: '#818cf8',
+          bg: '#111827',
+          surface: '#18243B',
+          raised: '#18243B',
+          line: 'rgba(255, 255, 255, 0.07)',
+          hover: '#253451',
+          active: '#3449A8',
+          text: '#A9B6D3',
+          strong: '#F1F5FF',
+          muted: '#6B7A99',
+          accent: '#8B9CFF',
         },
       },
       // Layout dimensions are CSS variables (see index.css) so JS-free CSS and Tailwind share one source.

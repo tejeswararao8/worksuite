@@ -22,7 +22,7 @@ export default function LanguageMenu() {
       <button ref={triggerRef} type="button" aria-haspopup="menu" aria-expanded={open} aria-label={t('shell.topbar.language')} onClick={() => setOpen((o) => !o)}
         className="flex h-9 items-center gap-1.5 rounded-lg px-2 text-slate-600 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-indigo-500">
         <Globe size={17} strokeWidth={1.75} aria-hidden="true" />
-        <span className="text-xs font-semibold uppercase">{currentLang}</span>
+        <span className="hidden text-xs font-semibold uppercase 2xl:inline">{currentLang}</span>
       </button>
       {open && (
         <div ref={menuRef} role="menu" aria-label={t('shell.topbar.language')} className="absolute end-0 top-11 z-popover w-44 animate-pop rounded-xl bg-white p-1.5 shadow-popover ring-1 ring-slate-200">

@@ -70,7 +70,11 @@
     "open": "नेविगेशन खोलें",
     "close": "नेविगेशन बंद करें",
     "logout": "लॉगआउट",
-    "account": "खाता मेनू"
+    "account": "खाता मेनू",
+    "modulesLabel": "मॉड्यूल",
+    "more": "और",
+    "switchModule": "मॉड्यूल बदलें",
+    "currentModule": "वर्तमान मॉड्यूल"
   },
   "topbar": {
     "home": "होम",
@@ -137,5 +141,17 @@
     "talent": "टैलेंट",
     "workplace": "सहयोग",
     "system": "सिस्टम"
+  },
+  "modules": {
+    "workspace": "मेरा वर्कस्पेस",
+    "people": "लोग",
+    "organization": "संगठन",
+    "time": "समय और वेतन",
+    "talent": "टैलेंट और परफ़ॉर्मेंस",
+    "lifecycle": "कर्मचारी लाइफ़साइकल",
+    "operations": "ऑपरेशन्स",
+    "projects": "प्रोजेक्ट",
+    "communication": "संचार",
+    "admin": "प्रशासन"
   }
 }

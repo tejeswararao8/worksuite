@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { CornerDownLeft, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
-import { getNavSections } from '../../constants/navigation';
+import { getVisibleModules } from '../../constants/navigation';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '');
 
@@ -22,8 +22,8 @@ export default function GlobalSearch() {
   const inputRef = useRef(null);
   const opener = useRef(null);
 
-  const entries = useMemo(() => getNavSections(user).flatMap((s) => s.groups).flatMap((g) => g.items.map((i) => ({
-    ...i, label: t(`shell.nav.${i.id}`), group: t(`shell.groups.${g.id}`),
+  const entries = useMemo(() => getVisibleModules(user).flatMap((m) => m.items.filter((i) => !i.alias).map((i) => ({
+    ...i, label: t(`shell.nav.${i.id}`), group: t(`shell.modules.${m.id}`),
   }))), [user, t]);
 
   const results = useMemo(() => {
@@ -58,11 +58,11 @@ export default function GlobalSearch() {
     <>
       {/* Compact icon button below md, full field from md up */}
       <button type="button" onClick={show} aria-label={t('shell.topbar.search')}
-        className="grid h-9 w-9 place-items-center rounded-lg text-slate-600 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-indigo-500 md:hidden">
+        className="grid h-9 w-9 place-items-center rounded-lg text-slate-600 outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-brand-primary min-[2100px]:hidden">
         <Search size={18} strokeWidth={1.75} aria-hidden="true" />
       </button>
       <button type="button" onClick={show} aria-label={t('shell.topbar.search')}
-        className="hidden h-9 min-w-0 flex-1 items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50/80 px-3 text-sm text-slate-400 outline-none transition-colors hover:border-slate-300 hover:bg-white focus-visible:ring-2 focus-visible:ring-indigo-500 md:flex md:max-w-[420px]">
+        className="hidden h-9 w-[280px] items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50/80 px-3 text-sm text-slate-400 outline-none transition-colors hover:border-slate-300 hover:bg-white focus-visible:ring-2 focus-visible:ring-brand-primary min-[2100px]:flex">
         <Search size={15} strokeWidth={1.75} aria-hidden="true" />
         <span className="flex-1 truncate text-start">{t('shell.topbar.searchPlaceholder')}</span>
         <kbd dir="ltr" className="hidden shrink-0 items-center gap-0.5 rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-sans text-[11px] font-medium text-slate-500 lg:flex">{isMac ? '⌘' : 'Ctrl'}<span>K</span></kbd>

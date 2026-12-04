@@ -4,8 +4,8 @@
 
 /* Application shell dimensions (consumed by tailwind.config.js and layout components). */
 :root {
-  --nav-w: 248px;
-  --nav-w-collapsed: 72px;
+  --nav-w: 250px;
+  --nav-w-collapsed: 76px;
   --topbar-h: 60px;
 }
 

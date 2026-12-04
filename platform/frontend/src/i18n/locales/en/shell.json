@@ -69,8 +69,12 @@
     "expand": "Expand sidebar",
     "open": "Open navigation",
     "close": "Close navigation",
-    "logout": "Logout",
-    "account": "Account menu"
+    "logout": "Log out",
+    "account": "Account menu",
+    "modulesLabel": "Modules",
+    "more": "More",
+    "switchModule": "Switch module",
+    "currentModule": "Current module"
   },
   "topbar": {
     "home": "Home",
@@ -137,5 +141,17 @@
     "talent": "Talent",
     "workplace": "Collaboration",
     "system": "System"
+  },
+  "modules": {
+    "workspace": "My Workspace",
+    "people": "People",
+    "organization": "Organization",
+    "time": "Time & Pay",
+    "talent": "Talent & Performance",
+    "lifecycle": "Employee Lifecycle",
+    "operations": "Operations",
+    "projects": "Projects",
+    "communication": "Communication",
+    "admin": "Administration"
   }
 }

@@ -70,7 +70,11 @@
     "open": "فتح التنقل",
     "close": "إغلاق التنقل",
     "logout": "تسجيل الخروج",
-    "account": "قائمة الحساب"
+    "account": "قائمة الحساب",
+    "modulesLabel": "الوحدات",
+    "more": "المزيد",
+    "switchModule": "تبديل الوحدة",
+    "currentModule": "الوحدة الحالية"
   },
   "topbar": {
     "home": "الرئيسية",
@@ -137,5 +141,17 @@
     "talent": "المواهب",
     "workplace": "التعاون",
     "system": "النظام"
+  },
+  "modules": {
+    "workspace": "مساحة عملي",
+    "people": "الموظفون",
+    "organization": "المؤسسة",
+    "time": "الوقت والرواتب",
+    "talent": "المواهب والأداء",
+    "lifecycle": "دورة حياة الموظف",
+    "operations": "العمليات",
+    "projects": "المشاريع",
+    "communication": "التواصل",
+    "admin": "الإدارة"
   }
 }
