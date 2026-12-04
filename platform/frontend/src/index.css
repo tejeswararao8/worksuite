@@ -2,8 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Application shell dimensions (consumed by tailwind.config.js and layout components). */
+:root {
+  --nav-w: 248px;
+  --nav-w-collapsed: 72px;
+  --topbar-h: 60px;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Slim, unobtrusive scrollbars for content areas. */
+.app-scroll { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.45) transparent; }
+.app-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.app-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 8px; }
+.app-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
+
+/* Sidebar navigation scroller: hidden scrollbar until hover, soft fade at both edges. */
+.nav-scroll {
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+}
+.nav-scroll:hover { scrollbar-width: thin; scrollbar-color: rgba(148, 163, 184, 0.28) transparent; }
+.nav-scroll::-webkit-scrollbar { width: 0; }
+.nav-scroll:hover::-webkit-scrollbar { width: 6px; }
+.nav-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop, .animate-rise, .animate-slide-in { animation: none !important; }
 }

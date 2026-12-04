@@ -6,6 +6,7 @@ export const QUERY_KEYS = {
   JOINING_TREND:        ['joining-trend'],
   DOC_EXPIRY_ALERTS:    ['doc-expiry-alerts'],
   ASSET_UTILIZATION:    ['asset-utilization'],
+  ATTENDANCE_SUMMARY:   ['attendance-summary-dashboard'],
 
   // Employee
   EMPLOYEES:            (page, q, deptId) => ['employees', page, q, deptId],

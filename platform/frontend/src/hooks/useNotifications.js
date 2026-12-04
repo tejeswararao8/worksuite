@@ -8,7 +8,7 @@ export function useNotifications() {
   const { t } = useTranslation();
   const qc = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: QUERY_KEYS.NOTIFICATIONS,
     queryFn: () => notificationApi.getAll({ page: 0, size: 50 }),
   });
@@ -40,7 +40,7 @@ export function useNotifications() {
   const unreadCount   = countData?.data?.data?.count || 0;
 
   return {
-    notifications, isLoading,
+    notifications, isLoading, isError, refetch,
     unreadCount,
     markReadMutation, markAllReadMutation,
   };

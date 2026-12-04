@@ -202,6 +202,11 @@ export const notificationApi = {
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 export const dashboardApi = {
   getStats: () => api.get('/hr/dashboard/stats'),
+  // Analytics endpoints (ReportAnalyticsController)
+  headcountByDepartment: () => api.get('/hr/reports/analytics/headcount/by-department'),
+  headcountByBranch:     () => api.get('/hr/reports/analytics/headcount/by-branch'),
+  joiningTrend:          (months = 12) => api.get('/hr/reports/analytics/headcount/trend', { params: { months } }),
+  attendanceSummary:     (year, month) => api.get('/hr/reports/analytics/attendance/summary', { params: { year, month } }),
 };
 
 // ─── Reports ──────────────────────────────────────────────────────────────────

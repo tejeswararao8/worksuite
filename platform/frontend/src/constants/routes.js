@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 
 export const ROUTES = {
+  HOME:         '/',
   LOGIN:        '/login',
   DASHBOARD:    '/dashboard',
   CHAT:         '/chat',

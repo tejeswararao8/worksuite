@@ -1,0 +1,138 @@
+/* ==========================================================================
+   WorkSuite public website: design tokens
+   Scoped to .ws-site so the authenticated HRMS app is never affected.
+   Architecture mirrors the VTT Solutions token layers (colour, type,
+   spacing, shadow, motion, z-index, breakpoints).
+   ========================================================================== */
+
+.ws-site {
+  /* 1. Brand palette ------------------------------------------------------ */
+  --color-navy: #050b1d;
+  --color-navy-deep: #08142b;
+  --color-navy-raised: #0d1b3a;
+  --color-royal: #245bff;
+  --color-electric: #1677ff;
+  --color-violet: #6d5dfb;
+  --color-cyan: #06b6d4;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-white: #ffffff;
+
+  /* 2. Semantic surfaces & text (light theme) ----------------------------- */
+  --page-bg: #f8fafc;
+  --section-bg: #f1f5f9;
+  --surface-bg: #ffffff;
+  --surface-tint: #f5f8ff;
+  --heading-color: #0f172a;
+  --body-color: #475569;
+  --muted-color: #64748b;
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --focus-ring: #1677ff;
+
+  /* 3. Gradients ---------------------------------------------------------- */
+  --gradient-primary: linear-gradient(135deg, var(--color-royal) 0%, var(--color-violet) 100%);
+  --gradient-cyan: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-electric) 100%);
+  --gradient-text: linear-gradient(100deg, var(--color-royal) 0%, var(--color-violet) 55%, var(--color-cyan) 100%);
+  --gradient-hero: radial-gradient(60% 60% at 85% 10%, rgba(109, 93, 251, 0.16), transparent 70%),
+    radial-gradient(50% 50% at 10% 0%, rgba(22, 119, 255, 0.14), transparent 70%),
+    linear-gradient(180deg, #f4f8ff 0%, #f8fafc 100%);
+  --gradient-dark: radial-gradient(60% 80% at 80% 0%, rgba(36, 91, 255, 0.35), transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, rgba(109, 93, 251, 0.28), transparent 70%),
+    linear-gradient(180deg, var(--color-navy-deep), var(--color-navy));
+
+  /* 4. Typography --------------------------------------------------------- */
+  --font-heading: 'Space Grotesk', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --font-size-xl: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --font-size-2xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --font-size-3xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --font-size-4xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --font-size-hero: clamp(2.375rem, 1.6rem + 3.8vw, 4.5rem);
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.08;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.6;
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-wide: 0.08em;
+
+  /* 5. Spacing & layout --------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --content-width: 1240px;
+  --content-padding: clamp(20px, 5vw, 40px);
+  --section-y: clamp(72px, 9vw, 128px);
+  --header-height: 72px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* 6. Elevation ---------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.09);
+  --shadow-xl: 0 24px 60px rgba(15, 23, 42, 0.14);
+  --shadow-glow: 0 10px 30px rgba(36, 91, 255, 0.28);
+
+  /* 7. Motion ------------------------------------------------------------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 600ms;
+
+  /* 8. Z-index layers ----------------------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-header: 1000;
+  --z-modal: 2000;
+  --z-skip-link: 5000;
+
+  /* 9. Breakpoints (reference only; CSS custom properties cannot be used in
+        media queries). Mobile 360 / Tablet 768 / Laptop 1024 / Desktop 1280 /
+        Large 1536. */
+  --bp-mobile: 360px;
+  --bp-tablet: 768px;
+  --bp-laptop: 1024px;
+  --bp-desktop: 1280px;
+  --bp-large: 1536px;
+}
+
+/* Intentional dark surfaces re-map semantic tokens for contrast. */
+.ws-site .ws-dark {
+  --heading-color: #ffffff;
+  --body-color: #b6c2d9;
+  --muted-color: #8d9bb8;
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --surface-bg: rgba(255, 255, 255, 0.05);
+}

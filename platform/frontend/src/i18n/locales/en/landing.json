@@ -1,0 +1,625 @@
+{
+  "skip": "Skip to main content",
+  "seo": {
+    "title": "WorkSuite HRMS | One platform for people, payroll and workforce operations",
+    "description": "WorkSuite is a unified HRMS for core HR, attendance, leave, payroll, performance, recruitment and employee self-service."
+  },
+  "nav": {
+    "label": "Primary navigation",
+    "product": "Product",
+    "solutions": "Solutions",
+    "features": "Features",
+    "resources": "Resources",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "getStarted": "Get Started",
+    "dashboard": "Go to Dashboard",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "menus": {
+    "coreHr": {
+      "t": "Core HR",
+      "d": "Employee records, org structure and documents"
+    },
+    "attendance": {
+      "t": "Attendance",
+      "d": "Check-ins, timesheets and overtime"
+    },
+    "leave": {
+      "t": "Leave",
+      "d": "Requests, balances and approvals"
+    },
+    "payroll": {
+      "t": "Payroll",
+      "d": "Payroll runs and payslips"
+    },
+    "performance": {
+      "t": "Performance",
+      "d": "Goals, OKRs and appraisals"
+    },
+    "recruitment": {
+      "t": "Recruitment",
+      "d": "Hiring pipeline through onboarding"
+    },
+    "hr": {
+      "t": "For HR teams",
+      "d": "Run people operations from one place"
+    },
+    "managers": {
+      "t": "For managers",
+      "d": "Approve, plan and support your team"
+    },
+    "employees": {
+      "t": "For employees",
+      "d": "Self-service for everyday HR needs"
+    },
+    "platform": {
+      "t": "For platform admins",
+      "d": "Manage organisations and access"
+    },
+    "experience": {
+      "t": "Employee experience",
+      "d": "A portal people actually use"
+    },
+    "automation": {
+      "t": "Workflow automation",
+      "d": "Approvals and lifecycle workflows"
+    },
+    "security": {
+      "t": "Security and access",
+      "d": "How access and tenants are protected"
+    }
+  },
+  "hero": {
+    "badge": "Unified HRMS platform",
+    "titleA": "People First.",
+    "titleB": "Work Smarter.",
+    "titleC": "Grow Together.",
+    "text": "Manage your people, simplify HR operations, empower managers, and create a seamless employee experience with WorkSuite.",
+    "cta": "Get Started",
+    "demo": "Request a Demo",
+    "points": [
+      "Core HR to payroll in one platform",
+      "Employee and manager self-service",
+      "Role-based, tenant-aware access"
+    ]
+  },
+  "mock": {
+    "sample": "Illustrative interface preview",
+    "overview": "Employee overview",
+    "headcount": "Total employees",
+    "attendance": "Attendance",
+    "presentToday": "Present today",
+    "leave": "Leave requests",
+    "pending": "Pending",
+    "approved": "Approved",
+    "payroll": "Payroll summary",
+    "cycle": "Current cycle",
+    "processed": "Processed",
+    "performance": "Performance",
+    "goals": "Goals on track",
+    "engagement": "Engagement",
+    "pulse": "Team pulse",
+    "search": "Search people, requests…",
+    "employee": "Employee",
+    "department": "Department",
+    "status": "Status",
+    "active": "Active",
+    "onboarding": "Onboarding",
+    "onLeave": "On leave",
+    "engineering": "Engineering",
+    "design": "Design",
+    "finance": "Finance",
+    "people": "People",
+    "welcome": "Good morning, Aisha",
+    "leaveBalance": "Leave balance",
+    "days": "days",
+    "applyLeave": "Apply for leave",
+    "checkIn": "Check in",
+    "announcements": "Announcements",
+    "announcementText": "Quarterly town hall this Friday",
+    "approvals": "My approvals",
+    "documents": "Documents",
+    "payslip": "Latest payslip",
+    "reportHeadcount": "Headcount by department",
+    "reportTrend": "Attendance trend",
+    "reportLeave": "Leave by type",
+    "week": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ]
+  },
+  "trust": {
+    "title": "Built around how HR actually works",
+    "items": [
+      {
+        "t": "Unified HR operations",
+        "d": "People, time and pay in one system"
+      },
+      {
+        "t": "Employee self-service",
+        "d": "Requests and records without tickets"
+      },
+      {
+        "t": "Secure access",
+        "d": "Keycloak sign-in with role-based access"
+      },
+      {
+        "t": "Intelligent workflows",
+        "d": "Approval routing and notifications"
+      },
+      {
+        "t": "Workforce insights",
+        "d": "Reports across the employee lifecycle"
+      }
+    ]
+  },
+  "overview": {
+    "eyebrow": "Product overview",
+    "title": "One platform for the entire employee lifecycle",
+    "desc": "WorkSuite brings the day-to-day work of HR into a single, connected product. Each module shares the same employee record, so nothing is re-entered and nothing falls between teams.",
+    "groups": {
+      "core": {
+        "t": "People foundation",
+        "d": "The records every other module builds on."
+      },
+      "time": {
+        "t": "Time and pay",
+        "d": "From the first check-in to the final payslip."
+      },
+      "talent": {
+        "t": "Talent and growth",
+        "d": "Hire, onboard and develop with context."
+      },
+      "experience": {
+        "t": "Experience and insight",
+        "d": "Self-service for people, visibility for leaders."
+      }
+    },
+    "modules": {
+      "coreHr": {
+        "t": "Core HR",
+        "d": "Org structure, branches, departments and designations"
+      },
+      "employees": {
+        "t": "Employee management",
+        "d": "Profiles, documents, assets and transfers"
+      },
+      "attendance": {
+        "t": "Attendance",
+        "d": "Check-ins, timesheets and overtime"
+      },
+      "leave": {
+        "t": "Leave management",
+        "d": "Requests, approvals and balances"
+      },
+      "payroll": {
+        "t": "Payroll",
+        "d": "Payroll runs and employee payslips"
+      },
+      "onboarding": {
+        "t": "Onboarding",
+        "d": "Guided joining and offboarding checklists"
+      },
+      "performance": {
+        "t": "Performance",
+        "d": "Goals, OKRs, appraisals and feedback"
+      },
+      "recruitment": {
+        "t": "Recruitment",
+        "d": "Track openings and candidates"
+      },
+      "ess": {
+        "t": "Employee self-service",
+        "d": "Profile, requests and announcements"
+      },
+      "reports": {
+        "t": "Reporting and analytics",
+        "d": "Operational reports for HR and leaders"
+      },
+      "workflow": {
+        "t": "Workflow automation",
+        "d": "Approval routing and notifications"
+      },
+      "mss": {
+        "t": "Manager self-service",
+        "d": "Team approvals, org chart and planning"
+      }
+    }
+  },
+  "showcase": {
+    "eyebrow": "Product tour",
+    "title": "See how WorkSuite fits into every part of HR",
+    "desc": "Switch between areas of the product to explore what each team works with every day.",
+    "tabs": {
+      "ops": {
+        "label": "HR operations",
+        "title": "Every employee record, one source of truth",
+        "desc": "Keep profiles, departments, documents and lifecycle events together so HR spends time on people, not spreadsheets.",
+        "points": [
+          "Employee profiles with documents and assets",
+          "Departments, branches and org chart",
+          "Transfers, promotions and probation tracking"
+        ],
+        "cta": "Explore HR operations"
+      },
+      "workforce": {
+        "label": "Workforce management",
+        "title": "Time, leave and overtime without the back-and-forth",
+        "desc": "Employees record time and request leave. Managers approve in a click. HR sees the whole picture.",
+        "points": [
+          "Attendance and timesheets",
+          "Leave requests with approval routing",
+          "Overtime and shift visibility"
+        ],
+        "cta": "Explore workforce tools"
+      },
+      "experience": {
+        "label": "Employee experience",
+        "title": "A portal employees want to open",
+        "desc": "Give every employee a clear home for their profile, requests, documents and company news.",
+        "points": [
+          "Profile and document access",
+          "Announcements and reminders",
+          "Built-in team chat"
+        ],
+        "cta": "Explore the portal"
+      },
+      "analytics": {
+        "label": "Analytics",
+        "title": "Clear reporting for confident decisions",
+        "desc": "Turn HR data into reports leaders can read at a glance, from headcount to attendance and leave.",
+        "points": [
+          "Headcount and department views",
+          "Attendance and leave reporting",
+          "Exportable operational reports"
+        ],
+        "cta": "Explore reporting"
+      }
+    }
+  },
+  "experience": {
+    "eyebrow": "Employee experience",
+    "title": "Everything an employee needs, in one calm place",
+    "desc": "A self-service portal that replaces emails and HR tickets with simple, trackable actions.",
+    "items": [
+      {
+        "t": "Self-service",
+        "d": "Update details and find answers without waiting on HR."
+      },
+      {
+        "t": "Leave requests",
+        "d": "Apply, track and see balances in a few taps."
+      },
+      {
+        "t": "Attendance",
+        "d": "Check in and review your own timesheets."
+      },
+      {
+        "t": "Profile management",
+        "d": "Keep personal and job details current."
+      },
+      {
+        "t": "Approvals",
+        "d": "Follow every request from submission to decision."
+      },
+      {
+        "t": "Documents",
+        "d": "Find letters, policies and payslips in one place."
+      },
+      {
+        "t": "Announcements",
+        "d": "Company news reaches everyone, on time."
+      },
+      {
+        "t": "Engagement",
+        "d": "Feedback and team conversations stay connected."
+      }
+    ]
+  },
+  "automation": {
+    "eyebrow": "Workflow automation",
+    "title": "Intelligent operations that keep work moving",
+    "desc": "Define how requests travel. WorkSuite routes approvals, sends notifications and keeps a record of every step.",
+    "notice": "Rule-based workflow automation. Approvals, routing and notifications follow the steps you configure.",
+    "flows": {
+      "onboarding": {
+        "label": "Onboarding",
+        "desc": "Welcome new joiners with a consistent, trackable process.",
+        "steps": [
+          "Offer accepted",
+          "Profile created",
+          "Tasks assigned",
+          "Documents collected",
+          "Joined"
+        ]
+      },
+      "leave": {
+        "label": "Leave approval",
+        "desc": "Route every request to the right approver automatically.",
+        "steps": [
+          "Request submitted",
+          "Manager notified",
+          "Manager decides",
+          "Balance updated",
+          "Employee notified"
+        ]
+      },
+      "lifecycle": {
+        "label": "Employee lifecycle",
+        "desc": "Handle changes from probation to separation with a clear trail.",
+        "steps": [
+          "Probation review",
+          "Promotion or transfer",
+          "Approval routing",
+          "Record updated",
+          "Audit entry"
+        ]
+      }
+    }
+  },
+  "roles": {
+    "eyebrow": "For every role",
+    "title": "The right experience for each person",
+    "desc": "WorkSuite adapts to what each role needs to do, and only shows what they are allowed to see.",
+    "items": {
+      "hr": {
+        "label": "HR administrators",
+        "title": "Run people operations with less manual work",
+        "desc": "A complete operating view across employees, time, pay and lifecycle events.",
+        "points": [
+          "Manage employees, departments and documents",
+          "Run payroll and review attendance",
+          "Configure workflows and announcements",
+          "Report across the workforce"
+        ]
+      },
+      "managers": {
+        "label": "Managers",
+        "title": "Lead teams without chasing paperwork",
+        "desc": "Approvals and team context land where managers already work.",
+        "points": [
+          "Approve leave and requests in a click",
+          "See team attendance and availability",
+          "Track goals and appraisals",
+          "Explore the org chart"
+        ]
+      },
+      "employees": {
+        "label": "Employees",
+        "title": "Get things done without opening a ticket",
+        "desc": "Self-service for everyday needs, with clear status on every request.",
+        "points": [
+          "Apply for leave and check balances",
+          "Check in and view timesheets",
+          "Access documents and payslips",
+          "Read announcements and chat with teams"
+        ]
+      },
+      "platform": {
+        "label": "Platform administrators",
+        "title": "Manage organisations with confidence",
+        "desc": "Administer access across organisations while keeping each company's data separate.",
+        "points": [
+          "Role and permission management",
+          "User administration",
+          "Audit visibility",
+          "Tenant-aware access"
+        ]
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Security and enterprise readiness",
+    "title": "Access control built into the foundation",
+    "desc": "WorkSuite is designed for organisations that need clear boundaries around who can see and do what.",
+    "items": [
+      {
+        "t": "Centralised identity",
+        "d": "Authentication runs through Keycloak with token-based sessions."
+      },
+      {
+        "t": "Role-based access",
+        "d": "Screens and actions follow the roles assigned to each user."
+      },
+      {
+        "t": "Tenant-aware data",
+        "d": "Requests carry company context so organisations stay separate."
+      },
+      {
+        "t": "Audit visibility",
+        "d": "An audit module records activity for administrators to review."
+      },
+      {
+        "t": "Modular architecture",
+        "d": "A service-based platform that can grow capability by capability."
+      }
+    ],
+    "note": "Ask us about deployment, data handling and compliance during a demo. This page makes no certification claims."
+  },
+  "cta": {
+    "title": "Ready to transform the way your people work?",
+    "text": "Sign in to your workspace, or tell us about your team and we will walk you through WorkSuite.",
+    "primary": "Get Started",
+    "demo": "Request a Demo"
+  },
+  "demo": {
+    "title": "Request a demo",
+    "lead": "Tell us a little about your team and we will follow up.",
+    "name": "Full name",
+    "email": "Work email",
+    "company": "Company",
+    "message": "What would you like to see? (optional)",
+    "submit": "Send request",
+    "required": "This field is required.",
+    "invalidEmail": "Enter a valid email address.",
+    "successTitle": "Thanks, your request is noted",
+    "successText": "Our team will get back to you at the email you provided.",
+    "mailFallback": "Your email app has opened with the request prepared. Press send to complete it.",
+    "close": "Close",
+    "done": "Done"
+  },
+  "footer": {
+    "tagline": "One intelligent platform for people, payroll and workforce operations.",
+    "product": "Product",
+    "solutions": "Solutions",
+    "resources": "Resources",
+    "company": "Company",
+    "account": "Account",
+    "privacy": "Privacy Policy",
+    "terms": "Terms",
+    "rights": "All rights reserved."
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms",
+    "body": "This document is being prepared and will be published here. For questions in the meantime, request a demo or contact our team.",
+    "back": "Back to home"
+  },
+  "hd": {
+    "alt": "Illustrative preview of the WorkSuite dashboard",
+    "title": "Workforce overview",
+    "week": "Week",
+    "month": "Month",
+    "live": "Live",
+    "kpi": {
+      "headcount": "Employees",
+      "present": "Present today",
+      "requests": "Open requests"
+    },
+    "chart": {
+      "title": "Attendance insights",
+      "target": "Target",
+      "tip": "Peak attendance"
+    },
+    "perf": {
+      "title": "Performance",
+      "goals": "Goals on track",
+      "reviews": "Reviews done",
+      "feedback": "Feedback given"
+    },
+    "dept": {
+      "title": "By department",
+      "eng": "Engineering",
+      "design": "Design",
+      "ops": "Operations",
+      "people": "People"
+    },
+    "approvals": {
+      "title": "Leave approvals",
+      "type": "Casual leave · 2 days",
+      "approve": "Approve",
+      "decline": "Decline",
+      "approved": "Approved"
+    },
+    "profile": {
+      "role": "Product Designer",
+      "active": "Active",
+      "tenure": "2.4 yrs",
+      "a1": "Leave approved",
+      "a2": "Review completed",
+      "a3": "Joined Design team"
+    },
+    "payroll": {
+      "title": "Payroll",
+      "cycle": "Current cycle",
+      "processed": "processed"
+    },
+    "notif": {
+      "title": "Leave approved",
+      "text": "Rahul has been notified"
+    }
+  },
+  "mega": {
+    "product": {
+      "groups": {
+        "people": "People",
+        "timePay": "Time and pay",
+        "talent": "Talent and insight"
+      },
+      "items": {
+        "coreHr": {
+          "t": "Core HR",
+          "d": "Org structure, departments and branches"
+        },
+        "employees": {
+          "t": "Employee management",
+          "d": "Profiles, documents, assets and lifecycle"
+        },
+        "ess": {
+          "t": "Employee self-service",
+          "d": "Requests, records and announcements"
+        },
+        "attendance": {
+          "t": "Attendance",
+          "d": "Check-ins, timesheets and overtime"
+        },
+        "leave": {
+          "t": "Leave management",
+          "d": "Requests, balances and approvals"
+        },
+        "payroll": {
+          "t": "Payroll",
+          "d": "Payroll runs and payslips"
+        },
+        "performance": {
+          "t": "Performance",
+          "d": "Goals, OKRs and appraisals"
+        },
+        "recruitment": {
+          "t": "Recruitment",
+          "d": "Openings, candidates and onboarding"
+        },
+        "analytics": {
+          "t": "Analytics",
+          "d": "Operational reports for HR and leaders"
+        }
+      },
+      "featured": {
+        "eyebrow": "WorkSuite platform",
+        "title": "One employee record across every module",
+        "text": "Nothing is re-entered and nothing falls between teams.",
+        "cta": "Request a demo"
+      }
+    },
+    "solutions": {
+      "groups": {
+        "teams": "By team",
+        "orgs": "By organisation"
+      },
+      "items": {
+        "hr": {
+          "t": "HR teams",
+          "d": "Run people operations from one place"
+        },
+        "managers": {
+          "t": "Managers",
+          "d": "Approve, plan and support your team"
+        },
+        "employees": {
+          "t": "Employees",
+          "d": "Self-service for everyday HR needs"
+        },
+        "growing": {
+          "t": "Growing businesses",
+          "d": "Start with core HR and add modules as you grow"
+        },
+        "enterprise": {
+          "t": "Enterprise organisations",
+          "d": "Role-based access with data kept separate per company"
+        }
+      },
+      "featured": {
+        "eyebrow": "For every role",
+        "title": "See what each role gets",
+        "text": "HR, managers and employees each see exactly what they need.",
+        "cta": "Explore roles"
+      }
+    }
+  }
+}

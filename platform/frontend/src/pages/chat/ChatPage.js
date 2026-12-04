@@ -69,7 +69,7 @@ export default function ChatPage() {
   const savedMessageIdSet = useMemo(() => new Set(savedMessages.map((s) => s.messageId)), [savedMessages]);
 
   return (
-    <div className="flex h-[calc(100vh-56px)] bg-slate-50 overflow-hidden">
+    <div className="flex h-[calc(100vh-var(--topbar-h))] bg-slate-50 overflow-hidden">
       {/* Left: conversation list */}
       <ConversationList
         conversations={conversations}

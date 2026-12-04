@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
@@ -50,6 +51,11 @@ import PayrollPage        from './pages/payroll/PayrollPage';
 import PayslipsPage       from './pages/payroll/PayslipsPage';
 import WorkflowPage       from './pages/workflow/WorkflowPage';
 
+// Public website is code-split so the authenticated app bundle is unaffected.
+const HomePage  = lazy(() => import('./pages/public/HomePage'));
+const LegalPage = lazy(() => import('./pages/public/LegalPage'));
+const PublicShell = lazy(() => import('./pages/public/PublicShell'));
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 60000 } },
 });
@@ -61,8 +67,13 @@ function ProtectedRoute({ children }) {
 
 function AppRoutes() {
   return (
+    <Suspense fallback={null}>
     <Routes>
-      <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+      {/* Public website (no auth required) */}
+      <Route path={ROUTES.HOME} element={<HomePage />} />
+      <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+      <Route path="/terms" element={<LegalPage kind="terms" />} />
+      <Route path={ROUTES.LOGIN} element={<PublicShell><LoginPage /></PublicShell>} />
       <Route
         path="/*"
         element={
@@ -120,6 +131,7 @@ function AppRoutes() {
         }
       />
     </Routes>
+    </Suspense>
   );
 }
 

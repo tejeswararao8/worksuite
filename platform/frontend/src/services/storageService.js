@@ -6,6 +6,7 @@ const KEYS = {
   REFRESH_TOKEN: 'refreshToken',
   USER:          'user',
   LANGUAGE:      'i18nextLng',
+  SIDEBAR_COLLAPSED: 'ui.sidebarCollapsed',
 };
 
 const storageService = {
@@ -23,6 +24,10 @@ const storageService = {
 
   getLanguage: () => localStorage.getItem(KEYS.LANGUAGE),
   setLanguage: (lang) => localStorage.setItem(KEYS.LANGUAGE, lang),
+
+  // UI preference (not sensitive): whether the desktop sidebar is collapsed.
+  getSidebarCollapsed: () => localStorage.getItem(KEYS.SIDEBAR_COLLAPSED) === '1',
+  setSidebarCollapsed: (v) => localStorage.setItem(KEYS.SIDEBAR_COLLAPSED, v ? '1' : '0'),
 
   clear: () => localStorage.clear(),
 };

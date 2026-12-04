@@ -5,6 +5,14 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import enTranslation from './locales/en/translation.json';
 import arTranslation from './locales/ar/translation.json';
 import hiTranslation from './locales/hi/translation.json';
+// Public website copy lives in its own file per language and is merged under the landing key.
+import enLanding from './locales/en/landing.json';
+import arLanding from './locales/ar/landing.json';
+import hiLanding from './locales/hi/landing.json';
+// Authenticated app shell + dashboard copy, merged under the shell key.
+import enShell from './locales/en/shell.json';
+import arShell from './locales/ar/shell.json';
+import hiShell from './locales/hi/shell.json';
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English', dir: 'ltr' },
@@ -19,9 +27,9 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: enTranslation },
-      ar: { translation: arTranslation },
-      hi: { translation: hiTranslation },
+      en: { translation: { ...enTranslation, landing: enLanding, shell: enShell } },
+      ar: { translation: { ...arTranslation, landing: arLanding, shell: arShell } },
+      hi: { translation: { ...hiTranslation, landing: hiLanding, shell: hiShell } },
     },
     fallbackLng: 'en',
     interpolation: { escapeValue: false },
