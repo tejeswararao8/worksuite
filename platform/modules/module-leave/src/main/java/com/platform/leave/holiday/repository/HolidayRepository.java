@@ -9,5 +9,8 @@ import java.util.UUID;
 
 public interface HolidayRepository extends JpaRepository<Holiday, UUID> {
     List<Holiday> findByCompanyIdAndYear(UUID companyId, int year);
+    boolean existsByCompanyIdAndDateAndNameIgnoreCase(UUID companyId, java.time.LocalDate date, String name);
+    List<Holiday> findByCompanyIdAndDateBetweenOrderByDateAsc(UUID companyId, java.time.LocalDate from, java.time.LocalDate to);
     Optional<Holiday> findByIdAndCompanyId(UUID id, UUID companyId);
 }
+

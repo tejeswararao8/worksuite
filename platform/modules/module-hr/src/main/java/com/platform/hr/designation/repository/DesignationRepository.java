@@ -22,7 +22,7 @@ public interface DesignationRepository extends JpaRepository<Designation, UUID> 
     long countActiveEmployeesByDesignationId(UUID designationId);
 
     @Query("SELECT d FROM Designation d WHERE d.companyId = :companyId AND d.isActive = true " +
-           "AND (:query IS NULL OR LOWER(d.title) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(d.grade) LIKE LOWER(CONCAT('%', :query, '%')))")
+           "AND (CAST(:query AS string) IS NULL OR LOWER(d.title) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+           "OR LOWER(d.grade) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')))")
     Page<Designation> search(UUID companyId, String query, Pageable pageable);
 }

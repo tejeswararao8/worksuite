@@ -39,7 +39,7 @@ public class MinioStorageService {
     public String store(MultipartFile file, String tenantId,
                         String entityType, String entityId) throws Exception {
         String objectName = tenantId + "/" + entityType + "/" + entityId
-            + "/" + UUID.randomUUID() + "_" + file.getOriginalFilename();
+            + "/" + UUID.randomUUID() + "_" + safeObjectName(file.getOriginalFilename());
 
         minioClient.putObject(PutObjectArgs.builder()
             .bucket(bucketName)
@@ -90,6 +90,14 @@ public class MinioStorageService {
     // ─────────────────────────────────────────────
     // Create bucket if not exists on startup
     // ─────────────────────────────────────────────
+    /** Strips any client-supplied path and unsafe characters from a file name used in an object key. */
+    static String safeObjectName(String original) {
+        String n = original == null ? "file" : original.replaceAll("^.*[\\\\/]", "");
+        n = n.replaceAll("[^A-Za-z0-9._-]", "_");
+        if (n.isEmpty() || n.chars().allMatch(c -> c == '.')) n = "file";
+        return n.length() > 150 ? n.substring(n.length() - 150) : n;
+    }
+
     private void ensureBucketExists() {
         try {
             boolean exists = minioClient.bucketExists(

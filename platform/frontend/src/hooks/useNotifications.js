@@ -1,16 +1,21 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { notificationApi } from '../api/services';
 import { QUERY_KEYS } from '../constants/queryKeys';
 import { toastSuccess, toastError } from '../utils/errorHandler';
 
-export function useNotifications() {
+/**
+ * In-app notifications for the signed-in user (backend scopes them to the caller and tenant).
+ * Mutations only report success after the backend confirms.
+ */
+export function useNotifications({ page = 0, size = 50 } = {}) {
   const { t } = useTranslation();
   const qc = useQueryClient();
 
-  const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: QUERY_KEYS.NOTIFICATIONS,
-    queryFn: () => notificationApi.getAll({ page: 0, size: 50 }),
+  const { data, isLoading, isError, error, refetch, isFetching } = useQuery({
+    queryKey: [...QUERY_KEYS.NOTIFICATIONS, page, size],
+    queryFn: () => notificationApi.getAll({ page, size }),
+    placeholderData: keepPreviousData,
   });
 
   const { data: countData } = useQuery({
@@ -36,12 +41,21 @@ export function useNotifications() {
     onError: toastError,
   });
 
-  const notifications = data?.data?.data?.content || data?.data?.data || [];
+  const removeMutation = useMutation({
+    mutationFn: notificationApi.remove,
+    onSuccess: () => { invalidate(); toastSuccess(t('common.deleteSuccess')); },
+    onError: toastError,
+  });
+
+  const pageData = data?.data?.data;
+  const notifications = pageData?.content || (Array.isArray(pageData) ? pageData : []);
   const unreadCount   = countData?.data?.data?.count || 0;
 
   return {
-    notifications, isLoading, isError, refetch,
+    notifications, isLoading, isError, error, isFetching, refetch,
+    totalPages: pageData?.totalPages ?? 1,
+    totalElements: pageData?.totalElements ?? notifications.length,
     unreadCount,
-    markReadMutation, markAllReadMutation,
+    markReadMutation, markAllReadMutation, removeMutation,
   };
 }

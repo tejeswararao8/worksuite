@@ -1,7 +1,11 @@
 package com.platform.leave.balance.service;
 
+import com.platform.api.PlatformException;
+import com.platform.leave.balance.dto.LeaveBalanceAdjustmentRequest;
 import com.platform.leave.balance.dto.LeaveBalanceDto;
 import com.platform.leave.balance.entity.LeaveBalance;
+import com.platform.leave.balance.entity.LeaveBalanceAdjustment;
+import com.platform.leave.balance.repository.LeaveBalanceAdjustmentRepository;
 import com.platform.leave.balance.repository.LeaveBalanceRepository;
 import com.platform.leave.leavetype.entity.LeaveType;
 import com.platform.leave.leavetype.repository.LeaveTypeRepository;
@@ -21,12 +25,40 @@ public class LeaveBalanceService {
 
     private final LeaveBalanceRepository repo;
     private final LeaveTypeRepository leaveTypeRepo;
+    private final LeaveBalanceAdjustmentRepository adjustmentRepo;
 
     public List<LeaveBalanceDto> getMyBalance(UUID employeeId) {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
         int year = LocalDate.now().getYear();
         return repo.findByEmployeeIdAndCompanyIdAndYear(employeeId, companyId, year)
                 .stream().map(this::toDto).collect(Collectors.toList());
+    }
+
+    /**
+     * Changes an employee's allocation for one leave type and year, and writes an audit row.
+     * The caller must already have checked that the employee belongs to the current tenant.
+     */
+    @Transactional
+    public LeaveBalanceDto adjust(UUID employeeId, UUID adjustedBy, LeaveBalanceAdjustmentRequest req) {
+        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        if (req.getLeaveTypeId() == null || req.getDeltaDays() == null || req.getDeltaDays() == 0)
+            throw PlatformException.badRequest("Leave type and a non-zero adjustment are required");
+        if (req.getReason() == null || req.getReason().isBlank())
+            throw PlatformException.badRequest("A reason is required for an adjustment");
+        int year = req.getYear() != null ? req.getYear() : LocalDate.now().getYear();
+        LeaveBalance b = repo.findByEmployeeIdAndLeaveTypeIdAndCompanyIdAndYear(employeeId, req.getLeaveTypeId(), companyId, year)
+                .orElseThrow(() -> PlatformException.notFound("Leave balance"));
+        double previous = b.getTotalDays();
+        double updated = previous + req.getDeltaDays();
+        if (updated - b.getUsedDays() - b.getPendingDays() < 0)
+            throw PlatformException.badRequest("Adjustment would make the remaining balance negative");
+        b.setTotalDays(updated);
+        repo.save(b);
+        adjustmentRepo.save(LeaveBalanceAdjustment.builder()
+                .employeeId(employeeId).leaveTypeId(req.getLeaveTypeId()).year(year)
+                .deltaDays(req.getDeltaDays()).previousTotalDays(previous).newTotalDays(updated)
+                .reason(req.getReason().trim()).adjustedBy(adjustedBy).build());
+        return toDto(b);
     }
 
     /** Called when a new employee joins — seeds their leave balances for the year */

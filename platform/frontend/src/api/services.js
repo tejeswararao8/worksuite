@@ -40,7 +40,8 @@ export const authApi = {
       })
     );
   },
-  changePassword: (data) => api.post('/auth/change-password', data),
+  // Keycloak-backed: the backend verifies the current password and applies the realm policy.
+  changePassword: (data) => api.post('/me/change-password', data),
 };
 
 // ─── Employee ─────────────────────────────────────────────────────────────────
@@ -195,8 +196,9 @@ export const offboardingApi = {
 export const notificationApi = {
   getAll:         (params) => api.get('/notifications', { params }),
   getUnreadCount: ()       => api.get('/notifications/unread-count'),
-  markRead:       (id)     => api.put(`/notifications/${id}/read`),
-  markAllRead:    ()       => api.put('/notifications/mark-all-read'),
+  markRead:       (id)     => api.post(`/notifications/${id}/read`),
+  markAllRead:    ()       => api.post('/notifications/read-all'),
+  remove:         (id)     => api.delete(`/notifications/${id}`),
 };
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
@@ -275,14 +277,18 @@ export const attendanceApi = {
   getMonthly: (params)         => api.get('/attendance/monthly', { params }),
   markManual: (data)           => api.post('/attendance/manual', data),
   getEmployeeMonthly:        (empId, params) => api.get(`/attendance/employee/${empId}/monthly`, { params }),
+  getHistory:                (params)       => api.get('/attendance/history', { params }),
   getShifts:                 ()             => api.get('/attendance/shifts'),
   createShift:               (data)         => api.post('/attendance/shifts', data),
   updateShift:               (id, data)     => api.put(`/attendance/shifts/${id}`, data),
   deleteShift:               (id)           => api.delete(`/attendance/shifts/${id}`),
-  applyRegularization:       (data)         => api.post('/attendance/regularizations', data),
-  getPendingRegularizations: (params)       => api.get('/attendance/regularizations/pending', { params }),
-  approveRegularization:     (id)           => api.post(`/attendance/regularizations/${id}/approve`),
-  rejectRegularization:      (id, data)     => api.post(`/attendance/regularizations/${id}/reject`, data),
+  // Attendance corrections (served at /attendance/corrections; /regularizations kept as an alias)
+  applyRegularization:       (data)         => api.post('/attendance/corrections', data),
+  getMyRegularizations:      (params)       => api.get('/attendance/corrections/my', { params }),
+  getRegularization:         (id)           => api.get(`/attendance/corrections/${id}`),
+  getPendingRegularizations: (params)       => api.get('/attendance/corrections/pending', { params }),
+  approveRegularization:     (id, data)     => api.post(`/attendance/corrections/${id}/approve`, data || {}),
+  rejectRegularization:      (id, data)     => api.post(`/attendance/corrections/${id}/reject`, data),
 };
 
 // ─── Leave ────────────────────────────────────────────────────────────────────
@@ -292,16 +298,21 @@ export const leaveApi = {
   updateLeaveType:     (id, data) => api.put(`/leave/types/${id}`, data),
   deleteLeaveType:     (id)       => api.delete(`/leave/types/${id}`),
   apply:               (data)     => api.post('/leave/requests', data),
+  getRequest:          (id)       => api.get(`/leave/requests/${id}`),
+  updateRequest:       (id, data) => api.put(`/leave/requests/${id}`, data),
+  withdrawRequest:     (id)       => api.delete(`/leave/requests/${id}`),
   getMyRequests:       (params)   => api.get('/leave/requests/my', { params }),
   getPendingApprovals: (params)   => api.get('/leave/requests/pending-approvals', { params }),
-  approve:             (id)       => api.post(`/leave/requests/${id}/approve`),
+  approve:             (id)       => api.post(`/leave/requests/${id}/approve`, {}),
   reject:              (id, data) => api.post(`/leave/requests/${id}/reject`, data),
-  cancel:              (id)       => api.post(`/leave/requests/${id}/cancel`),
+  cancel:              (id)       => api.post(`/leave/requests/${id}/cancel`, {}),
   getMyBalance:        ()         => api.get('/leave/balance/my'),
-  getEmployeeBalance:  (empId)    => api.get(`/leave/balance/employee/${empId}`),
+  getEmployeeBalance:  (empId)    => api.get(`/leave/balance/${empId}`),
+  adjustBalance:       (empId, data) => api.post(`/leave/balance/${empId}/adjustments`, data),
   initializeBalance:   (empId)    => api.post(`/leave/balance/initialize/${empId}`),
-  getHolidays:         (year)     => api.get('/leave/holidays', { params: { year } }),
+  getHolidays:         (year, branchId) => api.get('/leave/holidays', { params: { year, branchId } }),
   createHoliday:       (data)     => api.post('/leave/holidays', data),
+  updateHoliday:       (id, data) => api.put(`/leave/holidays/${id}`, data),
   deleteHoliday:       (id)       => api.delete(`/leave/holidays/${id}`),
 };
 
@@ -498,9 +509,22 @@ export const okrApi = {
 export const selfServiceApi = {
   getProfile:      ()         => api.get('/me/profile'),
   updateProfile:   (data)     => api.put('/me/profile', data),
+  getEmployment:   ()         => api.get('/me/employment'),
+  getDashboard:    ()         => api.get('/me/dashboard'),
+  // bank details: account number and IBAN always come back masked
   getBankDetails:  ()         => api.get('/me/bank-details'),
   addBankDetail:   (data)     => api.post('/me/bank-details', data),
   updateBankDetail:(id, data) => api.put(`/me/bank-details/${id}`, data),
+  deleteBankDetail:(id)       => api.delete(`/me/bank-details/${id}`),
+  getEmergencyContacts:   ()         => api.get('/me/emergency-contacts'),
+  addEmergencyContact:    (data)     => api.post('/me/emergency-contacts', data),
+  updateEmergencyContact: (id, data) => api.put(`/me/emergency-contacts/${id}`, data),
+  deleteEmergencyContact: (id)       => api.delete(`/me/emergency-contacts/${id}`),
+  getDocuments:    ()         => api.get('/me/documents'),
+  uploadDocument:  (formData, onUploadProgress) =>
+    api.post('/me/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' }, onUploadProgress }),
+  downloadDocument:(id)       => api.get(`/me/documents/${id}/download`, { responseType: 'blob' }),
+  deleteDocument:  (id)       => api.delete(`/me/documents/${id}`),
 };
 
 // ─── Position Management ──────────────────────────────────────────────────────

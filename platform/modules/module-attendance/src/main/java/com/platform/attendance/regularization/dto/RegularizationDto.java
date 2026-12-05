@@ -4,6 +4,7 @@ import com.platform.attendance.regularization.entity.Regularization;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.UUID;
 
@@ -18,4 +19,8 @@ public class RegularizationDto {
     private Regularization.RegularizationStatus status;
     private UUID approvedBy;
     private String remarks;
+    private LocalDateTime reviewedAt;
+    private LocalTime previousClockIn;
+    private LocalTime previousClockOut;
+    private LocalDateTime createdAt;
 }

@@ -13,6 +13,10 @@ import hiLanding from './locales/hi/landing.json';
 import enShell from './locales/en/shell.json';
 import arShell from './locales/ar/shell.json';
 import hiShell from './locales/hi/shell.json';
+// My Workspace (profile, attendance, leave, personal dashboard) copy, merged under the workspace key.
+import enWorkspace from './locales/en/workspace.json';
+import arWorkspace from './locales/ar/workspace.json';
+import hiWorkspace from './locales/hi/workspace.json';
 
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English', dir: 'ltr' },
@@ -27,9 +31,9 @@ i18n
   .use(initReactI18next)
   .init({
     resources: {
-      en: { translation: { ...enTranslation, landing: enLanding, shell: enShell } },
-      ar: { translation: { ...arTranslation, landing: arLanding, shell: arShell } },
-      hi: { translation: { ...hiTranslation, landing: hiLanding, shell: hiShell } },
+      en: { translation: { ...enTranslation, landing: enLanding, shell: enShell, workspace: enWorkspace } },
+      ar: { translation: { ...arTranslation, landing: arLanding, shell: arShell, workspace: arWorkspace } },
+      hi: { translation: { ...hiTranslation, landing: hiLanding, shell: hiShell, workspace: hiWorkspace } },
     },
     fallbackLng: 'en',
     interpolation: { escapeValue: false },

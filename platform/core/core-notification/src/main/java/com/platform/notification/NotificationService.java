@@ -1,5 +1,6 @@
 package com.platform.notification;
 
+import com.platform.api.PlatformException;
 import com.platform.tenancy.TenantContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,6 +12,7 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Collection;
 import java.util.UUID;
 
 @Slf4j
@@ -57,27 +59,41 @@ public class NotificationService {
         }
     }
 
-    public Page<Notification> getForCurrentUser(UUID userId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
-        return notificationRepository.findByRecipientIdAndCompanyIdOrderByCreatedAtDesc(userId, companyId, pageable);
+    public Page<Notification> getForRecipients(Collection<UUID> recipients, boolean unreadOnly, Pageable pageable) {
+        return notificationRepository.findVisible(recipients, companyId(), unreadOnly, pageable);
     }
 
-    public long countUnread(UUID userId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
-        return notificationRepository.countByRecipientIdAndCompanyIdAndIsReadFalse(userId, companyId);
+    public long countUnread(Collection<UUID> recipients) {
+        return notificationRepository.countVisibleUnread(recipients, companyId());
     }
 
+    /** 404 when the notification does not exist or belongs to someone else (no existence leak). */
     @Transactional
-    public void markRead(UUID notificationId) {
-        notificationRepository.findById(notificationId).ifPresent(n -> {
+    public Notification markRead(UUID notificationId, Collection<UUID> recipients) {
+        Notification n = notificationRepository.findVisibleById(notificationId, recipients, companyId())
+                .orElseThrow(() -> PlatformException.notFound("Notification"));
+        if (!Boolean.TRUE.equals(n.getIsRead())) {
             n.setIsRead(true);
-            notificationRepository.save(n);
-        });
+            n = notificationRepository.save(n);
+        }
+        return n;
     }
 
     @Transactional
-    public void markAllRead(UUID userId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
-        notificationRepository.markAllReadByRecipient(userId, companyId);
+    public int markAllRead(Collection<UUID> recipients) {
+        return notificationRepository.markAllReadFor(recipients, companyId());
+    }
+
+    /** Soft delete: hides the notification from the recipient; the row is kept. */
+    @Transactional
+    public void delete(UUID notificationId, Collection<UUID> recipients) {
+        Notification n = notificationRepository.findVisibleById(notificationId, recipients, companyId())
+                .orElseThrow(() -> PlatformException.notFound("Notification"));
+        n.setIsActive(false);
+        notificationRepository.save(n);
+    }
+
+    private static UUID companyId() {
+        return UUID.fromString(TenantContext.getTenantId());
     }
 }

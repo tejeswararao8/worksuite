@@ -5,9 +5,11 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.UUID;
 
+/** Attendance correction request ("regularization"). */
 @Entity
 @Table(name = "attendance_regularizations")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
@@ -37,6 +39,18 @@ public class Regularization extends BaseEntity {
 
     @Column(name = "remarks")
     private String remarks;
+
+    // ---- audit of the decision (added in V17)
+
+    @Column(name = "reviewed_at")
+    private LocalDateTime reviewedAt;
+
+    /** Attendance values before an approved correction was applied. */
+    @Column(name = "previous_clock_in")
+    private LocalTime previousClockIn;
+
+    @Column(name = "previous_clock_out")
+    private LocalTime previousClockOut;
 
     public enum RegularizationStatus { PENDING, APPROVED, REJECTED }
 }

@@ -23,7 +23,7 @@ public interface TeamRepository extends JpaRepository<Team, UUID> {
     long countActiveEmployeesByTeamId(UUID teamId);
 
     @Query("SELECT t FROM Team t WHERE t.companyId = :companyId AND t.isActive = true " +
-           "AND (:query IS NULL OR LOWER(t.name) LIKE LOWER(CONCAT('%', :query, '%'))) " +
+           "AND (CAST(:query AS string) IS NULL OR LOWER(t.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%'))) " +
            "AND (:departmentId IS NULL OR t.departmentId = :departmentId)")
     Page<Team> search(UUID companyId, String query, UUID departmentId, Pageable pageable);
 }

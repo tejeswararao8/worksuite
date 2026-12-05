@@ -29,7 +29,7 @@ public interface DepartmentRepository extends JpaRepository<Department, UUID> {
     long countActiveTeamsByDepartmentId(UUID departmentId);
 
     @Query("SELECT d FROM Department d WHERE d.companyId = :companyId AND d.isActive = true " +
-           "AND (:query IS NULL OR LOWER(d.name) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(d.code) LIKE LOWER(CONCAT('%', :query, '%')))")
+           "AND (CAST(:query AS string) IS NULL OR LOWER(d.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+           "OR LOWER(d.code) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')))")
     Page<Department> search(UUID companyId, String query, Pageable pageable);
 }

@@ -25,8 +25,8 @@ public interface BranchRepository extends JpaRepository<Branch, UUID> {
     long countActiveEmployeesByBranchId(UUID branchId);
 
     @Query("SELECT b FROM Branch b WHERE b.companyId = :companyId AND b.isActive = true " +
-           "AND (:query IS NULL OR LOWER(b.name) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(b.code) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(b.city) LIKE LOWER(CONCAT('%', :query, '%')))")
+           "AND (CAST(:query AS string) IS NULL OR LOWER(b.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+           "OR LOWER(b.code) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+           "OR LOWER(b.city) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')))")
     Page<Branch> search(UUID companyId, String query, Pageable pageable);
 }

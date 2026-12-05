@@ -18,4 +18,5 @@ public class LeaveTypeDto {
     private Boolean requiresDocument;
     private Integer minNoticeDays;
     private LeaveType.ApplicableGender applicableGender;
+    private Boolean active;
 }

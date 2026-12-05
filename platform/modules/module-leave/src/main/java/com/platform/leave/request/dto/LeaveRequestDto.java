@@ -20,4 +20,6 @@ public class LeaveRequestDto {
     private UUID approvedBy;
     private LocalDate approvedAt;
     private String rejectionRemarks;
+    /** Filled for approver views (pending approvals); null elsewhere. */
+    private String employeeName;
 }

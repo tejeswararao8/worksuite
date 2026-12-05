@@ -20,9 +20,12 @@ public class BankDetail extends BaseEntity {
     @Column(name = "account_holder_name", nullable = false)
     private String accountHolderName;
 
+    /** Encrypted at rest when FIELD_ENCRYPTION_KEY is configured. */
+    @Convert(converter = com.platform.hr.bank.crypto.EncryptedStringConverter.class)
     @Column(name = "account_number", nullable = false)
     private String accountNumber;
 
+    @Convert(converter = com.platform.hr.bank.crypto.EncryptedStringConverter.class)
     @Column(name = "iban")
     private String iban;
 

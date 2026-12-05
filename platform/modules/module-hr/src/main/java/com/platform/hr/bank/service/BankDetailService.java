@@ -22,6 +22,7 @@ public class BankDetailService {
 
     private final BankDetailRepository bankDetailRepository;
     private final EmployeeRepository employeeRepository;
+    private final com.platform.audit.AuditService auditService;
 
     @Auditable(entity = "BankDetail", action = AuditLog.AuditAction.CREATE)
     public BankDetailDto.Response create(UUID employeeId, BankDetailDto.CreateRequest request) {
@@ -36,12 +37,12 @@ public class BankDetailService {
             .employeeId(employeeId)
             .bankName(request.getBankName())
             .accountHolderName(request.getAccountHolderName())
-            .accountNumber(request.getAccountNumber())
-            .iban(request.getIban())
-            .swiftCode(request.getSwiftCode())
+            .accountNumber(normalize(request.getAccountNumber()))
+            .iban(normalize(request.getIban()))
+            .swiftCode(normalize(request.getSwiftCode()))
             .branchName(request.getBranchName())
             .branchAddress(request.getBranchAddress())
-            .currency(request.getCurrency() != null ? request.getCurrency() : "AED")
+            .currency(request.getCurrency() != null ? request.getCurrency().toUpperCase() : "AED")
             .isPrimary(Boolean.TRUE.equals(request.getIsPrimary()))
             .build();
         bank.setCompanyId(companyId);
@@ -69,11 +70,12 @@ public class BankDetailService {
         }
         if (request.getBankName() != null) bank.setBankName(request.getBankName());
         if (request.getAccountHolderName() != null) bank.setAccountHolderName(request.getAccountHolderName());
-        if (request.getAccountNumber() != null) bank.setAccountNumber(request.getAccountNumber());
-        if (request.getIban() != null) bank.setIban(request.getIban());
-        if (request.getSwiftCode() != null) bank.setSwiftCode(request.getSwiftCode());
+        if (request.getAccountNumber() != null) bank.setAccountNumber(normalize(request.getAccountNumber()));
+        if (request.getIban() != null) bank.setIban(request.getIban().isBlank() ? null : normalize(request.getIban()));
+        if (request.getSwiftCode() != null) bank.setSwiftCode(request.getSwiftCode().isBlank() ? null : normalize(request.getSwiftCode()));
         if (request.getBranchName() != null) bank.setBranchName(request.getBranchName());
-        if (request.getCurrency() != null) bank.setCurrency(request.getCurrency());
+        if (request.getBranchAddress() != null) bank.setBranchAddress(request.getBranchAddress());
+        if (request.getCurrency() != null) bank.setCurrency(request.getCurrency().toUpperCase());
         if (request.getIsPrimary() != null) bank.setIsPrimary(request.getIsPrimary());
         return toResponse(bankDetailRepository.save(bank));
     }
@@ -104,9 +106,30 @@ public class BankDetailService {
         BankDetailDto.Response r = new BankDetailDto.Response();
         r.setId(b.getId()); r.setEmployeeId(b.getEmployeeId());
         r.setBankName(b.getBankName()); r.setAccountHolderName(b.getAccountHolderName());
-        r.setAccountNumber(b.getAccountNumber()); r.setIban(b.getIban());
+        // Never return (or audit-log) the full number: the audit aspect serializes this response.
+        r.setAccountNumber(BankDetailDto.mask(b.getAccountNumber())); r.setIban(BankDetailDto.mask(b.getIban()));
         r.setSwiftCode(b.getSwiftCode()); r.setBranchName(b.getBranchName());
+        r.setBranchAddress(b.getBranchAddress());
         r.setCurrency(b.getCurrency()); r.setIsPrimary(b.getIsPrimary());
         return r;
+    }
+
+    /** Full account number and IBAN. HR/Finance only (enforced by the controller); every call is audited without the values. */
+    @Transactional(readOnly = true)
+    public BankDetailDto.Revealed reveal(UUID employeeId, UUID bankId) {
+        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        BankDetail bank = bankDetailRepository.findByIdAndCompanyIdAndIsActiveTrue(bankId, companyId)
+            .orElseThrow(() -> PlatformException.notFound("BankDetail"));
+        if (!bank.getEmployeeId().equals(employeeId)) throw PlatformException.notFound("BankDetail");
+        auditService.log("BankDetail", bank.getId().toString(), AuditLog.AuditAction.EXPORT);
+        BankDetailDto.Revealed r = new BankDetailDto.Revealed();
+        r.setId(bank.getId());
+        r.setAccountNumber(bank.getAccountNumber());
+        r.setIban(bank.getIban());
+        return r;
+    }
+
+    private static String normalize(String v) {
+        return v == null ? null : v.replace(" ", "").toUpperCase();
     }
 }

@@ -39,8 +39,9 @@ export default function AppLayout({ children }) {
   const moduleLabel = selected ? t(`shell.modules.${selected.id}`) : 'WorkSuite';
   const ownerLabel = ownerId ? t(`shell.modules.${ownerId}`) : moduleLabel;
   const title = current ? t(`shell.nav.${current.id}`) : 'WorkSuite';
-  // Chat manages its own full-height layout; the dashboard has its own greeting header.
+  // Chat manages its own full-height layout; My Workspace pages render their own header (title, description, actions).
   const flush = pathname.startsWith('/chat');
+  const ownHeader = flush || ['/dashboard', '/profile', '/attendance', '/leave'].includes(pathname);
 
   useEffect(() => { setPreview(null); setMobileOpen(false); }, [location.key]);
   useEffect(() => { if (isDesktop) setMobileOpen(false); }, [isDesktop]);
@@ -67,7 +68,7 @@ export default function AppLayout({ children }) {
         <MobileNavigationDrawer open={mobileOpen} onClose={closeMobile} containerId="app-sidebar" />
         <main id="main-content" className={`app-scroll min-h-0 min-w-0 flex-1 ${flush ? 'overflow-hidden' : 'overflow-y-auto'}`}>
           <div className={flush ? 'h-full' : 'mx-auto w-full max-w-[1600px] p-4 sm:p-6 lg:p-8'}>
-            <PageTitle title={title} moduleLabel={ownerLabel} hidden={flush || pathname === '/dashboard'} />
+            <PageTitle title={title} moduleLabel={ownerLabel} hidden={ownHeader} />
             {children}
           </div>
         </main>

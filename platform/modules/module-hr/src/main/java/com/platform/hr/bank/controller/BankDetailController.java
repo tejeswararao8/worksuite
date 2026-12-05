@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/v1/hr/employees/{employeeId}/bank-details")
+@RequestMapping("/hr/employees/{employeeId}/bank-details")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
 @Tag(name = "HR - Bank Details")
@@ -42,6 +42,15 @@ public class BankDetailController {
     public ResponseEntity<ApiResponse<List<BankDetailDto.Response>>> findByEmployee(
             @PathVariable UUID employeeId) {
         return ResponseEntity.ok(ApiResponse.success(bankDetailService.findByEmployee(employeeId)));
+    }
+
+    @GetMapping("/{bankId}/reveal")
+    @PreAuthorize("hasAnyAuthority('HR_ADMIN', 'FINANCE_ADMIN')")
+    @Operation(summary = "Reveal full account number / IBAN (HR Admin / Finance Admin only, audited)")
+    public ResponseEntity<ApiResponse<BankDetailDto.Revealed>> reveal(
+            @PathVariable UUID employeeId,
+            @PathVariable UUID bankId) {
+        return ResponseEntity.ok(ApiResponse.success(bankDetailService.reveal(employeeId, bankId)));
     }
 
     @PutMapping("/{bankId}")

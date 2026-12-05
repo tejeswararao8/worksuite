@@ -22,9 +22,9 @@ public interface AssetRepository extends JpaRepository<Asset, UUID> {
     long countByCompanyIdAndStatusAndIsActiveTrue(UUID companyId, AssetStatus status);
 
     @Query("SELECT a FROM Asset a WHERE a.companyId = :companyId AND a.isActive = true " +
-           "AND (:query IS NULL OR LOWER(a.name) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(a.assetCode) LIKE LOWER(CONCAT('%', :query, '%')) " +
-           "OR LOWER(a.serialNumber) LIKE LOWER(CONCAT('%', :query, '%'))) " +
+           "AND (CAST(:query AS string) IS NULL OR LOWER(a.name) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+           "OR LOWER(a.assetCode) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%')) " +
+           "OR LOWER(a.serialNumber) LIKE LOWER(CONCAT('%', CAST(:query AS string), '%'))) " +
            "AND (:status IS NULL OR a.status = :status) " +
            "AND (:assetType IS NULL OR a.assetType = :assetType)")
     Page<Asset> search(UUID companyId, String query, AssetStatus status, AssetType assetType, Pageable pageable);

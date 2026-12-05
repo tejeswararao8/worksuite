@@ -15,12 +15,22 @@ import java.util.UUID;
 public class AuditService {
 
     private final AuditLogRepository auditLogRepository;
+    private final AuditWriter auditWriter;
 
-    @Async
+    /**
+     * Builds the audit row on the caller's thread (where tenant and user are known) and writes it
+     * asynchronously. Previously the whole method was @Async, so company id was always null on the
+     * worker thread and every insert failed the NOT NULL constraint.
+     */
     public void log(String entityName, String entityId, AuditLog.AuditAction action,
                     String oldValue, String newValue, String ipAddress) {
         UUID companyId = UserPrincipal.currentCompanyId();
         UUID userId = UserPrincipal.currentUserId();
+        if (companyId == null) {
+            org.slf4j.LoggerFactory.getLogger(AuditService.class)
+                .warn("Audit skipped for {} {}: no tenant in context", entityName, entityId);
+            return;
+        }
 
         AuditLog log = AuditLog.builder()
             .entityName(entityName)
@@ -31,15 +41,15 @@ public class AuditService {
             .performedBy(userId != null ? userId.toString() : "system")
             .ipAddress(ipAddress)
             .build();
-
-        if (companyId != null) {
-            log.setCompanyId(companyId);
+        log.setCompanyId(companyId);
+        if (userId != null) {
+            log.setCreatedBy(userId.toString());
+            log.setUpdatedBy(userId.toString());
         }
 
-        auditLogRepository.save(log);
+        auditWriter.write(log);
     }
 
-    @Async
     public void log(String entityName, String entityId, AuditLog.AuditAction action) {
         log(entityName, entityId, action, null, null, null);
     }

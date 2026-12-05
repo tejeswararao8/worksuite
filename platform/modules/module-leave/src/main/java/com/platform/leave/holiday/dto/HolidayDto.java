@@ -13,4 +13,6 @@ public class HolidayDto {
     private Holiday.HolidayType holidayType;
     private String description;
     private Integer year;
+    private UUID branchId;
 }
+

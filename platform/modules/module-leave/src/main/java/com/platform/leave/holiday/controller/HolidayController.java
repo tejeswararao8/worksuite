@@ -6,6 +6,7 @@ import com.platform.leave.holiday.service.HolidayService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -21,19 +22,28 @@ public class HolidayController {
 
     @GetMapping
     public ResponseEntity<ApiResponse<List<HolidayDto>>> getByYear(
-            @RequestParam(defaultValue = "0") int year) {
+            @RequestParam(defaultValue = "0") int year,
+            @RequestParam(required = false) UUID branchId) {
         int y = year == 0 ? LocalDate.now().getYear() : year;
-        return ResponseEntity.ok(ApiResponse.success(service.getByYear(y)));
+        return ResponseEntity.ok(ApiResponse.success(service.getByYear(y, branchId)));
     }
 
+    @PreAuthorize("hasAuthority('HR_ADMIN')")
     @PostMapping
     public ResponseEntity<ApiResponse<HolidayDto>> create(@RequestBody HolidayDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.success("Created", service.create(dto)));
     }
 
+    @PreAuthorize("hasAuthority('HR_ADMIN')")
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<HolidayDto>> update(@PathVariable UUID id, @RequestBody HolidayDto dto) {
+        return ResponseEntity.ok(ApiResponse.success("Updated", service.update(id, dto)));
+    }
+
+    @PreAuthorize("hasAuthority('HR_ADMIN')")
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID id) {
+    public ResponseEntity<Void> delete(@PathVariable UUID id) {
         service.delete(id);
-        return ResponseEntity.ok(ApiResponse.success("Deleted", null));
+        return ResponseEntity.noContent().build();
     }
 }

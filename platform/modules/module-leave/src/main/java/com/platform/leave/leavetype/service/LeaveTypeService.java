@@ -19,14 +19,17 @@ public class LeaveTypeService {
 
     private final LeaveTypeRepository repo;
 
-    public List<LeaveTypeDto> getAll() {
+    public List<LeaveTypeDto> getAll(boolean includeInactive) {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
-        return repo.findByCompanyId(companyId).stream().map(this::toDto).collect(Collectors.toList());
+        return repo.findByCompanyId(companyId).stream()
+                .filter(lt -> includeInactive || !Boolean.FALSE.equals(lt.getIsActive()))
+                .map(this::toDto).collect(Collectors.toList());
     }
 
     @Transactional
     public LeaveTypeDto create(LeaveTypeDto dto) {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        validate(dto);
         if (repo.existsByCodeAndCompanyId(dto.getCode(), companyId))
             throw PlatformException.conflict("Leave type code already exists");
 
@@ -49,6 +52,8 @@ public class LeaveTypeService {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
         LeaveType lt = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Leave type"));
+        if (dto.getCode() == null) dto.setCode(lt.getCode());
+        validate(dto);
         lt.setName(dto.getName());
         lt.setDescription(dto.getDescription());
         lt.setDefaultDaysPerYear(dto.getDefaultDaysPerYear());
@@ -66,7 +71,18 @@ public class LeaveTypeService {
         UUID companyId = UUID.fromString(TenantContext.getTenantId());
         LeaveType lt = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Leave type"));
-        repo.delete(lt);
+        // Deactivate instead of deleting so existing balances and requests keep their reference.
+        lt.setIsActive(false);
+        repo.save(lt);
+    }
+
+    private void validate(LeaveTypeDto dto) {
+        if (dto.getName() == null || dto.getName().isBlank())
+            throw PlatformException.badRequest("Leave type name is required");
+        if (dto.getCode() == null || dto.getCode().isBlank())
+            throw PlatformException.badRequest("Leave type code is required");
+        if (dto.getDefaultDaysPerYear() == null || dto.getDefaultDaysPerYear() < 0)
+            throw PlatformException.badRequest("Default days per year must be zero or more");
     }
 
     private LeaveTypeDto toDto(LeaveType lt) {
@@ -78,6 +94,7 @@ public class LeaveTypeService {
                 .isEncashmentAllowed(lt.getIsEncashmentAllowed())
                 .isPaid(lt.getIsPaid()).requiresDocument(lt.getRequiresDocument())
                 .minNoticeDays(lt.getMinNoticeDays()).applicableGender(lt.getApplicableGender())
+                .active(!Boolean.FALSE.equals(lt.getIsActive()))
                 .build();
     }
 }

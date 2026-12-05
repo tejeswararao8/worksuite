@@ -24,8 +24,13 @@ public class Holiday extends BaseEntity {
     @Column(name = "description")
     private String description;
 
+    /** Null = applies to every branch. */
+    @Column(name = "branch_id")
+    private java.util.UUID branchId;
+
     @Column(name = "year", nullable = false)
     private Integer year;
 
     public enum HolidayType { NATIONAL, COMPANY, OPTIONAL }
 }
+
