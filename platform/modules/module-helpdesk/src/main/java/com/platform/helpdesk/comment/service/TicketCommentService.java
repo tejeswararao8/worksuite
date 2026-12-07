@@ -20,7 +20,7 @@ public class TicketCommentService {
     private final TicketCommentRepository repository;
 
     public TicketCommentDto.Response addComment(TicketCommentDto.CreateRequest req, UUID authorId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TicketComment comment = TicketComment.builder()
             .ticketId(req.getTicketId()).authorId(authorId)
             .content(req.getContent()).isInternal(req.getIsInternal())
@@ -31,7 +31,7 @@ public class TicketCommentService {
 
     @Transactional(readOnly = true)
     public List<TicketCommentDto.Response> listByTicket(UUID ticketId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByTicketIdAndCompanyIdAndIsActiveTrueOrderByCreatedAtAsc(ticketId, companyId)
             .stream().map(this::toResponse).collect(Collectors.toList());
     }

@@ -29,7 +29,7 @@ public class TicketService {
 
     @Auditable(entity = "Ticket", action = AuditLog.AuditAction.CREATE)
     public TicketDto.Response create(TicketDto.CreateRequest req, UUID raisedBy) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         String ticketNumber = "TKT" + String.format("%05d", repository.findMaxTicketSequence(companyId) + 1);
         Ticket ticket = Ticket.builder()
             .ticketNumber(ticketNumber).subject(req.getSubject())
@@ -43,19 +43,19 @@ public class TicketService {
 
     @Transactional(readOnly = true)
     public PagedResponse<TicketDto.Response> list(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<TicketDto.Response> myTickets(UUID userId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByRaisedByAndCompanyIdAndIsActiveTrue(userId, companyId, pageable).map(this::toResponse));
     }
 
     @Auditable(entity = "Ticket", action = AuditLog.AuditAction.UPDATE)
     public TicketDto.Response assign(UUID id, TicketDto.AssignRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Ticket ticket = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Ticket"));
         ticket.setAssignedTo(req.getAssignedTo());
@@ -70,7 +70,7 @@ public class TicketService {
 
     @Auditable(entity = "Ticket", action = AuditLog.AuditAction.UPDATE)
     public TicketDto.Response resolve(UUID id, TicketDto.ResolveRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Ticket ticket = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Ticket"));
         ticket.setStatus(TicketStatus.RESOLVED);
@@ -86,7 +86,7 @@ public class TicketService {
 
     @Auditable(entity = "Ticket", action = AuditLog.AuditAction.UPDATE)
     public TicketDto.Response close(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Ticket ticket = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Ticket"));
         ticket.setStatus(TicketStatus.CLOSED);

@@ -30,7 +30,7 @@ public class ConversationService {
     }
 
     public List<ChatDto.ConversationResponse> getMyConversations(UUID userId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return conversationRepository.findByCompanyIdAndMemberUserId(companyId, userId)
             .stream()
             .map(c -> toResponse(c, userId))
@@ -39,7 +39,7 @@ public class ConversationService {
 
     public ChatDto.ConversationResponse createDirect(UUID currentUserId, String currentUserName,
                                                       String currentUserEmail, UUID targetUserId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         // Return existing if already exists
         return conversationRepository.findDirectConversation(companyId, currentUserId, targetUserId)
@@ -62,7 +62,7 @@ public class ConversationService {
     public ChatDto.ConversationResponse createGroup(UUID currentUserId, String currentUserName,
                                                      String currentUserEmail,
                                                      ChatDto.CreateGroupRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         List<ConversationMember> members = new ArrayList<>();
         members.add(ConversationMember.builder().userId(currentUserId)
@@ -83,7 +83,7 @@ public class ConversationService {
 
     public ChatDto.ConversationResponse createChannel(UUID currentUserId,
                                                        ChatDto.CreateChannelRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         List<ConversationMember> members = new ArrayList<>();
         members.add(ConversationMember.builder().userId(currentUserId).joinedAt(Instant.now()).build());

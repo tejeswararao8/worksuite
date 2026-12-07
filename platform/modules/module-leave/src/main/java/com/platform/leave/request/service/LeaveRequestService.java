@@ -44,7 +44,7 @@ public class LeaveRequestService {
 
     @Transactional
     public LeaveRequestDto apply(UUID employeeId, LeaveRequestDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validate(dto);
 
         LeaveType leaveType = requireActiveType(dto.getLeaveTypeId(), companyId);
@@ -77,7 +77,7 @@ public class LeaveRequestService {
 
     public PagedResponse<LeaveRequestDto> getMyRequests(UUID employeeId, LeaveRequest.LeaveStatus status, UUID leaveTypeId,
                                                         LocalDate from, LocalDate to, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Specification<LeaveRequest> spec = (root, q, cb) -> {
             List<Predicate> p = new ArrayList<>();
             p.add(cb.equal(root.get("companyId"), companyId));
@@ -93,12 +93,8 @@ public class LeaveRequestService {
         return PagedResponse.of(requestRepo.findAll(spec, sorted).map(this::toDto));
     }
 
-    /**
-     * HR admins see every pending request in their tenant. Anyone else sees only the pending
-     * requests of their direct reports (employees.manager_id = caller's employee id).
-     */
     public PagedResponse<LeaveRequestDto> getPendingApprovals(UUID approverEmployeeId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         var page = identity.isHrAdmin()
                 ? requestRepo.findByCompanyIdAndStatus(companyId, LeaveRequest.LeaveStatus.PENDING, pageable)
                 : requestRepo.findPendingForManager(companyId, approverEmployeeId, pageable);
@@ -118,7 +114,7 @@ public class LeaveRequestService {
 
     @Transactional
     public LeaveRequestDto update(UUID id, UUID employeeId, LeaveRequestDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveRequest req = find(id);
         if (!req.getEmployeeId().equals(employeeId))
             throw PlatformException.forbidden("Cannot edit another employee's leave");
@@ -130,7 +126,6 @@ public class LeaveRequestService {
             throw PlatformException.conflict("You already have a pending or approved leave overlapping these dates");
 
         double newDays = calculateDays(dto.getStartDate(), dto.getEndDate(), dto.getSession());
-        // Release the old reservation, then reserve the new one. The transaction rolls back if the new one fails.
         release(req, companyId, true, false);
         reserve(employeeId, type.getId(), companyId, dto.getStartDate().getYear(), newDays);
 
@@ -146,7 +141,7 @@ public class LeaveRequestService {
 
     @Transactional
     public LeaveRequestDto approve(UUID id, UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveRequest req = find(id);
         identity.requireApproverFor(req.getEmployeeId());
 
@@ -157,7 +152,6 @@ public class LeaveRequestService {
         req.setApprovedBy(approverId);
         req.setApprovedAt(LocalDate.now());
 
-        // Move from pending to used
         balanceRepo.findByEmployeeIdAndLeaveTypeIdAndCompanyIdAndYear(
                 req.getEmployeeId(), req.getLeaveTypeId(), companyId, req.getStartDate().getYear())
                 .ifPresent(b -> {
@@ -174,7 +168,7 @@ public class LeaveRequestService {
 
     @Transactional
     public LeaveRequestDto reject(UUID id, UUID approverId, String remarks) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveRequest req = find(id);
         identity.requireApproverFor(req.getEmployeeId());
 
@@ -197,7 +191,7 @@ public class LeaveRequestService {
 
     @Transactional
     public LeaveRequestDto cancel(UUID id, UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveRequest req = find(id);
 
         if (!req.getEmployeeId().equals(employeeId))
@@ -228,7 +222,7 @@ public class LeaveRequestService {
     }
 
     private LeaveRequest find(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return requestRepo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Leave request"));
     }
@@ -274,10 +268,6 @@ public class LeaveRequestService {
             throw PlatformException.badRequest("A half-day request must start and end on the same date");
     }
 
-    /**
-     * Existing business rule, unchanged: inclusive calendar days (weekends and holidays are counted),
-     * or 0.5 for a half-day session.
-     */
     static double calculateDays(LocalDate start, LocalDate end, LeaveRequest.Session session) {
         if (session == LeaveRequest.Session.FIRST_HALF || session == LeaveRequest.Session.SECOND_HALF) return 0.5;
         return ChronoUnit.DAYS.between(start, end) + 1;

@@ -23,7 +23,7 @@ public class GoalService {
 
     @Auditable(entity = "Goal", action = AuditLog.AuditAction.CREATE)
     public GoalDto.Response create(GoalDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Goal goal = Goal.builder()
             .employeeId(req.getEmployeeId()).title(req.getTitle())
             .description(req.getDescription()).targetValue(req.getTargetValue())
@@ -37,13 +37,13 @@ public class GoalService {
 
     @Transactional(readOnly = true)
     public PagedResponse<GoalDto.Response> listByEmployee(UUID employeeId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId, pageable).map(this::toResponse));
     }
 
     @Auditable(entity = "Goal", action = AuditLog.AuditAction.UPDATE)
     public GoalDto.Response updateProgress(UUID id, GoalDto.UpdateProgressRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Goal goal = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Goal"));
         goal.setAchievedValue(req.getAchievedValue());
@@ -53,7 +53,7 @@ public class GoalService {
 
     @Auditable(entity = "Goal", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Goal goal = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Goal"));
         goal.setIsActive(false);

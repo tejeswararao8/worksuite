@@ -34,7 +34,7 @@ public class SeparationService {
 
     @Auditable(entity = "SeparationRequest", action = AuditLog.AuditAction.CREATE)
     public SeparationDto.Response create(SeparationDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         repository.findByEmployeeIdAndCompanyIdAndStatusNotIn(req.getEmployeeId(), companyId,
             List.of(SeparationStatus.REJECTED, SeparationStatus.WITHDRAWN, SeparationStatus.COMPLETED))
             .ifPresent(s -> { throw PlatformException.conflict("Active separation request already exists"); });
@@ -67,14 +67,14 @@ public class SeparationService {
 
     @Transactional(readOnly = true)
     public com.platform.api.PagedResponse<SeparationDto.Response> list(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return com.platform.api.PagedResponse.of(
             repository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toResponse));
     }
 
     @Auditable(entity = "SeparationRequest", action = AuditLog.AuditAction.UPDATE)
     public SeparationDto.Response approve(UUID id, SeparationDto.ApprovalRequest req, UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         SeparationRequest sep = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("SeparationRequest"));
         sep.setStatus(req.getStatus());
@@ -100,7 +100,7 @@ public class SeparationService {
 
     @Auditable(entity = "SeparationRequest", action = AuditLog.AuditAction.UPDATE)
     public SeparationDto.Response submitExitInterview(UUID id, SeparationDto.ExitInterviewRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         SeparationRequest sep = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("SeparationRequest"));
         sep.setExitInterviewDone(true);
@@ -114,7 +114,7 @@ public class SeparationService {
 
     @Auditable(entity = "SeparationRequest", action = AuditLog.AuditAction.UPDATE)
     public SeparationDto.Response processFnF(UUID id, SeparationDto.FnFRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         SeparationRequest sep = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("SeparationRequest"));
         sep.setFnfStatus(FnFStatus.COMPLETED);
@@ -126,7 +126,7 @@ public class SeparationService {
 
     @Auditable(entity = "SeparationRequest", action = AuditLog.AuditAction.UPDATE)
     public SeparationDto.Response requestNoticeBuyout(UUID id, SeparationDto.NoticeBuyoutRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         SeparationRequest sep = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("SeparationRequest"));
         sep.setNoticeBuyoutRequested(true);
@@ -141,7 +141,7 @@ public class SeparationService {
 
     @Auditable(entity = "SeparationRequest", action = AuditLog.AuditAction.UPDATE)
     public SeparationDto.Response approveNoticeBuyout(UUID id, SeparationDto.NoticeBuyoutApprovalRequest req, UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         SeparationRequest sep = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("SeparationRequest"));
         sep.setNoticeBuyoutStatus(req.getStatus());

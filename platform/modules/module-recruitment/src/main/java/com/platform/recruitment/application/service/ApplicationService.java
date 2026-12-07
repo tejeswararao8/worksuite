@@ -29,7 +29,7 @@ public class ApplicationService {
 
     @Auditable(entity = "Application", action = AuditLog.AuditAction.CREATE)
     public ApplicationDto.Response apply(ApplicationDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (repository.existsByCandidateEmailAndJobPostingIdAndCompanyId(req.getCandidateEmail(), req.getJobPostingId(), companyId))
             throw PlatformException.conflict("Candidate already applied for this job");
         Application app = Application.builder()
@@ -47,13 +47,13 @@ public class ApplicationService {
 
     @Transactional(readOnly = true)
     public PagedResponse<ApplicationDto.Response> listByJob(UUID jobPostingId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByJobPostingIdAndCompanyIdAndIsActiveTrue(jobPostingId, companyId, pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public ApplicationDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByIdAndCompanyId(id, companyId)
             .map(this::toResponse)
             .orElseThrow(() -> PlatformException.notFound("Application"));
@@ -61,7 +61,7 @@ public class ApplicationService {
 
     @Auditable(entity = "Application", action = AuditLog.AuditAction.UPDATE)
     public ApplicationDto.Response moveStage(UUID id, ApplicationDto.StageUpdateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Application app = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Application"));
         app.setStage(req.getStage());

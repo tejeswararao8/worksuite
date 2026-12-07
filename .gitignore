@@ -28,3 +28,4 @@ Thumbs.db
 # ── Backend secrets (never commit real credentials) ──
 **/application-secrets.yml
 **/application-prod.yml
+**/dev-seed.properties

@@ -32,7 +32,7 @@ public class PositionService {
 
     @Auditable(entity = "Position", action = AuditLog.AuditAction.CREATE)
     public PositionDto.Response create(PositionDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Position pos = Position.builder()
             .title(req.getTitle()).departmentId(req.getDepartmentId())
             .designationId(req.getDesignationId()).reportsToPositionId(req.getReportsToPositionId())
@@ -48,20 +48,20 @@ public class PositionService {
 
     @Transactional(readOnly = true)
     public PagedResponse<PositionDto.Response> list(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public List<PositionDto.Response> listOpen() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndStatusAndIsActiveTrue(companyId, PositionStatus.OPEN)
             .stream().map(this::toResponse).toList();
     }
 
     @Auditable(entity = "Position", action = AuditLog.AuditAction.UPDATE)
     public PositionDto.Response update(UUID id, PositionDto.UpdateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Position pos = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Position"));
         if (req.getTitle() != null)               pos.setTitle(req.getTitle());
@@ -77,7 +77,7 @@ public class PositionService {
 
     @Auditable(entity = "Position", action = AuditLog.AuditAction.UPDATE)
     public PositionDto.Response fillPosition(UUID id, PositionDto.FillRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Position pos = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Position"));
         pos.setFilledByEmployeeId(req.getEmployeeId());
@@ -88,7 +88,7 @@ public class PositionService {
 
     @Auditable(entity = "Position", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Position pos = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Position"));
         pos.setIsActive(false);

@@ -29,7 +29,7 @@ public class ReminderService {
     private final NotificationService notificationService;
 
     public ReminderDto.Response create(ReminderDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Reminder reminder = Reminder.builder()
             .ownerId(req.getOwnerId()).title(req.getTitle())
             .description(req.getDescription()).remindAt(req.getRemindAt())
@@ -42,12 +42,12 @@ public class ReminderService {
 
     @Transactional(readOnly = true)
     public PagedResponse<ReminderDto.Response> listMine(UUID ownerId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByOwnerIdAndCompanyIdAndIsActiveTrue(ownerId, companyId, pageable).map(this::toResponse));
     }
 
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Reminder reminder = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Reminder"));
         reminder.setIsActive(false);

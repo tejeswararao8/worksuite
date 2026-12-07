@@ -28,7 +28,7 @@ public class TimesheetApprovalService {
     private final NotificationService notificationService;
 
     public TimesheetApprovalDto.Response submit(TimesheetApprovalDto.SubmitRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (repository.findByEmployeeIdAndCompanyIdAndWeekStartDate(req.getEmployeeId(), companyId, req.getWeekStartDate()).isPresent())
             throw PlatformException.conflict("Timesheet already submitted for this week");
         Double totalHours = logRepository.sumHoursByEmployeeAndDateRange(req.getEmployeeId(), companyId, req.getWeekStartDate(), req.getWeekEndDate());
@@ -42,12 +42,12 @@ public class TimesheetApprovalService {
 
     @Transactional(readOnly = true)
     public PagedResponse<TimesheetApprovalDto.Response> pendingApprovals(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByCompanyIdAndStatusAndIsActiveTrue(companyId, ApprovalStatus.PENDING, pageable).map(this::toResponse));
     }
 
     public TimesheetApprovalDto.Response review(UUID id, TimesheetApprovalDto.ReviewRequest req, UUID reviewerId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetApproval approval = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("TimesheetApproval"));
         approval.setStatus(req.getStatus());

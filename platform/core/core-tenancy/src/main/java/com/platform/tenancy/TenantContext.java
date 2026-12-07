@@ -25,4 +25,15 @@ public final class TenantContext {
     public static boolean hasTenant() {
         return CURRENT_TENANT.get() != null;
     }
+
+    /**
+     * Returns the current tenant id, or throws {@link TenantException} if not set.
+     * Use this instead of {@code getTenantId()} in service methods to get a clean 401
+     * instead of a NullPointerException when the JWT is missing the companyId claim.
+     */
+    public static String requireTenantId() {
+        String id = CURRENT_TENANT.get();
+        if (id == null) throw new TenantException("No tenant context — companyId claim missing from JWT");
+        return id;
+    }
 }

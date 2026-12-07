@@ -20,7 +20,7 @@ public class LeaveTypeService {
     private final LeaveTypeRepository repo;
 
     public List<LeaveTypeDto> getAll(boolean includeInactive) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repo.findByCompanyId(companyId).stream()
                 .filter(lt -> includeInactive || !Boolean.FALSE.equals(lt.getIsActive()))
                 .map(this::toDto).collect(Collectors.toList());
@@ -28,7 +28,7 @@ public class LeaveTypeService {
 
     @Transactional
     public LeaveTypeDto create(LeaveTypeDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validate(dto);
         if (repo.existsByCodeAndCompanyId(dto.getCode(), companyId))
             throw PlatformException.conflict("Leave type code already exists");
@@ -49,7 +49,7 @@ public class LeaveTypeService {
 
     @Transactional
     public LeaveTypeDto update(UUID id, LeaveTypeDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveType lt = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Leave type"));
         if (dto.getCode() == null) dto.setCode(lt.getCode());
@@ -68,7 +68,7 @@ public class LeaveTypeService {
 
     @Transactional
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveType lt = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Leave type"));
         // Deactivate instead of deleting so existing balances and requests keep their reference.

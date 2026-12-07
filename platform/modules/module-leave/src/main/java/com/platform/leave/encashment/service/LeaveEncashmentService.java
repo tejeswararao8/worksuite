@@ -30,7 +30,7 @@ public class LeaveEncashmentService {
 
     @Transactional
     public LeaveEncashmentDto request(UUID employeeId, LeaveEncashmentDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         LeaveType leaveType = leaveTypeRepo.findByIdAndCompanyId(dto.getLeaveTypeId(), companyId)
                 .orElseThrow(() -> PlatformException.notFound("Leave type"));
@@ -71,7 +71,7 @@ public class LeaveEncashmentService {
 
     @Transactional
     public LeaveEncashmentDto approve(UUID id, UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveEncashment enc = encashmentRepo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Encashment request"));
 
@@ -95,7 +95,7 @@ public class LeaveEncashmentService {
 
     @Transactional
     public LeaveEncashmentDto reject(UUID id, String remarks) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveEncashment enc = encashmentRepo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Encashment request"));
 
@@ -109,7 +109,7 @@ public class LeaveEncashmentService {
 
     @Transactional
     public LeaveEncashmentDto markProcessed(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeaveEncashment enc = encashmentRepo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Encashment request"));
 
@@ -122,13 +122,13 @@ public class LeaveEncashmentService {
     }
 
     public List<LeaveEncashmentDto> getMyEncashments(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return encashmentRepo.findByEmployeeIdAndCompanyId(employeeId, companyId)
                 .stream().map(this::toDto).collect(Collectors.toList());
     }
 
     public List<LeaveEncashmentDto> getPending() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return encashmentRepo.findByCompanyIdAndStatus(companyId, EncashmentStatus.PENDING)
                 .stream().map(this::toDto).collect(Collectors.toList());
     }

@@ -28,7 +28,7 @@ public class AnnouncementService {
 
     @Auditable(entity = "Announcement", action = AuditLog.AuditAction.CREATE)
     public AnnouncementDto.Response create(AnnouncementDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Announcement announcement = Announcement.builder()
             .title(req.getTitle()).content(req.getContent())
             .authorId(req.getAuthorId()).audience(req.getAudience())
@@ -47,13 +47,13 @@ public class AnnouncementService {
 
     @Transactional(readOnly = true)
     public PagedResponse<AnnouncementDto.Response> listActive(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findActiveAnnouncements(companyId, LocalDate.now(), pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public AnnouncementDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByIdAndCompanyId(id, companyId)
             .map(this::toResponse)
             .orElseThrow(() -> PlatformException.notFound("Announcement"));
@@ -61,7 +61,7 @@ public class AnnouncementService {
 
     @Auditable(entity = "Announcement", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Announcement a = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Announcement"));
         a.setIsActive(false);

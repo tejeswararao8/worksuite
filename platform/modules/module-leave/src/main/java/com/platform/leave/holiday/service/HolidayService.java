@@ -22,7 +22,7 @@ public class HolidayService {
 
     /** Holidays for the year. With a branchId, returns company-wide holidays plus that branch's. */
     public List<HolidayDto> getByYear(int year, UUID branchId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repo.findByCompanyIdAndYear(companyId, year).stream()
                 .filter(h -> branchId == null || h.getBranchId() == null || branchId.equals(h.getBranchId()))
                 .sorted(Comparator.comparing(Holiday::getDate))
@@ -31,7 +31,7 @@ public class HolidayService {
 
     @Transactional
     public HolidayDto create(HolidayDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validate(dto);
         if (repo.existsByCompanyIdAndDateAndNameIgnoreCase(companyId, dto.getDate(), dto.getName().trim()))
             throw PlatformException.conflict("A holiday with this name already exists on that date");
@@ -47,7 +47,7 @@ public class HolidayService {
 
     @Transactional
     public HolidayDto update(UUID id, HolidayDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validate(dto);
         Holiday h = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Holiday"));
@@ -62,7 +62,7 @@ public class HolidayService {
 
     @Transactional
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Holiday h = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Holiday"));
         repo.delete(h);

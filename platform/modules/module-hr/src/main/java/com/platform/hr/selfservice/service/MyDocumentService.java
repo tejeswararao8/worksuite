@@ -150,6 +150,6 @@ public class MyDocumentService {
     }
 
     private static UUID companyId() {
-        return UUID.fromString(TenantContext.getTenantId());
+        return UUID.fromString(TenantContext.requireTenantId());
     }
 }

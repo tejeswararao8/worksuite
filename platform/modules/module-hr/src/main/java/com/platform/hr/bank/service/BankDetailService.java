@@ -26,7 +26,7 @@ public class BankDetailService {
 
     @Auditable(entity = "BankDetail", action = AuditLog.AuditAction.CREATE)
     public BankDetailDto.Response create(UUID employeeId, BankDetailDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
 
         if (Boolean.TRUE.equals(request.getIsPrimary())) {
@@ -51,7 +51,7 @@ public class BankDetailService {
 
     @Transactional(readOnly = true)
     public List<BankDetailDto.Response> findByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
         return bankDetailRepository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toResponse).toList();
@@ -59,7 +59,7 @@ public class BankDetailService {
 
     @Auditable(entity = "BankDetail", action = AuditLog.AuditAction.UPDATE)
     public BankDetailDto.Response update(UUID employeeId, UUID bankId, BankDetailDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         BankDetail bank = bankDetailRepository.findByIdAndCompanyIdAndIsActiveTrue(bankId, companyId)
             .orElseThrow(() -> PlatformException.notFound("BankDetail"));
         if (!bank.getEmployeeId().equals(employeeId)) {
@@ -82,7 +82,7 @@ public class BankDetailService {
 
     @Auditable(entity = "BankDetail", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID employeeId, UUID bankId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         BankDetail bank = bankDetailRepository.findByIdAndCompanyIdAndIsActiveTrue(bankId, companyId)
             .orElseThrow(() -> PlatformException.notFound("BankDetail"));
         if (!bank.getEmployeeId().equals(employeeId)) {
@@ -117,7 +117,7 @@ public class BankDetailService {
     /** Full account number and IBAN. HR/Finance only (enforced by the controller); every call is audited without the values. */
     @Transactional(readOnly = true)
     public BankDetailDto.Revealed reveal(UUID employeeId, UUID bankId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         BankDetail bank = bankDetailRepository.findByIdAndCompanyIdAndIsActiveTrue(bankId, companyId)
             .orElseThrow(() -> PlatformException.notFound("BankDetail"));
         if (!bank.getEmployeeId().equals(employeeId)) throw PlatformException.notFound("BankDetail");

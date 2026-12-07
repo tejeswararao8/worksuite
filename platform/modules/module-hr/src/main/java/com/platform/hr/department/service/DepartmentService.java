@@ -36,7 +36,7 @@ public class DepartmentService {
 
     @Auditable(entity = "Department", action = AuditLog.AuditAction.CREATE)
     public DepartmentDto.Response create(DepartmentDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         if (departmentRepository.existsByCodeAndCompanyId(request.getCode(), companyId)) {
             throw PlatformException.conflict("Department code already exists: " + request.getCode());
@@ -61,13 +61,13 @@ public class DepartmentService {
 
     @Transactional(readOnly = true)
     public DepartmentDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return enrichResponse(getActive(id, companyId));
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<DepartmentDto.Response> search(String query, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(
             departmentRepository.search(companyId, query, pageable).map(this::enrichResponse)
         );
@@ -75,7 +75,7 @@ public class DepartmentService {
 
     @Transactional(readOnly = true)
     public List<DepartmentDto.Summary> findAll() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         String cacheKey = CACHE_PREFIX + companyId + ":all";
 
         @SuppressWarnings("unchecked")
@@ -93,7 +93,7 @@ public class DepartmentService {
     // ── Org chart — builds full tree ──────────────────────────
     @Transactional(readOnly = true)
     public List<DepartmentDto.OrgNode> getOrgChart() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Department> roots = departmentRepository
             .findByParentDepartmentIdIsNullAndCompanyIdAndIsActiveTrue(companyId);
         return roots.stream().map(d -> buildOrgNode(d, companyId)).toList();
@@ -101,7 +101,7 @@ public class DepartmentService {
 
     @Auditable(entity = "Department", action = AuditLog.AuditAction.UPDATE)
     public DepartmentDto.Response update(UUID id, DepartmentDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Department department = getActive(id, companyId);
 
         // Circular reference check
@@ -126,7 +126,7 @@ public class DepartmentService {
 
     @Auditable(entity = "Department", action = AuditLog.AuditAction.DELETE)
     public void deactivate(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Department department = getActive(id, companyId);
 
         long empCount = departmentRepository.countActiveEmployeesByDepartmentId(id);

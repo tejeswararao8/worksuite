@@ -25,7 +25,7 @@ public class EmergencyContactService {
 
     @Auditable(entity = "EmergencyContact", action = AuditLog.AuditAction.CREATE)
     public EmergencyContactDto.Response create(UUID employeeId, EmergencyContactDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
 
         // Only one primary contact allowed
@@ -49,7 +49,7 @@ public class EmergencyContactService {
 
     @Transactional(readOnly = true)
     public List<EmergencyContactDto.Response> findByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
         return contactRepository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toResponse).toList();
@@ -57,7 +57,7 @@ public class EmergencyContactService {
 
     @Auditable(entity = "EmergencyContact", action = AuditLog.AuditAction.UPDATE)
     public EmergencyContactDto.Response update(UUID employeeId, UUID contactId, EmergencyContactDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         EmergencyContact contact = contactRepository.findByIdAndCompanyIdAndIsActiveTrue(contactId, companyId)
             .orElseThrow(() -> PlatformException.notFound("EmergencyContact"));
 
@@ -81,7 +81,7 @@ public class EmergencyContactService {
 
     @Auditable(entity = "EmergencyContact", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID employeeId, UUID contactId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         EmergencyContact contact = contactRepository.findByIdAndCompanyIdAndIsActiveTrue(contactId, companyId)
             .orElseThrow(() -> PlatformException.notFound("EmergencyContact"));
         if (!contact.getEmployeeId().equals(employeeId)) {

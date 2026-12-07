@@ -46,7 +46,7 @@ public class HrReportService {
 
     // ── Employee Master Report ─────────────────────────────────
     public byte[] employeeMasterReport(ReportService.ReportFormat format) throws IOException {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Employee> employees = employeeRepository
             .findByCompanyIdAndIsActiveTrue(companyId, Pageable.unpaged()).getContent();
 
@@ -72,7 +72,7 @@ public class HrReportService {
 
     // ── New Joiners Report ─────────────────────────────────────
     public byte[] newJoinersReport(LocalDate from, LocalDate to, ReportService.ReportFormat format) throws IOException {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Employee> employees = employeeRepository
             .findByCompanyIdAndIsActiveTrue(companyId, Pageable.unpaged()).getContent()
             .stream().filter(e -> !e.getJoiningDate().isBefore(from) && !e.getJoiningDate().isAfter(to))
@@ -94,7 +94,7 @@ public class HrReportService {
 
     // ── Probation Status Report ────────────────────────────────
     public byte[] probationReport(ReportService.ReportFormat format) throws IOException {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Probation> probations = probationRepository
             .findByCompanyIdAndStatusAndIsActiveTrue(companyId, ProbationStatus.IN_PROGRESS, Pageable.unpaged())
             .getContent();
@@ -122,7 +122,7 @@ public class HrReportService {
 
     // ── Transfer History Report ────────────────────────────────
     public byte[] transferReport(LocalDate from, LocalDate to, ReportService.ReportFormat format) throws IOException {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Transfer> transfers = transferRepository
             .findByCompanyIdAndIsActiveTrue(companyId, Pageable.unpaged()).getContent()
             .stream().filter(t -> !t.getEffectiveDate().isBefore(from) && !t.getEffectiveDate().isAfter(to))
@@ -148,7 +148,7 @@ public class HrReportService {
 
     // ── Promotion History Report ───────────────────────────────
     public byte[] promotionReport(LocalDate from, LocalDate to, ReportService.ReportFormat format) throws IOException {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Promotion> promotions = promotionRepository
             .findByCompanyIdAndIsActiveTrue(companyId, Pageable.unpaged()).getContent()
             .stream().filter(p -> !p.getEffectiveDate().isBefore(from) && !p.getEffectiveDate().isAfter(to))
@@ -178,7 +178,7 @@ public class HrReportService {
 
     // ── Asset Assignment Report ────────────────────────────────
     public byte[] assetReport(ReportService.ReportFormat format) throws IOException {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         var assets = assetRepository.search(companyId, null, AssetStatus.ASSIGNED, null, Pageable.unpaged());
 
         List<Map<String, Object>> rows = assets.getContent().stream().map(a -> {

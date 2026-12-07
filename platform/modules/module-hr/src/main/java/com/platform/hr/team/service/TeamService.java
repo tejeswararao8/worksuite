@@ -40,7 +40,7 @@ public class TeamService {
 
     @Auditable(entity = "Team", action = AuditLog.AuditAction.CREATE)
     public TeamDto.Response create(TeamDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         departmentRepository.findByIdAndCompanyIdAndIsActiveTrue(request.getDepartmentId(), companyId)
             .orElseThrow(() -> PlatformException.notFound("Department"));
@@ -63,13 +63,13 @@ public class TeamService {
 
     @Transactional(readOnly = true)
     public TeamDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return enrichResponse(getActive(id, companyId));
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<TeamDto.Response> search(String query, UUID departmentId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(
             teamRepository.search(companyId, query, departmentId, pageable).map(this::enrichResponse)
         );
@@ -77,21 +77,21 @@ public class TeamService {
 
     @Transactional(readOnly = true)
     public List<TeamDto.Summary> findAll() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return teamRepository.findByCompanyIdAndIsActiveTrue(companyId)
             .stream().map(teamMapper::toSummary).toList();
     }
 
     @Transactional(readOnly = true)
     public List<TeamDto.MemberResponse> getMembers(UUID teamId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         getActive(teamId, companyId);
         return employeeRepository.findByTeamIdAndCompanyIdAndIsActiveTrue(teamId, companyId)
             .stream().map(this::toMemberResponse).toList();
     }
 
     public void addMember(UUID teamId, UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         getActive(teamId, companyId);
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
@@ -101,7 +101,7 @@ public class TeamService {
     }
 
     public void removeMember(UUID teamId, UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         getActive(teamId, companyId);
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
@@ -115,7 +115,7 @@ public class TeamService {
 
     @Auditable(entity = "Team", action = AuditLog.AuditAction.UPDATE)
     public TeamDto.Response update(UUID id, TeamDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Team team = getActive(id, companyId);
         if (request.getLeadEmployeeId() != null) {
             employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(request.getLeadEmployeeId(), companyId)
@@ -129,7 +129,7 @@ public class TeamService {
 
     @Auditable(entity = "Team", action = AuditLog.AuditAction.DELETE)
     public void deactivate(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Team team = getActive(id, companyId);
         long count = teamRepository.countActiveEmployeesByTeamId(id);
         if (count > 0) {

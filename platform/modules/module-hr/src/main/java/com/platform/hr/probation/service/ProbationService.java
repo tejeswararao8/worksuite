@@ -55,7 +55,7 @@ public class ProbationService {
 
     @Transactional(readOnly = true)
     public ProbationDto.Response findByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return probationRepository
             .findByEmployeeIdAndStatusAndIsActiveTrue(employeeId, ProbationStatus.IN_PROGRESS)
             .map(this::toResponse)
@@ -64,7 +64,7 @@ public class ProbationService {
 
     @Transactional(readOnly = true)
     public PagedResponse<ProbationDto.Response> findAll(ProbationStatus status, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (status != null) {
             return PagedResponse.of(
                 probationRepository.findByCompanyIdAndStatusAndIsActiveTrue(companyId, status, pageable)
@@ -76,7 +76,7 @@ public class ProbationService {
 
     @Auditable(entity = "Probation", action = AuditLog.AuditAction.UPDATE)
     public ProbationDto.Response confirm(UUID probationId, ProbationDto.ConfirmRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Probation probation = getActive(probationId, companyId);
         validateInProgress(probation);
 
@@ -107,7 +107,7 @@ public class ProbationService {
 
     @Auditable(entity = "Probation", action = AuditLog.AuditAction.UPDATE)
     public ProbationDto.Response extend(UUID probationId, ProbationDto.ExtendRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Probation probation = getActive(probationId, companyId);
         validateInProgress(probation);
 
@@ -137,7 +137,7 @@ public class ProbationService {
 
     @Auditable(entity = "Probation", action = AuditLog.AuditAction.UPDATE)
     public ProbationDto.Response reject(UUID probationId, ProbationDto.RejectRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Probation probation = getActive(probationId, companyId);
         validateInProgress(probation);
 

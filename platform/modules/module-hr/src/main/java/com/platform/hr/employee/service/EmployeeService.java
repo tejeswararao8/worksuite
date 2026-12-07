@@ -43,7 +43,7 @@ public class EmployeeService {
 
     @Auditable(entity = "Employee", action = AuditLog.AuditAction.CREATE)
     public EmployeeDto.Response create(EmployeeDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (employeeRepository.existsByEmailAndCompanyId(request.getEmail(), companyId)) {
             throw PlatformException.conflict("Employee with email already exists: " + request.getEmail());
         }
@@ -65,7 +65,7 @@ public class EmployeeService {
 
     @Transactional(readOnly = true)
     public EmployeeDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .map(employeeMapper::toResponse)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
@@ -75,7 +75,7 @@ public class EmployeeService {
     public PagedResponse<EmployeeDto.Response> search(String query, UUID departmentId,
                                                        UUID branchId, EmploymentStatus status,
                                                        Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(
             employeeRepository.findAll(
                 EmployeeSpecification.filter(companyId, query, departmentId, branchId, status), pageable
@@ -85,7 +85,7 @@ public class EmployeeService {
 
     @Auditable(entity = "Employee", action = AuditLog.AuditAction.UPDATE)
     public EmployeeDto.Response update(UUID id, EmployeeDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
         employeeMapper.updateEntity(request, employee);
@@ -93,7 +93,7 @@ public class EmployeeService {
     }
 
     public EmployeeDto.Response uploadPhoto(UUID id, MultipartFile file) throws IOException {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
         String path;
@@ -108,7 +108,7 @@ public class EmployeeService {
 
     @Auditable(entity = "Employee", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
         employee.setIsActive(false);

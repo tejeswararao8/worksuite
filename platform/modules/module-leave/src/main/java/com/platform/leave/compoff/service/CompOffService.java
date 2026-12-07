@@ -36,7 +36,7 @@ public class CompOffService {
 
     @Transactional
     public CompOffDto request(UUID employeeId, CompOffDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         double days = dto.getHoursWorked() >= OVERTIME_THRESHOLD_HOURS ? 1.0 : 0.5;
 
@@ -55,7 +55,7 @@ public class CompOffService {
 
     @Transactional
     public CompOffDto approve(UUID id, UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         CompOffRequest req = compOffRepo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Comp-off request"));
 
@@ -74,7 +74,7 @@ public class CompOffService {
 
     @Transactional
     public CompOffDto reject(UUID id, String remarks) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         CompOffRequest req = compOffRepo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Comp-off request"));
 
@@ -87,13 +87,13 @@ public class CompOffService {
     }
 
     public List<CompOffDto> getMyRequests(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return compOffRepo.findByEmployeeIdAndCompanyId(employeeId, companyId)
                 .stream().map(this::toDto).collect(Collectors.toList());
     }
 
     public List<CompOffDto> getPending() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return compOffRepo.findByCompanyIdAndStatus(companyId, CompOffStatus.PENDING)
                 .stream().map(this::toDto).collect(Collectors.toList());
     }

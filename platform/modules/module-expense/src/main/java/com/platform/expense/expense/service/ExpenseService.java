@@ -31,7 +31,7 @@ public class ExpenseService {
 
     @Auditable(entity = "Expense", action = AuditLog.AuditAction.CREATE)
     public ExpenseDto.Response create(ExpenseDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         String categoryName = categoryRepository.findByIdAndCompanyIdAndIsActiveTrue(req.getCategoryId(), companyId)
             .map(c -> c.getName())
             .orElseThrow(() -> PlatformException.notFound("ExpenseCategory"));
@@ -47,19 +47,19 @@ public class ExpenseService {
 
     @Transactional(readOnly = true)
     public PagedResponse<ExpenseDto.Response> myExpenses(UUID employeeId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId, pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<ExpenseDto.Response> pendingApprovals(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByCompanyIdAndStatusAndIsActiveTrue(companyId, ExpenseStatus.PENDING, pageable).map(this::toResponse));
     }
 
     @Auditable(entity = "Expense", action = AuditLog.AuditAction.UPDATE)
     public ExpenseDto.Response approve(UUID id, UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Expense expense = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Expense"));
         if (expense.getStatus() != ExpenseStatus.PENDING)
@@ -77,7 +77,7 @@ public class ExpenseService {
 
     @Auditable(entity = "Expense", action = AuditLog.AuditAction.UPDATE)
     public ExpenseDto.Response reject(UUID id, ExpenseDto.RejectRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Expense expense = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Expense"));
         expense.setStatus(ExpenseStatus.REJECTED);
@@ -92,7 +92,7 @@ public class ExpenseService {
 
     @Auditable(entity = "Expense", action = AuditLog.AuditAction.UPDATE)
     public ExpenseDto.Response markReimbursed(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Expense expense = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Expense"));
         if (expense.getStatus() != ExpenseStatus.APPROVED)

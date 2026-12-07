@@ -22,7 +22,7 @@ public class WorkflowDefinitionService {
 
     @Transactional
     public DefinitionResponse create(DefinitionRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         if (repo.findByCompanyIdAndEntityType(companyId, req.getEntityType()).isPresent())
             throw PlatformException.conflict("Workflow already defined for entity type: " + req.getEntityType());
@@ -47,7 +47,7 @@ public class WorkflowDefinitionService {
 
     @Transactional
     public DefinitionResponse update(UUID id, DefinitionRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         WorkflowDefinition def = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Workflow definition"));
 
@@ -63,12 +63,12 @@ public class WorkflowDefinitionService {
     }
 
     public List<DefinitionResponse> listAll() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repo.findByCompanyId(companyId).stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     public DefinitionResponse getByEntityType(String entityType) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repo.findByCompanyIdAndEntityType(companyId, entityType)
                 .map(this::toResponse)
                 .orElseThrow(() -> PlatformException.notFound("Workflow for entity type: " + entityType));
@@ -76,7 +76,7 @@ public class WorkflowDefinitionService {
 
     @Transactional
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         WorkflowDefinition def = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Workflow definition"));
         repo.delete(def);

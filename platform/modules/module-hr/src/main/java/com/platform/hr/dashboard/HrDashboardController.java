@@ -48,7 +48,7 @@ public class HrDashboardController {
     @PreAuthorize("hasAnyAuthority('EMPLOYEE_READ')")
     @Operation(summary = "Get HR dashboard statistics")
     public ResponseEntity<ApiResponse<DashboardStats>> getStats() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LocalDate today = LocalDate.now();
         LocalDate thirtyDaysLater = today.plusDays(30);
 

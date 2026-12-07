@@ -42,7 +42,7 @@ public class AssetService {
 
     @Auditable(entity = "Asset", action = AuditLog.AuditAction.CREATE)
     public AssetDto.Response create(AssetDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         int seq = assetRepository.findMaxAssetCodeSequence(companyId) + 1;
         String assetCode = String.format("AST%05d", seq);
 
@@ -60,26 +60,26 @@ public class AssetService {
 
     @Transactional(readOnly = true)
     public AssetDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return toResponse(getActive(id, companyId));
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<AssetDto.Response> search(String query, AssetStatus status, AssetType assetType, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(assetRepository.search(companyId, query, status, assetType, pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public List<AssetDto.Response> findByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return assetRepository.findByAssignedToEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toResponse).toList();
     }
 
     @Auditable(entity = "Asset", action = AuditLog.AuditAction.UPDATE)
     public AssetDto.Response assign(UUID assetId, AssetDto.AssignRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Asset asset = getActive(assetId, companyId);
 
         if (asset.getStatus() != AssetStatus.AVAILABLE)
@@ -108,7 +108,7 @@ public class AssetService {
 
     @Auditable(entity = "Asset", action = AuditLog.AuditAction.UPDATE)
     public AssetDto.Response returnAsset(UUID assetId, AssetDto.ReturnRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Asset asset = getActive(assetId, companyId);
 
         if (asset.getStatus() != AssetStatus.ASSIGNED)
@@ -130,7 +130,7 @@ public class AssetService {
 
     @Auditable(entity = "Asset", action = AuditLog.AuditAction.UPDATE)
     public AssetDto.Response sendToRepair(UUID assetId, AssetDto.RepairRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Asset asset = getActive(assetId, companyId);
 
         if (asset.getStatus() == AssetStatus.ASSIGNED)
@@ -146,7 +146,7 @@ public class AssetService {
 
     @Auditable(entity = "Asset", action = AuditLog.AuditAction.UPDATE)
     public AssetDto.Response markRepaired(UUID assetId, String notes) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Asset asset = getActive(assetId, companyId);
 
         if (asset.getStatus() != AssetStatus.IN_REPAIR)
@@ -159,7 +159,7 @@ public class AssetService {
 
     @Auditable(entity = "Asset", action = AuditLog.AuditAction.UPDATE)
     public AssetDto.Response update(UUID id, AssetDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Asset asset = getActive(id, companyId);
         if (request.getName() != null)          asset.setName(request.getName());
         if (request.getSerialNumber() != null)  asset.setSerialNumber(request.getSerialNumber());
@@ -175,7 +175,7 @@ public class AssetService {
 
     @Auditable(entity = "Asset", action = AuditLog.AuditAction.DELETE)
     public void retire(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Asset asset = getActive(id, companyId);
         if (asset.getStatus() == AssetStatus.ASSIGNED)
             throw PlatformException.badRequest("Cannot retire an assigned asset. Return it first.");
@@ -187,7 +187,7 @@ public class AssetService {
 
     @Transactional(readOnly = true)
     public List<AssetDto.HistoryResponse> getHistory(UUID assetId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         getActive(assetId, companyId); // verify ownership
         return historyRepository.findByAssetIdOrderByEventAtDesc(assetId)
             .stream().map(h -> AssetDto.HistoryResponse.builder()

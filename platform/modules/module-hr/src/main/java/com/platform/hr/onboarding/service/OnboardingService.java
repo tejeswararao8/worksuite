@@ -65,7 +65,7 @@ public class OnboardingService {
 
     @Auditable(entity = "OnboardingTask", action = AuditLog.AuditAction.CREATE)
     public OnboardingDto.Response addTask(UUID employeeId, OnboardingDto.CreateTaskRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
 
         OnboardingChecklist task = OnboardingChecklist.builder()
@@ -87,7 +87,7 @@ public class OnboardingService {
 
     @Transactional(readOnly = true)
     public List<OnboardingDto.Response> findByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
         return onboardingRepository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toResponse).toList();
@@ -95,7 +95,7 @@ public class OnboardingService {
 
     @Transactional(readOnly = true)
     public List<OnboardingDto.Response> findMyAssignedTasks() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         UUID userId = com.platform.security.user.UserPrincipal.currentUserId();
         return onboardingRepository.findByAssignedToAndCompanyIdAndIsActiveTrue(userId, companyId)
             .stream().map(this::toResponse).toList();
@@ -103,7 +103,7 @@ public class OnboardingService {
 
     @Transactional(readOnly = true)
     public OnboardingDto.ProgressResponse getProgress(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
 
         long total = onboardingRepository.countByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId);
@@ -128,7 +128,7 @@ public class OnboardingService {
 
     @Auditable(entity = "OnboardingTask", action = AuditLog.AuditAction.UPDATE)
     public OnboardingDto.Response completeTask(UUID taskId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         OnboardingChecklist task = onboardingRepository.findByIdAndCompanyIdAndIsActiveTrue(taskId, companyId)
             .orElseThrow(() -> PlatformException.notFound("OnboardingTask"));
         task.setStatus(TaskStatus.COMPLETED);
@@ -138,7 +138,7 @@ public class OnboardingService {
 
     @Auditable(entity = "OnboardingTask", action = AuditLog.AuditAction.UPDATE)
     public OnboardingDto.Response updateTask(UUID taskId, OnboardingDto.UpdateTaskRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         OnboardingChecklist task = onboardingRepository.findByIdAndCompanyIdAndIsActiveTrue(taskId, companyId)
             .orElseThrow(() -> PlatformException.notFound("OnboardingTask"));
         if (request.getTaskName() != null) task.setTaskName(request.getTaskName());

@@ -38,7 +38,7 @@ public class SkillService {
 
     @Auditable(entity = "EmployeeSkill", action = AuditLog.AuditAction.CREATE)
     public SkillDto.SkillResponse addSkill(UUID employeeId, SkillDto.CreateSkillRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
 
         EmployeeSkill skill = EmployeeSkill.builder()
@@ -54,21 +54,21 @@ public class SkillService {
 
     @Transactional(readOnly = true)
     public List<SkillDto.SkillResponse> findSkillsByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return skillRepository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toSkillResponse).toList();
     }
 
     @Transactional(readOnly = true)
     public List<SkillDto.SkillResponse> searchBySkillName(String skillName) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return skillRepository.findBySkillName(companyId, skillName)
             .stream().map(this::toSkillResponse).toList();
     }
 
     @Auditable(entity = "EmployeeSkill", action = AuditLog.AuditAction.UPDATE)
     public SkillDto.SkillResponse updateSkill(UUID employeeId, UUID skillId, SkillDto.UpdateSkillRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         EmployeeSkill skill = skillRepository.findByIdAndCompanyIdAndIsActiveTrue(skillId, companyId)
             .orElseThrow(() -> PlatformException.notFound("Skill"));
         if (!skill.getEmployeeId().equals(employeeId)) {
@@ -83,7 +83,7 @@ public class SkillService {
 
     @Auditable(entity = "EmployeeSkill", action = AuditLog.AuditAction.DELETE)
     public void deleteSkill(UUID employeeId, UUID skillId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         EmployeeSkill skill = skillRepository.findByIdAndCompanyIdAndIsActiveTrue(skillId, companyId)
             .orElseThrow(() -> PlatformException.notFound("Skill"));
         if (!skill.getEmployeeId().equals(employeeId)) {
@@ -97,7 +97,7 @@ public class SkillService {
 
     @Auditable(entity = "EmployeeCertification", action = AuditLog.AuditAction.CREATE)
     public SkillDto.CertificationResponse addCertification(UUID employeeId, SkillDto.CreateCertificationRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         validateEmployee(employeeId, companyId);
 
         EmployeeCertification cert = EmployeeCertification.builder()
@@ -114,7 +114,7 @@ public class SkillService {
 
     @Transactional(readOnly = true)
     public List<SkillDto.CertificationResponse> findCertificationsByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return certificationRepository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toCertResponse).toList();
     }
@@ -122,7 +122,7 @@ public class SkillService {
     @Auditable(entity = "EmployeeCertification", action = AuditLog.AuditAction.UPDATE)
     public SkillDto.CertificationResponse updateCertification(UUID employeeId, UUID certId,
                                                                SkillDto.UpdateCertificationRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         EmployeeCertification cert = certificationRepository.findByIdAndCompanyIdAndIsActiveTrue(certId, companyId)
             .orElseThrow(() -> PlatformException.notFound("Certification"));
         if (!cert.getEmployeeId().equals(employeeId)) {
@@ -138,7 +138,7 @@ public class SkillService {
 
     @Auditable(entity = "EmployeeCertification", action = AuditLog.AuditAction.DELETE)
     public void deleteCertification(UUID employeeId, UUID certId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         EmployeeCertification cert = certificationRepository.findByIdAndCompanyIdAndIsActiveTrue(certId, companyId)
             .orElseThrow(() -> PlatformException.notFound("Certification"));
         if (!cert.getEmployeeId().equals(employeeId)) {

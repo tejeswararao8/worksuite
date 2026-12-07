@@ -27,7 +27,7 @@ public class OrgDocumentService {
 
     @Auditable(entity = "OrgDocument", action = AuditLog.AuditAction.CREATE)
     public OrgDocumentDto.Response upload(OrgDocumentDto.UploadRequest req, MultipartFile file, UUID uploadedBy) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         try {
             String filePath = storageService.store(file, companyId.toString(), "org-documents", companyId.toString());
             OrgDocument doc = OrgDocument.builder()
@@ -50,7 +50,7 @@ public class OrgDocumentService {
     }
 
     public PagedResponse<OrgDocumentDto.Response> list(DocumentCategory category, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         var page = category != null
             ? repository.findByCompanyIdAndCategoryAndIsActiveTrue(companyId, category, pageable)
             : repository.findByCompanyIdAndIsActiveTrue(companyId, pageable);
@@ -78,7 +78,7 @@ public class OrgDocumentService {
     private OrgDocument findActive(UUID id) {
         return repository.findById(id)
             .filter(d -> Boolean.TRUE.equals(d.getIsActive())
-                && d.getCompanyId().equals(TenantContext.getTenantId()))
+                && d.getCompanyId().equals(TenantContext.requireTenantId()))
             .orElseThrow(() -> PlatformException.notFound("Document not found"));
     }
 

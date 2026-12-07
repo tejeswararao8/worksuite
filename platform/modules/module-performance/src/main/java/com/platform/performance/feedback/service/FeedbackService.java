@@ -33,7 +33,7 @@ public class FeedbackService {
 
     @Auditable(entity = "FeedbackCycle", action = AuditLog.AuditAction.CREATE)
     public FeedbackDto.CycleResponse createCycle(FeedbackDto.CreateCycleRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         FeedbackCycle cycle = FeedbackCycle.builder()
             .name(req.getName()).cycleYear(req.getCycleYear())
             .startDate(req.getStartDate()).endDate(req.getEndDate())
@@ -45,13 +45,13 @@ public class FeedbackService {
 
     @Transactional(readOnly = true)
     public PagedResponse<FeedbackDto.CycleResponse> listCycles(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(cycleRepository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toCycleResponse));
     }
 
     @Auditable(entity = "FeedbackRequest", action = AuditLog.AuditAction.CREATE)
     public List<FeedbackDto.Response> assignReviewers(FeedbackDto.AssignReviewersRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         cycleRepository.findByIdAndCompanyId(req.getCycleId(), companyId)
             .orElseThrow(() -> PlatformException.notFound("FeedbackCycle"));
 
@@ -80,7 +80,7 @@ public class FeedbackService {
 
     @Auditable(entity = "FeedbackRequest", action = AuditLog.AuditAction.UPDATE)
     public FeedbackDto.Response submitFeedback(UUID requestId, FeedbackDto.SubmitFeedbackRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         FeedbackRequest fr = requestRepository.findByIdAndCompanyId(requestId, companyId)
             .orElseThrow(() -> PlatformException.notFound("FeedbackRequest"));
         if (fr.getStatus() == FeedbackStatus.SUBMITTED)
@@ -95,7 +95,7 @@ public class FeedbackService {
 
     @Transactional(readOnly = true)
     public FeedbackDto.SummaryResponse getSummary(UUID cycleId, UUID subjectId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         FeedbackCycle cycle = cycleRepository.findByIdAndCompanyId(cycleId, companyId)
             .orElseThrow(() -> PlatformException.notFound("FeedbackCycle"));
         List<FeedbackDto.Response> feedbacks = requestRepository
@@ -113,7 +113,7 @@ public class FeedbackService {
 
     @Transactional(readOnly = true)
     public List<FeedbackDto.Response> myPendingFeedbacks(UUID reviewerId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return requestRepository.findByReviewerIdAndCompanyIdAndIsActiveTrue(reviewerId, companyId)
             .stream().filter(f -> f.getStatus() == FeedbackStatus.PENDING).map(this::toResponse).toList();
     }

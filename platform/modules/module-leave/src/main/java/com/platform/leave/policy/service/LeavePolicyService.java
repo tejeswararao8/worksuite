@@ -23,7 +23,7 @@ public class LeavePolicyService {
 
     @Auditable(entity = "LeavePolicy", action = AuditLog.AuditAction.CREATE)
     public LeavePolicyDto.Response create(LeavePolicyDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (Boolean.TRUE.equals(req.getIsDefault())) clearDefault(companyId);
 
         LeavePolicy policy = LeavePolicy.builder()
@@ -48,13 +48,13 @@ public class LeavePolicyService {
 
     @Transactional(readOnly = true)
     public List<LeavePolicyDto.Response> list() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndIsActiveTrue(companyId).stream().map(this::toResponse).toList();
     }
 
     @Transactional(readOnly = true)
     public LeavePolicyDto.Response getDefault() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndIsDefaultTrue(companyId)
             .map(this::toResponse)
             .orElseThrow(() -> PlatformException.notFound("Default leave policy"));
@@ -62,7 +62,7 @@ public class LeavePolicyService {
 
     @Auditable(entity = "LeavePolicy", action = AuditLog.AuditAction.UPDATE)
     public LeavePolicyDto.Response update(UUID id, LeavePolicyDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LeavePolicy policy = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("LeavePolicy"));
         if (Boolean.TRUE.equals(req.getIsDefault())) clearDefault(companyId);

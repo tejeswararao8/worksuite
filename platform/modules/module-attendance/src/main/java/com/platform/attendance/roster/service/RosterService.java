@@ -36,7 +36,7 @@ public class RosterService {
 
     @Auditable(entity = "ShiftRoster", action = AuditLog.AuditAction.CREATE)
     public RosterDto.RosterResponse assign(RosterDto.AssignRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         ShiftRoster roster = rosterRepository
             .findByEmployeeIdAndRosterDateAndCompanyId(req.getEmployeeId(), req.getRosterDate(), companyId)
             .orElse(ShiftRoster.builder().employeeId(req.getEmployeeId()).rosterDate(req.getRosterDate()).build());
@@ -52,7 +52,7 @@ public class RosterService {
 
     @Auditable(entity = "ShiftRoster", action = AuditLog.AuditAction.CREATE)
     public List<RosterDto.RosterResponse> bulkAssign(RosterDto.BulkAssignRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<RosterDto.RosterResponse> results = new ArrayList<>();
         LocalDate weekStart = req.getWeekStartDate().with(java.time.DayOfWeek.MONDAY);
 
@@ -78,7 +78,7 @@ public class RosterService {
 
     @Transactional(readOnly = true)
     public List<RosterDto.RosterResponse> getWeekRoster(LocalDate weekStartDate) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LocalDate weekStart = weekStartDate.with(java.time.DayOfWeek.MONDAY);
         return rosterRepository.findByCompanyIdAndWeekStartDate(companyId, weekStart)
             .stream().map(this::toRosterResponse).toList();
@@ -86,14 +86,14 @@ public class RosterService {
 
     @Transactional(readOnly = true)
     public List<RosterDto.RosterResponse> getEmployeeRoster(UUID employeeId, LocalDate from, LocalDate to) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return rosterRepository.findByEmployeeIdAndCompanyIdAndRosterDateBetween(employeeId, companyId, from, to)
             .stream().map(this::toRosterResponse).toList();
     }
 
     @Auditable(entity = "ShiftSwapRequest", action = AuditLog.AuditAction.CREATE)
     public RosterDto.SwapResponse requestSwap(RosterDto.SwapRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         UUID requesterId = UserPrincipal.currentUserId();
 
         ShiftSwapRequest swap = ShiftSwapRequest.builder()
@@ -115,7 +115,7 @@ public class RosterService {
 
     @Auditable(entity = "ShiftSwapRequest", action = AuditLog.AuditAction.UPDATE)
     public RosterDto.SwapResponse approveSwap(UUID swapId, RosterDto.SwapApprovalRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         ShiftSwapRequest swap = swapRepository.findByIdAndCompanyId(swapId, companyId)
             .orElseThrow(() -> PlatformException.notFound("ShiftSwapRequest"));
         swap.setStatus(req.getStatus());

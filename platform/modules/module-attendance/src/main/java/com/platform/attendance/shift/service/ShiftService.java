@@ -20,13 +20,13 @@ public class ShiftService {
     private final ShiftRepository repo;
 
     public List<ShiftDto> getAll() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repo.findByCompanyId(companyId).stream().map(this::toDto).collect(Collectors.toList());
     }
 
     @Transactional
     public ShiftDto create(ShiftDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (repo.existsByCodeAndCompanyId(dto.getCode(), companyId))
             throw PlatformException.conflict("Shift code already exists");
 
@@ -43,7 +43,7 @@ public class ShiftService {
 
     @Transactional
     public ShiftDto update(UUID id, ShiftDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Shift shift = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Shift"));
         shift.setName(dto.getName());
@@ -57,7 +57,7 @@ public class ShiftService {
 
     @Transactional
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Shift shift = repo.findByIdAndCompanyId(id, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Shift"));
         repo.delete(shift);

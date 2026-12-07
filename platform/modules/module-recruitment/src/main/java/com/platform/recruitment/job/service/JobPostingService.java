@@ -25,7 +25,7 @@ public class JobPostingService {
 
     @Auditable(entity = "JobPosting", action = AuditLog.AuditAction.CREATE)
     public JobPostingDto.Response create(JobPostingDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         JobPosting job = JobPosting.builder()
             .title(req.getTitle()).description(req.getDescription())
             .departmentId(req.getDepartmentId()).branchId(req.getBranchId())
@@ -41,13 +41,13 @@ public class JobPostingService {
 
     @Transactional(readOnly = true)
     public PagedResponse<JobPostingDto.Response> list(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public JobPostingDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .map(this::toResponse)
             .orElseThrow(() -> PlatformException.notFound("JobPosting"));
@@ -55,7 +55,7 @@ public class JobPostingService {
 
     @Auditable(entity = "JobPosting", action = AuditLog.AuditAction.UPDATE)
     public JobPostingDto.Response publish(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         JobPosting job = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("JobPosting"));
         job.setStatus(JobStatus.PUBLISHED);
@@ -65,7 +65,7 @@ public class JobPostingService {
 
     @Auditable(entity = "JobPosting", action = AuditLog.AuditAction.UPDATE)
     public JobPostingDto.Response close(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         JobPosting job = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("JobPosting"));
         job.setStatus(JobStatus.CLOSED);
@@ -74,7 +74,7 @@ public class JobPostingService {
 
     @Auditable(entity = "JobPosting", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         JobPosting job = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("JobPosting"));
         job.setIsActive(false);

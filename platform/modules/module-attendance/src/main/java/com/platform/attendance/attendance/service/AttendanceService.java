@@ -35,7 +35,7 @@ public class AttendanceService {
 
     @Transactional
     public AttendanceLogDto clockIn(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LocalDate today = LocalDate.now();
 
         // Reuse a row that already exists for today (for example one marked by HR without a clock-in time)
@@ -57,7 +57,7 @@ public class AttendanceService {
 
     @Transactional
     public AttendanceLogDto clockOut(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LocalDate today = LocalDate.now();
         AttendanceLog log = repo.findByEmployeeIdAndDateAndCompanyId(employeeId, today, companyId)
                 .orElseThrow(() -> PlatformException.badRequest("You have not clocked in today"));
@@ -73,7 +73,7 @@ public class AttendanceService {
     }
 
     public AttendanceLogDto getToday(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repo.findByEmployeeIdAndDateAndCompanyId(employeeId, LocalDate.now(), companyId)
                 .map(this::toDto)
                 .orElse(null);
@@ -82,7 +82,7 @@ public class AttendanceService {
     public List<AttendanceLogDto> getMonthly(UUID employeeId, int year, int month) {
         if (month < 1 || month > 12) throw PlatformException.badRequest("Month must be between 1 and 12");
         if (year < 2000 || year > 2100) throw PlatformException.badRequest("Year is out of range");
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         LocalDate from = LocalDate.of(year, month, 1);
         LocalDate to   = from.withDayOfMonth(from.lengthOfMonth());
         return repo.findByEmployeeIdAndCompanyIdAndDateBetween(employeeId, companyId, from, to)
@@ -92,7 +92,7 @@ public class AttendanceService {
     /** Paged history for one employee, newest first, with optional date range and status filters. */
     public PagedResponse<AttendanceLogDto> getHistory(UUID employeeId, LocalDate from, LocalDate to,
                                                       AttendanceLog.AttendanceStatus status, int page, int size) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (from != null && to != null) {
             if (to.isBefore(from)) throw PlatformException.badRequest("'to' date cannot be before 'from' date");
             if (ChronoUnit.DAYS.between(from, to) > MAX_HISTORY_DAYS)
@@ -115,7 +115,7 @@ public class AttendanceService {
     /** HR-only manual mark for any employee in the tenant (the controller enforces the role). */
     @Transactional
     public AttendanceLogDto markManual(UUID employeeId, AttendanceLogDto dto) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (dto.getDate() == null) throw PlatformException.badRequest("Date is required");
         if (dto.getStatus() == null) throw PlatformException.badRequest("Status is required");
         if (dto.getClockIn() != null && dto.getClockOut() != null && dto.getClockOut().isBefore(dto.getClockIn()))

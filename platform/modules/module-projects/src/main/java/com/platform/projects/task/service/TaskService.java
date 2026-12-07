@@ -27,7 +27,7 @@ public class TaskService {
 
     @Auditable(entity = "Task", action = AuditLog.AuditAction.CREATE)
     public TaskDto.Response create(TaskDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Task task = Task.builder()
             .projectId(req.getProjectId()).parentTaskId(req.getParentTaskId())
             .title(req.getTitle()).description(req.getDescription())
@@ -52,13 +52,13 @@ public class TaskService {
 
     @Transactional(readOnly = true)
     public PagedResponse<TaskDto.Response> listByProject(UUID projectId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByProjectIdAndCompanyIdAndIsActiveTrue(projectId, companyId, pageable).map(this::toResponse));
     }
 
     @Auditable(entity = "Task", action = AuditLog.AuditAction.UPDATE)
     public TaskDto.Response updateStatus(UUID id, TaskDto.UpdateStatusRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Task task = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Task"));
         task.setStatus(req.getStatus());
@@ -67,7 +67,7 @@ public class TaskService {
 
     @Auditable(entity = "Task", action = AuditLog.AuditAction.UPDATE)
     public TaskDto.Response logHours(UUID id, TaskDto.LogHoursRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Task task = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Task"));
         task.setLoggedHours((task.getLoggedHours() != null ? task.getLoggedHours() : 0) + req.getHours());
@@ -76,7 +76,7 @@ public class TaskService {
 
     @Auditable(entity = "Task", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Task task = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Task"));
         task.setIsActive(false);

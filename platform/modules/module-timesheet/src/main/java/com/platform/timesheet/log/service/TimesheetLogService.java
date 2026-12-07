@@ -27,7 +27,7 @@ public class TimesheetLogService {
 
     @Auditable(entity = "TimesheetLog", action = AuditLog.AuditAction.CREATE)
     public TimesheetLogDto.Response log(TimesheetLogDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetLog log = TimesheetLog.builder()
             .employeeId(req.getEmployeeId()).projectId(req.getProjectId())
             .taskId(req.getTaskId()).logDate(req.getLogDate())
@@ -40,19 +40,19 @@ public class TimesheetLogService {
 
     @Transactional(readOnly = true)
     public List<TimesheetLogDto.Response> getByWeek(UUID employeeId, LocalDate from, LocalDate to) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByEmployeeIdAndCompanyIdAndLogDateBetweenAndIsActiveTrue(employeeId, companyId, from, to)
             .stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<TimesheetLogDto.Response> listByEmployee(UUID employeeId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId, pageable).map(this::toResponse));
     }
 
     public TimesheetLogDto.Response submit(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetLog log = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("TimesheetLog"));
         log.setStatus(LogStatus.SUBMITTED);
@@ -60,7 +60,7 @@ public class TimesheetLogService {
     }
 
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetLog log = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("TimesheetLog"));
         if (log.getStatus() != LogStatus.DRAFT)

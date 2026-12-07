@@ -28,7 +28,7 @@ public class InterviewService {
 
     @Auditable(entity = "Interview", action = AuditLog.AuditAction.CREATE)
     public InterviewDto.Response schedule(InterviewDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Interview interview = Interview.builder()
             .applicationId(req.getApplicationId()).interviewerId(req.getInterviewerId())
             .scheduledAt(req.getScheduledAt()).durationMinutes(req.getDurationMinutes())
@@ -47,14 +47,14 @@ public class InterviewService {
 
     @Transactional(readOnly = true)
     public List<InterviewDto.Response> listByApplication(UUID applicationId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByApplicationIdAndCompanyId(applicationId, companyId)
             .stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     @Auditable(entity = "Interview", action = AuditLog.AuditAction.UPDATE)
     public InterviewDto.Response submitFeedback(UUID id, InterviewDto.FeedbackRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Interview interview = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Interview"));
         interview.setFeedback(req.getFeedback());
@@ -66,7 +66,7 @@ public class InterviewService {
 
     @Auditable(entity = "Interview", action = AuditLog.AuditAction.UPDATE)
     public InterviewDto.Response cancel(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Interview interview = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Interview"));
         interview.setStatus(InterviewStatus.CANCELLED);

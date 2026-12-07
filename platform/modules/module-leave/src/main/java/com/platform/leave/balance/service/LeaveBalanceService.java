@@ -28,7 +28,7 @@ public class LeaveBalanceService {
     private final LeaveBalanceAdjustmentRepository adjustmentRepo;
 
     public List<LeaveBalanceDto> getMyBalance(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         int year = LocalDate.now().getYear();
         return repo.findByEmployeeIdAndCompanyIdAndYear(employeeId, companyId, year)
                 .stream().map(this::toDto).collect(Collectors.toList());
@@ -40,7 +40,7 @@ public class LeaveBalanceService {
      */
     @Transactional
     public LeaveBalanceDto adjust(UUID employeeId, UUID adjustedBy, LeaveBalanceAdjustmentRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (req.getLeaveTypeId() == null || req.getDeltaDays() == null || req.getDeltaDays() == 0)
             throw PlatformException.badRequest("Leave type and a non-zero adjustment are required");
         if (req.getReason() == null || req.getReason().isBlank())
@@ -64,7 +64,7 @@ public class LeaveBalanceService {
     /** Called when a new employee joins — seeds their leave balances for the year */
     @Transactional
     public void initializeForEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         int year = LocalDate.now().getYear();
         List<LeaveType> types = leaveTypeRepo.findByCompanyId(companyId);
 

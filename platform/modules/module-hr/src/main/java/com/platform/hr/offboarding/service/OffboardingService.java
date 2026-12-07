@@ -54,7 +54,7 @@ public class OffboardingService {
 
     @Auditable(entity = "Offboarding", action = AuditLog.AuditAction.CREATE)
     public OffboardingDto.ProgressResponse initiate(OffboardingDto.InitiateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(request.getEmployeeId(), companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
 
@@ -94,14 +94,14 @@ public class OffboardingService {
 
     @Transactional(readOnly = true)
     public List<OffboardingDto.Response> findByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return offboardingRepository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toResponse).toList();
     }
 
     @Transactional(readOnly = true)
     public List<OffboardingDto.Response> findMyAssignedTasks() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         UUID userId = com.platform.security.user.UserPrincipal.currentUserId();
         return offboardingRepository.findByAssignedToAndCompanyIdAndIsActiveTrue(userId, companyId)
             .stream().map(this::toResponse).toList();
@@ -109,7 +109,7 @@ public class OffboardingService {
 
     @Auditable(entity = "OffboardingTask", action = AuditLog.AuditAction.UPDATE)
     public OffboardingDto.Response completeTask(UUID taskId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         OffboardingChecklist task = offboardingRepository.findByIdAndCompanyIdAndIsActiveTrue(taskId, companyId)
             .orElseThrow(() -> PlatformException.notFound("OffboardingTask"));
         task.setStatus(TaskStatus.COMPLETED);
@@ -119,7 +119,7 @@ public class OffboardingService {
 
     @Auditable(entity = "OffboardingTask", action = AuditLog.AuditAction.CREATE)
     public OffboardingDto.Response addTask(UUID employeeId, OffboardingDto.CreateTaskRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         OffboardingChecklist task = OffboardingChecklist.builder()
             .employeeId(employeeId)
             .taskName(request.getTaskName())

@@ -40,7 +40,7 @@ public class PromotionService {
 
     @Auditable(entity = "Promotion", action = AuditLog.AuditAction.CREATE)
     public PromotionDto.Response create(PromotionDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(request.getEmployeeId(), companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
 
@@ -93,7 +93,7 @@ public class PromotionService {
 
     @Transactional(readOnly = true)
     public PagedResponse<PromotionDto.Response> findAll(PromotionStatus status, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (status != null) {
             return PagedResponse.of(promotionRepository
                 .findByCompanyIdAndStatusAndIsActiveTrue(companyId, status, pageable)
@@ -105,7 +105,7 @@ public class PromotionService {
 
     @Transactional(readOnly = true)
     public PagedResponse<PromotionDto.Response> findByEmployee(UUID employeeId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(promotionRepository
             .findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId, pageable)
             .map(this::enrichResponse));
@@ -113,7 +113,7 @@ public class PromotionService {
 
     @Auditable(entity = "Promotion", action = AuditLog.AuditAction.UPDATE)
     public PromotionDto.Response approve(UUID id, PromotionDto.ApproveRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Promotion promotion = getActive(id, companyId);
 
         if (promotion.getStatus() != PromotionStatus.PENDING) {
@@ -145,7 +145,7 @@ public class PromotionService {
 
     @Auditable(entity = "Promotion", action = AuditLog.AuditAction.UPDATE)
     public PromotionDto.Response reject(UUID id, PromotionDto.RejectRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Promotion promotion = getActive(id, companyId);
 
         if (promotion.getStatus() != PromotionStatus.PENDING) {

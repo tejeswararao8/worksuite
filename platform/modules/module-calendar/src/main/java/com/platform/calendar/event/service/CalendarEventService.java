@@ -25,7 +25,7 @@ public class CalendarEventService {
 
     public CalendarEventDto.Response create(CalendarEventDto.CreateRequest req, UUID creatorId,
                                              String creatorName, String creatorEmail) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         CalendarEvent event = CalendarEvent.builder()
             .title(req.getTitle()).description(req.getDescription())
             .eventDate(req.getEventDate()).endDate(req.getEndDate())
@@ -52,20 +52,20 @@ public class CalendarEventService {
 
     @Transactional(readOnly = true)
     public List<CalendarEventDto.Response> getByDateRange(LocalDate from, LocalDate to) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndDateRange(companyId, from, to)
             .stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     @Transactional(readOnly = true)
     public List<CalendarEventDto.Response> getHolidays() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndEventTypeAndIsActiveTrue(companyId, CalendarEvent.EventType.HOLIDAY)
             .stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         CalendarEvent event = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("CalendarEvent"));
         event.setIsActive(false);

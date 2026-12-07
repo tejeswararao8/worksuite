@@ -28,7 +28,7 @@ public class AppraisalService {
 
     @Auditable(entity = "Appraisal", action = AuditLog.AuditAction.CREATE)
     public AppraisalDto.Response create(AppraisalDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (repository.existsByEmployeeIdAndCompanyIdAndCycleYearAndCycleType(req.getEmployeeId(), companyId, req.getCycleYear(), req.getCycleType()))
             throw PlatformException.conflict("Appraisal already exists for this cycle");
         Appraisal appraisal = Appraisal.builder()
@@ -49,13 +49,13 @@ public class AppraisalService {
 
     @Transactional(readOnly = true)
     public PagedResponse<AppraisalDto.Response> list(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toResponse));
     }
 
     @Auditable(entity = "Appraisal", action = AuditLog.AuditAction.UPDATE)
     public AppraisalDto.Response submitSelfReview(UUID id, AppraisalDto.SelfReviewRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Appraisal a = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Appraisal"));
         if (a.getStatus() != AppraisalStatus.PENDING)
@@ -73,7 +73,7 @@ public class AppraisalService {
 
     @Auditable(entity = "Appraisal", action = AuditLog.AuditAction.UPDATE)
     public AppraisalDto.Response submitManagerReview(UUID id, AppraisalDto.ManagerReviewRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Appraisal a = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("Appraisal"));
         a.setManagerRating(req.getManagerRating());

@@ -23,7 +23,7 @@ public class AttendancePolicyService {
 
     @Auditable(entity = "AttendancePolicy", action = AuditLog.AuditAction.CREATE)
     public AttendancePolicyDto.Response create(AttendancePolicyDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (Boolean.TRUE.equals(req.getIsDefault())) clearDefault(companyId);
 
         AttendancePolicy policy = AttendancePolicy.builder()
@@ -48,13 +48,13 @@ public class AttendancePolicyService {
 
     @Transactional(readOnly = true)
     public List<AttendancePolicyDto.Response> list() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndIsActiveTrue(companyId).stream().map(this::toResponse).toList();
     }
 
     @Transactional(readOnly = true)
     public AttendancePolicyDto.Response getDefault() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndIsDefaultTrue(companyId)
             .map(this::toResponse)
             .orElseThrow(() -> PlatformException.notFound("Default attendance policy"));
@@ -62,7 +62,7 @@ public class AttendancePolicyService {
 
     @Auditable(entity = "AttendancePolicy", action = AuditLog.AuditAction.UPDATE)
     public AttendancePolicyDto.Response update(UUID id, AttendancePolicyDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         AttendancePolicy policy = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("AttendancePolicy"));
         if (Boolean.TRUE.equals(req.getIsDefault())) clearDefault(companyId);

@@ -1,0 +1,9 @@
+# Dev seed credentials — LOCAL DEVELOPMENT ONLY
+# This file is gitignored. Never commit real passwords.
+# Copy this to dev-seed.properties and fill in values.
+# Used only when spring.profiles.active=dev
+
+seed.password.admin=Admin@1234
+seed.password.hr=HrAdmin@1234
+seed.password.manager=Manager@1234
+seed.password.employee=Employee@1234

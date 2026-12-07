@@ -36,7 +36,7 @@ public class OvertimeService {
 
     @Auditable(entity = "OvertimeRequest", action = AuditLog.AuditAction.CREATE)
     public OvertimeDto.Response create(OvertimeDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         long minutes = ChronoUnit.MINUTES.between(req.getStartTime(), req.getEndTime());
         if (minutes <= 0) throw PlatformException.badRequest("End time must be after start time");
 
@@ -56,20 +56,20 @@ public class OvertimeService {
 
     @Transactional(readOnly = true)
     public PagedResponse<OvertimeDto.Response> list(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(repository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toResponse));
     }
 
     @Transactional(readOnly = true)
     public List<OvertimeDto.Response> listByEmployee(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
             .stream().map(this::toResponse).toList();
     }
 
     @Auditable(entity = "OvertimeRequest", action = AuditLog.AuditAction.UPDATE)
     public OvertimeDto.Response approve(UUID id, OvertimeDto.ApprovalRequest req, UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         OvertimeRequest ot = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("OvertimeRequest"));
         if (ot.getStatus() != OvertimeStatus.PENDING)

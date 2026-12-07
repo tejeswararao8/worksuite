@@ -28,7 +28,7 @@ public class OkrService {
 
     @Auditable(entity = "Objective", action = AuditLog.AuditAction.CREATE)
     public OkrDto.ObjectiveResponse createObjective(OkrDto.CreateObjectiveRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Objective obj = Objective.builder()
             .ownerId(req.getOwnerId()).title(req.getTitle()).description(req.getDescription())
             .level(req.getLevel()).cycleYear(req.getCycleYear()).cycleQuarter(req.getCycleQuarter())
@@ -42,20 +42,20 @@ public class OkrService {
 
     @Transactional(readOnly = true)
     public PagedResponse<OkrDto.ObjectiveResponse> list(Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(objectiveRepository.findByCompanyIdAndIsActiveTrue(companyId, pageable).map(this::toObjectiveResponse));
     }
 
     @Transactional(readOnly = true)
     public List<OkrDto.ObjectiveResponse> listByOwner(UUID ownerId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return objectiveRepository.findByOwnerIdAndCompanyIdAndIsActiveTrue(ownerId, companyId)
             .stream().map(this::toObjectiveResponse).toList();
     }
 
     @Auditable(entity = "KeyResult", action = AuditLog.AuditAction.CREATE)
     public OkrDto.KeyResultResponse addKeyResult(UUID objectiveId, OkrDto.CreateKeyResultRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         objectiveRepository.findByIdAndCompanyId(objectiveId, companyId)
             .orElseThrow(() -> PlatformException.notFound("Objective"));
         KeyResult kr = KeyResult.builder()
@@ -71,7 +71,7 @@ public class OkrService {
 
     @Auditable(entity = "KeyResult", action = AuditLog.AuditAction.UPDATE)
     public OkrDto.ObjectiveResponse updateKeyResultProgress(UUID keyResultId, OkrDto.UpdateProgressRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         KeyResult kr = keyResultRepository.findByIdAndCompanyId(keyResultId, companyId)
             .orElseThrow(() -> PlatformException.notFound("KeyResult"));
 

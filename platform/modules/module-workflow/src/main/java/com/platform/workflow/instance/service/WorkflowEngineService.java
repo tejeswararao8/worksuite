@@ -35,7 +35,7 @@ public class WorkflowEngineService {
      */
     @Transactional
     public InstanceResponse startWorkflow(String entityType, UUID entityId, UUID initiatedBy) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         WorkflowDefinition def = definitionRepo.findByCompanyIdAndEntityType(companyId, entityType)
                 .orElseThrow(() -> PlatformException.notFound("No workflow defined for: " + entityType));
@@ -65,7 +65,7 @@ public class WorkflowEngineService {
 
     @Transactional
     public InstanceResponse approve(UUID instanceId, UUID approverId, ActionRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         WorkflowInstance instance = instanceRepo.findByIdAndCompanyId(instanceId, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Workflow instance"));
 
@@ -108,7 +108,7 @@ public class WorkflowEngineService {
 
     @Transactional
     public InstanceResponse reject(UUID instanceId, UUID approverId, ActionRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         WorkflowInstance instance = instanceRepo.findByIdAndCompanyId(instanceId, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Workflow instance"));
 
@@ -136,7 +136,7 @@ public class WorkflowEngineService {
 
     @Transactional
     public InstanceResponse delegate(UUID instanceId, UUID approverId, ActionRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         WorkflowInstance instance = instanceRepo.findByIdAndCompanyId(instanceId, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Workflow instance"));
 
@@ -171,7 +171,7 @@ public class WorkflowEngineService {
     }
 
     public List<InstanceResponse> getMyPendingApprovals(UUID approverId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return approvalRepo.findByApproverIdAndStatus(approverId, ApprovalStatus.PENDING)
                 .stream()
                 .map(a -> instanceRepo.findById(a.getInstance().getId()).orElse(null))

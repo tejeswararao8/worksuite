@@ -50,6 +50,12 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(ex.getStatus()).body(ApiResponse.error(ex.getMessage()));
     }
 
+    /** Missing companyId claim in JWT — tenant context was never set. */
+    @ExceptionHandler(com.platform.tenancy.TenantException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTenantException(com.platform.tenancy.TenantException ex) {
+        log.warn("Tenant context missing: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ApiResponse.error("Authentication required: " + ex.getMessage()));
+    }
     /** An unmapped URL is a 404, not a server error. */
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiResponse<Void>> handleNoResource(NoResourceFoundException ex) {

@@ -33,7 +33,7 @@ public class DesignationService {
 
     @Auditable(entity = "Designation", action = AuditLog.AuditAction.CREATE)
     public DesignationDto.Response create(DesignationDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         if (designationRepository.existsByTitleAndCompanyId(request.getTitle(), companyId)) {
             throw PlatformException.conflict("Designation already exists: " + request.getTitle());
@@ -49,13 +49,13 @@ public class DesignationService {
 
     @Transactional(readOnly = true)
     public DesignationDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return enrichResponse(getActive(id, companyId));
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<DesignationDto.Response> search(String query, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(
             designationRepository.search(companyId, query, pageable).map(this::enrichResponse)
         );
@@ -63,7 +63,7 @@ public class DesignationService {
 
     @Transactional(readOnly = true)
     public List<DesignationDto.Summary> findAll() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         String cacheKey = CACHE_PREFIX + companyId + ":all";
 
         @SuppressWarnings("unchecked")
@@ -80,7 +80,7 @@ public class DesignationService {
 
     @Auditable(entity = "Designation", action = AuditLog.AuditAction.UPDATE)
     public DesignationDto.Response update(UUID id, DesignationDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Designation designation = getActive(id, companyId);
         designationMapper.updateEntity(request, designation);
         Designation saved = designationRepository.save(designation);
@@ -90,7 +90,7 @@ public class DesignationService {
 
     @Auditable(entity = "Designation", action = AuditLog.AuditAction.DELETE)
     public void deactivate(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Designation designation = getActive(id, companyId);
 
         long count = designationRepository.countActiveEmployeesByDesignationId(id);

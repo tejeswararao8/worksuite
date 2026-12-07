@@ -199,7 +199,7 @@ public class SelfServiceController {
     // ------------------------------------------------------------------ helpers
 
     private Employee load(UUID employeeId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(employeeId, companyId)
                 .orElseThrow(() -> PlatformException.notFound("Employee profile"));
     }

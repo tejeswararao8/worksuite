@@ -48,7 +48,7 @@ public class TransferService {
 
     @Auditable(entity = "Transfer", action = AuditLog.AuditAction.CREATE)
     public TransferDto.Response create(TransferDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Employee employee = employeeRepository.findByIdAndCompanyIdAndIsActiveTrue(request.getEmployeeId(), companyId)
             .orElseThrow(() -> PlatformException.notFound("Employee"));
 
@@ -90,7 +90,7 @@ public class TransferService {
 
     @Transactional(readOnly = true)
     public PagedResponse<TransferDto.Response> findAll(TransferStatus status, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         if (status != null) {
             return PagedResponse.of(transferRepository
                 .findByCompanyIdAndStatusAndIsActiveTrue(companyId, status, pageable)
@@ -102,7 +102,7 @@ public class TransferService {
 
     @Transactional(readOnly = true)
     public PagedResponse<TransferDto.Response> findByEmployee(UUID employeeId, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(transferRepository
             .findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId, pageable)
             .map(this::enrichResponse));
@@ -110,13 +110,13 @@ public class TransferService {
 
     @Transactional(readOnly = true)
     public TransferDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return enrichResponse(getActive(id, companyId));
     }
 
     @Auditable(entity = "Transfer", action = AuditLog.AuditAction.UPDATE)
     public TransferDto.Response approve(UUID id, TransferDto.ApproveRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Transfer transfer = getActive(id, companyId);
 
         if (transfer.getStatus() != TransferStatus.PENDING) {
@@ -148,7 +148,7 @@ public class TransferService {
 
     @Auditable(entity = "Transfer", action = AuditLog.AuditAction.UPDATE)
     public TransferDto.Response reject(UUID id, TransferDto.RejectRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Transfer transfer = getActive(id, companyId);
 
         if (transfer.getStatus() != TransferStatus.PENDING) {

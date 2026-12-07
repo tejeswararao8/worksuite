@@ -33,7 +33,7 @@ public class BranchService {
 
     @Auditable(entity = "Branch", action = AuditLog.AuditAction.CREATE)
     public BranchDto.Response create(BranchDto.CreateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
 
         if (branchRepository.existsByCodeAndCompanyId(request.getCode(), companyId)) {
             throw PlatformException.conflict("Branch code already exists: " + request.getCode());
@@ -53,14 +53,14 @@ public class BranchService {
 
     @Transactional(readOnly = true)
     public BranchDto.Response findById(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Branch branch = getActive(id, companyId);
         return toResponseWithCount(branch);
     }
 
     @Transactional(readOnly = true)
     public PagedResponse<BranchDto.Response> search(String query, Pageable pageable) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return PagedResponse.of(
             branchRepository.search(companyId, query, pageable)
                 .map(this::toResponseWithCount)
@@ -69,7 +69,7 @@ public class BranchService {
 
     @Transactional(readOnly = true)
     public List<BranchDto.Summary> findAll() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         String cacheKey = CACHE_PREFIX + companyId + ":all";
 
         @SuppressWarnings("unchecked")
@@ -86,7 +86,7 @@ public class BranchService {
 
     @Auditable(entity = "Branch", action = AuditLog.AuditAction.UPDATE)
     public BranchDto.Response update(UUID id, BranchDto.UpdateRequest request) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Branch branch = getActive(id, companyId);
 
         branchMapper.updateEntity(request, branch);
@@ -98,7 +98,7 @@ public class BranchService {
 
     @Auditable(entity = "Branch", action = AuditLog.AuditAction.DELETE)
     public void deactivate(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         Branch branch = getActive(id, companyId);
 
         long employeeCount = branchRepository.countActiveEmployeesByBranchId(id);

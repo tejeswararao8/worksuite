@@ -23,7 +23,7 @@ public class ExpenseCategoryService {
 
     @Auditable(entity = "ExpenseCategory", action = AuditLog.AuditAction.CREATE)
     public ExpenseCategoryDto.Response create(ExpenseCategoryDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         ExpenseCategory category = ExpenseCategory.builder()
             .name(req.getName()).description(req.getDescription())
             .maxAmountPerClaim(req.getMaxAmountPerClaim())
@@ -35,14 +35,14 @@ public class ExpenseCategoryService {
 
     @Transactional(readOnly = true)
     public List<ExpenseCategoryDto.Response> listAll() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return repository.findByCompanyIdAndIsActiveTrue(companyId)
             .stream().map(this::toResponse).collect(Collectors.toList());
     }
 
     @Auditable(entity = "ExpenseCategory", action = AuditLog.AuditAction.UPDATE)
     public ExpenseCategoryDto.Response update(UUID id, ExpenseCategoryDto.CreateRequest req) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         ExpenseCategory category = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("ExpenseCategory"));
         category.setName(req.getName());
@@ -54,7 +54,7 @@ public class ExpenseCategoryService {
 
     @Auditable(entity = "ExpenseCategory", action = AuditLog.AuditAction.DELETE)
     public void delete(UUID id) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         ExpenseCategory category = repository.findByIdAndCompanyIdAndIsActiveTrue(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("ExpenseCategory"));
         category.setIsActive(false);

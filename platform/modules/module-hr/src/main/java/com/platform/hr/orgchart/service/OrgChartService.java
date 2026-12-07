@@ -23,7 +23,7 @@ public class OrgChartService {
     private final DepartmentRepository departmentRepository;
 
     public OrgChartDto.Node getTree() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Employee> all = employeeRepository.findByCompanyIdAndIsActiveTrue(companyId, org.springframework.data.domain.Pageable.unpaged()).getContent();
 
         Map<UUID, OrgChartDto.Node> nodeMap = all.stream()
@@ -44,7 +44,7 @@ public class OrgChartService {
     }
 
     public List<OrgChartDto.FlatNode> getFlat() {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         List<Employee> all = employeeRepository.findByCompanyIdAndIsActiveTrue(companyId, org.springframework.data.domain.Pageable.unpaged()).getContent();
         Map<UUID, String> nameMap = all.stream().collect(Collectors.toMap(Employee::getId, e -> e.getFirstName() + " " + e.getLastName()));
 
@@ -66,7 +66,7 @@ public class OrgChartService {
     }
 
     public List<OrgChartDto.FlatNode> getDirectReports(UUID managerId) {
-        UUID companyId = UUID.fromString(TenantContext.getTenantId());
+        UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         return employeeRepository.findByManagerIdAndCompanyIdAndIsActiveTrue(managerId, companyId)
             .stream().map(e -> {
                 OrgChartDto.FlatNode fn = new OrgChartDto.FlatNode();
