@@ -14,13 +14,13 @@ DECLARE
   t1 UUID := '00000000-0000-0000-0000-000000000001';
 
   -- Paste Keycloak user IDs here (Users → click user → ID field at top)
-  kc_platform_admin   UUID := 'REPLACE_WITH_KC_UUID_platform-admin';
-  kc_platform_hr      UUID := 'REPLACE_WITH_KC_UUID_platform-hr';
-  kc_platform_manager UUID := 'REPLACE_WITH_KC_UUID_platform-manager';
-  kc_platform_emp1    UUID := 'REPLACE_WITH_KC_UUID_platform-emp1';
-  kc_platform_emp2    UUID := 'REPLACE_WITH_KC_UUID_platform-emp2';
-  kc_platform_finance UUID := 'REPLACE_WITH_KC_UUID_platform-finance';
-  kc_platform_intern  UUID := 'REPLACE_WITH_KC_UUID_platform-intern';
+  kc_platform_admin   UUID := 'e41542f0-e935-4241-a1d8-efb181170ce3';
+  kc_platform_hr      UUID := '82dbb8bc-c687-4ccd-8b48-38636ae2ec00';
+  kc_platform_manager UUID := 'c7dd2164-69f9-4c35-b33f-f252829d1444';
+  kc_platform_emp1    UUID := '2c268d0e-2853-4bab-aa6f-ae5e2dbb7ee3';
+  kc_platform_emp2    UUID := '0ff51184-b2c6-4dd2-8aba-c66e78b78e92';
+  kc_platform_finance UUID := '2f208645-7585-4b23-a725-33422aa0c33b';
+  kc_platform_intern  UUID := '807e92bb-c7dd-47ce-9e80-19592fa21123';
 
   -- Org structure IDs (auto-generated)
   br_hq   UUID := gen_random_uuid();
@@ -125,13 +125,13 @@ DO $$
 DECLARE
   t2 UUID := '00000000-0000-0000-0000-000000000002';
 
-  kc_acme_admin   UUID := 'REPLACE_WITH_KC_UUID_acme-corp-admin';
-  kc_acme_hr      UUID := 'REPLACE_WITH_KC_UUID_acme-corp-hr';
-  kc_acme_manager UUID := 'REPLACE_WITH_KC_UUID_acme-corp-manager';
-  kc_acme_emp1    UUID := 'REPLACE_WITH_KC_UUID_acme-corp-emp1';
-  kc_acme_emp2    UUID := 'REPLACE_WITH_KC_UUID_acme-corp-emp2';
-  kc_acme_finance UUID := 'REPLACE_WITH_KC_UUID_acme-corp-finance';
-  kc_acme_intern  UUID := 'REPLACE_WITH_KC_UUID_acme-corp-intern';
+  kc_acme_admin   UUID := '9ff4a8fb-a156-4e03-8135-18eeaf3fbf31';
+  kc_acme_hr      UUID := '3476102e-f695-43c5-bd09-2d911a412c53';
+  kc_acme_manager UUID := '8e1c7eb7-3c6c-4023-a73a-10dd72d754aa';
+  kc_acme_emp1    UUID := '25771cda-d187-41a2-8d4f-eb559bf19646';
+  kc_acme_emp2    UUID := '7e80b23f-c97c-49ed-8f2d-d0f7e2586d92';
+  kc_acme_finance UUID := '679293b1-f091-4162-b60e-4eab10000147';
+  kc_acme_intern  UUID := '1ae635c4-dd69-4e98-bc08-cb7f258a42e2';
 
   br_hq   UUID;
   br_auh  UUID;
