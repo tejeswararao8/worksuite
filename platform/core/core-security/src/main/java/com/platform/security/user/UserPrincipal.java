@@ -61,10 +61,15 @@ public class UserPrincipal {
     }
 
     // ─────────────────────────────────────────────
-    // Check if current user has a specific role
+    // Check if current user has a specific role.
+    // Authorities are stored WITHOUT the ROLE_ prefix because
+    // SecurityConfig.jwtAuthenticationConverter() maps Keycloak
+    // realm_access.roles directly via SimpleGrantedAuthority(roleName).
+    // @PreAuthorize("hasAuthority('HR_ADMIN')") is the canonical check;
+    // this helper must match the same authority string.
     // ─────────────────────────────────────────────
     public static boolean hasRole(String role) {
-        return currentRoles().contains("ROLE_" + role);
+        return currentRoles().contains(role);
     }
 
     // ─────────────────────────────────────────────

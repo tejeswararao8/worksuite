@@ -12,7 +12,6 @@ public class TimesheetLogDto {
 
     @Data
     public static class CreateRequest {
-        @NotNull private UUID employeeId;
         private UUID projectId;
         private UUID taskId;
         @NotNull private LocalDate logDate;

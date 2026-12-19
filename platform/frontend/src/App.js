@@ -49,6 +49,7 @@ import OrgChartPage       from './pages/orgchart/OrgChartPage';
 import OkrPage            from './pages/okr/OkrPage';
 import PayrollPage        from './pages/payroll/PayrollPage';
 import PayslipsPage       from './pages/payroll/PayslipsPage';
+import ApprovalsPage     from './pages/approvals/ApprovalsPage';
 import WorkflowPage       from './pages/workflow/WorkflowPage';
 
 // Public website is code-split so the authenticated app bundle is unaffected.
@@ -123,6 +124,7 @@ function AppRoutes() {
                 <Route path="/okr"            element={<OkrPage />} />
                 <Route path="/payroll"        element={<PayrollPage />} />
                 <Route path="/payslips"       element={<PayslipsPage />} />
+                <Route path="/approvals"      element={<ApprovalsPage />} />
                 <Route path="/workflows"      element={<WorkflowPage />} />
                 <Route path="*"              element={<Navigate to={ROUTES.DASHBOARD} replace />} />
               </Routes>

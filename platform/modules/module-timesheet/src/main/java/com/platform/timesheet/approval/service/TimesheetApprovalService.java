@@ -10,6 +10,7 @@ import com.platform.timesheet.approval.entity.TimesheetApproval;
 import com.platform.timesheet.approval.entity.TimesheetApproval.ApprovalStatus;
 import com.platform.timesheet.approval.repository.TimesheetApprovalRepository;
 import com.platform.timesheet.log.repository.TimesheetLogRepository;
+import com.platform.security.EmployeeIdentityService;
 import com.platform.tenancy.TenantContext;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
@@ -26,39 +27,63 @@ public class TimesheetApprovalService {
     private final TimesheetApprovalRepository repository;
     private final TimesheetLogRepository logRepository;
     private final NotificationService notificationService;
+    private final EmployeeIdentityService identityService;
 
-    public TimesheetApprovalDto.Response submit(TimesheetApprovalDto.SubmitRequest req) {
+    /**
+     * Submit a weekly timesheet for approval.
+     * employeeId is resolved from the authenticated JWT by the controller — never from the request body.
+     */
+    public TimesheetApprovalDto.Response submit(UUID employeeId, TimesheetApprovalDto.SubmitRequest req) {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
-        if (repository.findByEmployeeIdAndCompanyIdAndWeekStartDate(req.getEmployeeId(), companyId, req.getWeekStartDate()).isPresent())
+        if (repository.findByEmployeeIdAndCompanyIdAndWeekStartDate(employeeId, companyId, req.getWeekStartDate()).isPresent())
             throw PlatformException.conflict("Timesheet already submitted for this week");
-        Double totalHours = logRepository.sumHoursByEmployeeAndDateRange(req.getEmployeeId(), companyId, req.getWeekStartDate(), req.getWeekEndDate());
+        Double totalHours = logRepository.sumHoursByEmployeeAndDateRange(
+                employeeId, companyId, req.getWeekStartDate(), req.getWeekEndDate());
         TimesheetApproval approval = TimesheetApproval.builder()
-            .employeeId(req.getEmployeeId()).weekStartDate(req.getWeekStartDate())
-            .weekEndDate(req.getWeekEndDate()).totalHours(totalHours != null ? totalHours : 0)
+            .employeeId(employeeId)
+            .weekStartDate(req.getWeekStartDate())
+            .weekEndDate(req.getWeekEndDate())
+            .totalHours(totalHours != null ? totalHours : 0)
             .status(ApprovalStatus.PENDING).build();
         approval.setCompanyId(companyId);
         return toResponse(repository.save(approval));
     }
 
     @Transactional(readOnly = true)
-    public PagedResponse<TimesheetApprovalDto.Response> pendingApprovals(Pageable pageable) {
+    public PagedResponse<TimesheetApprovalDto.Response> pendingApprovals(UUID approverEmployeeId, Pageable pageable) {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
-        return PagedResponse.of(repository.findByCompanyIdAndStatusAndIsActiveTrue(companyId, ApprovalStatus.PENDING, pageable).map(this::toResponse));
+        if (identityService.isHrAdmin() || identityService.isHrManager()) {
+            return PagedResponse.of(repository
+                    .findByCompanyIdAndStatusAndIsActiveTrue(companyId, ApprovalStatus.PENDING, pageable)
+                    .map(this::toResponse));
+        }
+        return PagedResponse.of(repository
+                .findPendingForManager(companyId, approverEmployeeId, pageable)
+                .map(this::toResponse));
     }
 
-    public TimesheetApprovalDto.Response review(UUID id, TimesheetApprovalDto.ReviewRequest req, UUID reviewerId) {
+    /**
+     * Approve or reject a timesheet.
+     * reviewerEmployeeId is the employee UUID of the approver (resolved from JWT by the controller),
+     * NOT the Keycloak subject UUID. This ensures approved_by references the employees table.
+     */
+    public TimesheetApprovalDto.Response review(UUID id, TimesheetApprovalDto.ReviewRequest req,
+                                                UUID reviewerEmployeeId) {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetApproval approval = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("TimesheetApproval"));
         approval.setStatus(req.getStatus());
         approval.setRemarks(req.getRemarks());
         if (req.getStatus() == ApprovalStatus.APPROVED) {
-            approval.setApprovedBy(reviewerId);
+            approval.setApprovedBy(reviewerEmployeeId);
             approval.setApprovedAt(LocalDate.now());
         }
         notificationService.send(NotificationRequest.builder()
-            .companyId(companyId).recipientId(approval.getEmployeeId())
-            .title("Timesheet " + req.getStatus()).message("Your timesheet for week " + approval.getWeekStartDate() + " has been " + req.getStatus().name().toLowerCase())
+            .companyId(companyId)
+            .recipientId(approval.getEmployeeId())
+            .title("Timesheet " + req.getStatus())
+            .message("Your timesheet for week " + approval.getWeekStartDate()
+                    + " has been " + req.getStatus().name().toLowerCase())
             .type(Notification.NotificationType.GENERAL)
             .referenceId(id.toString()).referenceType("TIMESHEET").build());
         return toResponse(repository.save(approval));

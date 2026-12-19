@@ -32,11 +32,18 @@ export function AuthProvider({ children }) {
 
     // Decode JWT to extract user info
     const payload = JSON.parse(atob(data.access_token.split('.')[1]));
+    // Store all roles so navigation and guards can check any of them.
+    // Filter out Keycloak internal roles (default-roles-*, offline_access, uma_authorization).
+    const allRoles = (payload.realm_access?.roles || []).filter(
+      (r) => !r.startsWith('default-roles') && r !== 'offline_access' && r !== 'uma_authorization'
+    );
     const userData = {
       userId:    payload.sub,
       companyId: payload.companyId,
       email:     payload.email,
-      role:      payload.realm_access?.roles?.[0],
+      roles:     allRoles,
+      // Keep singular `role` as the primary role for legacy code that reads it.
+      role:      allRoles[0] || null,
     };
     storageService.setUser(userData);
     setUser(userData);

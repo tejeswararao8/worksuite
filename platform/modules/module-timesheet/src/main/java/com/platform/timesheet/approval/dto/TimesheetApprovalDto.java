@@ -11,7 +11,6 @@ public class TimesheetApprovalDto {
 
     @Data
     public static class SubmitRequest {
-        @NotNull private UUID employeeId;
         @NotNull private LocalDate weekStartDate;
         @NotNull private LocalDate weekEndDate;
     }

@@ -82,10 +82,10 @@ public class RegularizationService {
         return toDto(reg);
     }
 
-    /** HR: all pending in the tenant. Others: pending requests of their direct reports. */
+    /** HR: all pending in the tenant. HR_MANAGER: all pending in the tenant. Others: pending requests of their direct reports. */
     public PagedResponse<RegularizationDto> getPending(UUID approverEmployeeId, int page, int size) {
         int s = Math.min(Math.max(size, 1), 100);
-        if (identity.isHrAdmin()) {
+        if (identity.isHrAdmin() || identity.isHrManager()) {
             return PagedResponse.of(repo.findByCompanyIdAndStatus(companyId(), Regularization.RegularizationStatus.PENDING,
                     PageRequest.of(Math.max(page, 0), s, Sort.by(Sort.Direction.DESC, "date"))).map(this::toDto));
         }

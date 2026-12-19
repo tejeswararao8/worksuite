@@ -441,6 +441,16 @@ export const encashmentApi = {
   markProcessed:(id)   => api.post(`/leave/encashments/${id}/process`),
 };
 
+// ─── Approvals Inbox ─────────────────────────────────────────────────────────
+export const approvalsApi = {
+  summary:    ()       => api.get('/approvals/inbox/summary'),
+  leave:      (params) => api.get('/approvals/inbox/leave',      { params }),
+  attendance: (params) => api.get('/approvals/inbox/attendance', { params }),
+  timesheet:  (params) => api.get('/approvals/inbox/timesheet',  { params }),
+  expense:    (params) => api.get('/approvals/inbox/expense',    { params }),
+  overtime:   (params) => api.get('/approvals/inbox/overtime',   { params }),
+};
+
 // ─── Analytics ────────────────────────────────────────────────────────────────
 export const analyticsApi = {
   kpiSummary:           ()        => api.get('/hr/reports/analytics/kpi-summary'),

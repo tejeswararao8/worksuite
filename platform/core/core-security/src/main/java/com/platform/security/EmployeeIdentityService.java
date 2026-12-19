@@ -7,6 +7,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -85,17 +86,30 @@ public class EmployeeIdentityService {
     }
 
     public boolean isHrAdmin() {
-        return UserPrincipal.currentRoles().contains("HR_ADMIN")
-                || UserPrincipal.currentRoles().contains("ROLE_HR_ADMIN");
+        return UserPrincipal.currentRoles().contains("HR_ADMIN");
     }
 
-    /** Allows HR admins and the employee's direct manager; everyone else gets 403. */
+    /** True when the current user has any of the supplied role names (no ROLE_ prefix). */
+    public boolean hasAnyRole(String... roles) {
+        Set<String> current = UserPrincipal.currentRoles();
+        for (String r : roles) {
+            if (current.contains(r)) return true;
+        }
+        return false;
+    }
+
+    /** True when the current user has the HR_MANAGER role. */
+    public boolean isHrManager() {
+        return UserPrincipal.currentRoles().contains("HR_MANAGER");
+    }
+
+    /** Allows HR admins, HR managers (tenant-wide), and the employee's direct manager; everyone else gets 403. */
     public void requireApproverFor(UUID employeeId) {
         UUID me = findCurrentEmployeeId().orElse(null);
         if (me != null && me.equals(employeeId)) {
             throw PlatformException.forbidden("You cannot approve or reject your own request");
         }
-        if (isHrAdmin()) return;
+        if (isHrAdmin() || isHrManager()) return;
         if (me == null || !isManagerOf(me, employeeId)) {
             throw PlatformException.forbidden("You are not authorised to access this employee's records");
         }

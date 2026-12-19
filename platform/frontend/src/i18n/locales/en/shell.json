@@ -61,7 +61,8 @@
     "workflows": "Workflow Engine",
     "roles": "Roles & Permissions",
     "audit": "Audit Logs",
-    "reports": "Reports"
+    "reports": "Reports",
+    "approvals": "Approvals Inbox"
   },
   "sidebar": {
     "main": "Main navigation",

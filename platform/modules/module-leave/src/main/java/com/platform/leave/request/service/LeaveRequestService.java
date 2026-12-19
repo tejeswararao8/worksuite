@@ -95,7 +95,7 @@ public class LeaveRequestService {
 
     public PagedResponse<LeaveRequestDto> getPendingApprovals(UUID approverEmployeeId, Pageable pageable) {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
-        var page = identity.isHrAdmin()
+        var page = (identity.isHrAdmin() || identity.isHrManager())
                 ? requestRepo.findByCompanyIdAndStatus(companyId, LeaveRequest.LeaveStatus.PENDING, pageable)
                 : requestRepo.findPendingForManager(companyId, approverEmployeeId, pageable);
         var names = identity.namesOf(page.getContent().stream().map(LeaveRequest::getEmployeeId).toList());

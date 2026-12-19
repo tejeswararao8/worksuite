@@ -25,13 +25,20 @@ public class TimesheetLogService {
 
     private final TimesheetLogRepository repository;
 
+    /**
+     * Log time for the authenticated employee.
+     * employeeId is resolved from the JWT by the controller — never from the request body.
+     */
     @Auditable(entity = "TimesheetLog", action = AuditLog.AuditAction.CREATE)
-    public TimesheetLogDto.Response log(TimesheetLogDto.CreateRequest req) {
+    public TimesheetLogDto.Response log(UUID employeeId, TimesheetLogDto.CreateRequest req) {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetLog log = TimesheetLog.builder()
-            .employeeId(req.getEmployeeId()).projectId(req.getProjectId())
-            .taskId(req.getTaskId()).logDate(req.getLogDate())
-            .hoursLogged(req.getHoursLogged()).description(req.getDescription())
+            .employeeId(employeeId)
+            .projectId(req.getProjectId())
+            .taskId(req.getTaskId())
+            .logDate(req.getLogDate())
+            .hoursLogged(req.getHoursLogged())
+            .description(req.getDescription())
             .workType(req.getWorkType() != null ? req.getWorkType() : TimesheetLog.WorkType.REGULAR)
             .status(LogStatus.DRAFT).build();
         log.setCompanyId(companyId);
@@ -51,18 +58,32 @@ public class TimesheetLogService {
         return PagedResponse.of(repository.findByEmployeeIdAndCompanyIdAndIsActiveTrue(employeeId, companyId, pageable).map(this::toResponse));
     }
 
-    public TimesheetLogDto.Response submit(UUID id) {
+    /**
+     * Submit a draft log for approval.
+     * callerEmployeeId must own the log; HR admins are not exempt — only the owner submits.
+     */
+    public TimesheetLogDto.Response submit(UUID id, UUID callerEmployeeId) {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetLog log = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("TimesheetLog"));
+        if (!log.getEmployeeId().equals(callerEmployeeId))
+            throw PlatformException.forbidden("You can only submit your own timesheet logs");
+        if (log.getStatus() != LogStatus.DRAFT)
+            throw PlatformException.badRequest("Only draft logs can be submitted");
         log.setStatus(LogStatus.SUBMITTED);
         return toResponse(repository.save(log));
     }
 
-    public void delete(UUID id) {
+    /**
+     * Delete a draft log.
+     * callerEmployeeId must own the log.
+     */
+    public void delete(UUID id, UUID callerEmployeeId) {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
         TimesheetLog log = repository.findByIdAndCompanyId(id, companyId)
             .orElseThrow(() -> PlatformException.notFound("TimesheetLog"));
+        if (!log.getEmployeeId().equals(callerEmployeeId))
+            throw PlatformException.forbidden("You can only delete your own timesheet logs");
         if (log.getStatus() != LogStatus.DRAFT)
             throw PlatformException.badRequest("Only draft logs can be deleted");
         log.setIsActive(false);
