@@ -64,7 +64,7 @@ public class ApprovalsInboxController {
         if (isHr) {
             return ApiResponse.success(jdbc.queryForList(
                 "SELECT lr.id, lr.employee_id, trim(concat(e.first_name,' ',e.last_name)) AS employee_name,"
-                + " lt.name AS leave_type, lr.from_date, lr.to_date, lr.total_days, lr.reason, lr.status, lr.created_at"
+                + " lt.name AS leave_type, lr.start_date, lr.end_date, lr.number_of_days, lr.reason, lr.status, lr.created_at"
                 + " FROM leave_requests lr JOIN employees e ON e.id=lr.employee_id"
                 + " JOIN leave_types lt ON lt.id=lr.leave_type_id"
                 + " WHERE lr.company_id=? AND lr.status='PENDING' ORDER BY lr.created_at ASC LIMIT ? OFFSET ?",
@@ -72,7 +72,7 @@ public class ApprovalsInboxController {
         }
         return ApiResponse.success(jdbc.queryForList(
             "SELECT lr.id, lr.employee_id, trim(concat(e.first_name,' ',e.last_name)) AS employee_name,"
-            + " lt.name AS leave_type, lr.from_date, lr.to_date, lr.total_days, lr.reason, lr.status, lr.created_at"
+            + " lt.name AS leave_type, lr.start_date, lr.end_date, lr.number_of_days, lr.reason, lr.status, lr.created_at"
             + " FROM leave_requests lr JOIN employees e ON e.id=lr.employee_id"
             + " JOIN leave_types lt ON lt.id=lr.leave_type_id"
             + " WHERE lr.company_id=? AND lr.status='PENDING' AND e.manager_id=?"
@@ -93,14 +93,14 @@ public class ApprovalsInboxController {
         if (isHr) {
             return ApiResponse.success(jdbc.queryForList(
                 "SELECT ar.id, ar.employee_id, trim(concat(e.first_name,' ',e.last_name)) AS employee_name,"
-                + " ar.date, ar.clock_in, ar.clock_out, ar.reason, ar.status, ar.created_at"
+                + " ar.date, ar.requested_clock_in, ar.requested_clock_out, ar.reason, ar.status, ar.created_at"
                 + " FROM attendance_regularizations ar JOIN employees e ON e.id=ar.employee_id"
                 + " WHERE ar.company_id=? AND ar.status='PENDING' ORDER BY ar.created_at ASC LIMIT ? OFFSET ?",
                 company, safeSize, offset));
         }
         return ApiResponse.success(jdbc.queryForList(
             "SELECT ar.id, ar.employee_id, trim(concat(e.first_name,' ',e.last_name)) AS employee_name,"
-            + " ar.date, ar.clock_in, ar.clock_out, ar.reason, ar.status, ar.created_at"
+            + " ar.date, ar.requested_clock_in, ar.requested_clock_out, ar.reason, ar.status, ar.created_at"
             + " FROM attendance_regularizations ar JOIN employees e ON e.id=ar.employee_id"
             + " WHERE ar.company_id=? AND ar.status='PENDING' AND e.manager_id=?"
             + " ORDER BY ar.created_at ASC LIMIT ? OFFSET ?",

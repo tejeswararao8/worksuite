@@ -45,7 +45,7 @@ public class HrDashboardController {
     private final AssetRepository assetRepository;
 
     @GetMapping("/stats")
-    @PreAuthorize("hasAnyAuthority('EMPLOYEE_READ')")
+    @PreAuthorize("hasAnyAuthority('HR_ADMIN', 'HR_MANAGER', 'EMPLOYEE_READ')")
     @Operation(summary = "Get HR dashboard statistics")
     public ResponseEntity<ApiResponse<DashboardStats>> getStats() {
         UUID companyId = UUID.fromString(TenantContext.requireTenantId());
