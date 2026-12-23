@@ -8,6 +8,7 @@ import AppLayout from './components/layout/AppLayout';
 import { ROUTES } from './constants/routes';
 
 import LoginPage          from './pages/auth/LoginPage';
+import AuthCallbackPage   from './pages/auth/AuthCallbackPage';
 import DashboardPage      from './pages/dashboard/DashboardPage';
 import EmployeesPage      from './pages/employees/EmployeesPage';
 import DepartmentsPage    from './pages/departments/DepartmentsPage';
@@ -75,6 +76,7 @@ function AppRoutes() {
       <Route path="/privacy" element={<LegalPage kind="privacy" />} />
       <Route path="/terms" element={<LegalPage kind="terms" />} />
       <Route path={ROUTES.LOGIN} element={<PublicShell><LoginPage /></PublicShell>} />
+      <Route path="/auth/callback" element={<AuthCallbackPage />} />
       <Route
         path="/*"
         element={

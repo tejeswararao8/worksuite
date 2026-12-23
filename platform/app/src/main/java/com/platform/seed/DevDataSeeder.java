@@ -491,22 +491,22 @@ public class DevDataSeeder implements CommandLineRunner {
     private void printAccountSummary() {
         log.info("");
         log.info("╔══════════════════════════════════════════════════════════════════════╗");
-        log.info("║  TEST ACCOUNTS (password in dev-seed.properties)                    ║");
+        log.info("║  TEST ACCOUNTS — passwords are in dev-seed.properties               ║");
         log.info("╠══════════════════════════════════════════════════════════════════════╣");
         log.info("║  TENANT: Platform Admin (00...001)                                  ║");
-        log.info("║  platform-admin@worksuite.test    role=HR_ADMIN     pw={}  ║", pwAdmin);
-        log.info("║  platform-hr@worksuite.test       role=HR_MANAGER   pw={}     ║", pwHr);
-        log.info("║  platform-manager@worksuite.test  role=MANAGER      pw={} ║", pwManager);
-        log.info("║  platform-emp1@worksuite.test     role=EMPLOYEE     pw={} ║", pwEmployee);
-        log.info("║  platform-emp2@worksuite.test     role=EMPLOYEE     pw={} ║", pwEmployee);
-        log.info("║  platform-finance@worksuite.test  role=FINANCE_ADMIN pw={} ║", pwEmployee);
-        log.info("║  platform-intern@worksuite.test   role=EMPLOYEE     pw={} ║", pwEmployee);
+        log.info("║  platform-admin@worksuite.test    role=HR_ADMIN                     ║");
+        log.info("║  platform-hr@worksuite.test       role=HR_MANAGER                  ║");
+        log.info("║  platform-manager@worksuite.test  role=MANAGER                     ║");
+        log.info("║  platform-emp1@worksuite.test     role=EMPLOYEE                    ║");
+        log.info("║  platform-emp2@worksuite.test     role=EMPLOYEE                    ║");
+        log.info("║  platform-finance@worksuite.test  role=FINANCE_ADMIN               ║");
+        log.info("║  platform-intern@worksuite.test   role=EMPLOYEE                    ║");
         log.info("╠══════════════════════════════════════════════════════════════════════╣");
         log.info("║  TENANT: Acme Corp (00...002)                                       ║");
-        log.info("║  acme-corp-admin@worksuite.test   role=HR_ADMIN     pw={}  ║", pwAdmin);
-        log.info("║  acme-corp-hr@worksuite.test      role=HR_MANAGER   pw={}     ║", pwHr);
-        log.info("║  acme-corp-manager@worksuite.test role=MANAGER      pw={} ║", pwManager);
-        log.info("║  acme-corp-emp1@worksuite.test    role=EMPLOYEE     pw={} ║", pwEmployee);
+        log.info("║  acme-corp-admin@worksuite.test   role=HR_ADMIN                     ║");
+        log.info("║  acme-corp-hr@worksuite.test      role=HR_MANAGER                  ║");
+        log.info("║  acme-corp-manager@worksuite.test role=MANAGER                     ║");
+        log.info("║  acme-corp-emp1@worksuite.test    role=EMPLOYEE                    ║");
         log.info("╚══════════════════════════════════════════════════════════════════════╝");
         log.info("");
     }

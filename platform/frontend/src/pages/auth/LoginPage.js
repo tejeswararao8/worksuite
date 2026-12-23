@@ -1,24 +1,24 @@
-import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
-import { toastError } from '../../utils/errorHandler';
-import { Button, Input } from '../../components/ui';
+import { Button } from '../../components/ui';
 import LanguageSwitcher from '../../components/ui/LanguageSwitcher';
-import { ROUTES } from '../../constants/routes';
 
 export default function LoginPage() {
   const { t } = useTranslation();
-  const { login } = useAuth();
-  const navigate = useNavigate();
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm();
+  const { initiateLogin } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const onSubmit = async (data) => {
+  const handleSignIn = async () => {
+    setError(null);
+    setLoading(true);
     try {
-      await login(data);
-      navigate(ROUTES.DASHBOARD, { replace: true });
+      await initiateLogin();
+      // Page redirects to Keycloak — code below this line does not run
     } catch (err) {
-      toastError(err);
+      setError(err.message || 'Failed to initiate login');
+      setLoading(false);
     }
   };
 
@@ -36,25 +36,20 @@ export default function LoginPage() {
           <p className="text-slate-500 text-sm mt-1">{t('auth.subtitle')}</p>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-          <Input
-            label={t('auth.email')}
-            type="email"
-            placeholder={t('auth.emailPlaceholder')}
-            error={errors.email?.message}
-            {...register('email', { required: t('common.required') })}
-          />
-          <Input
-            label={t('auth.password')}
-            type="password"
-            placeholder="••••••••"
-            error={errors.password?.message}
-            {...register('password', { required: t('common.required') })}
-          />
-          <Button type="submit" className="w-full justify-center" disabled={isSubmitting}>
-            {isSubmitting ? t('auth.signingIn') : t('auth.signIn')}
-          </Button>
-        </form>
+        {error && (
+          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
+            {error}
+          </div>
+        )}
+
+        <Button
+          type="button"
+          className="w-full justify-center"
+          disabled={loading}
+          onClick={handleSignIn}
+        >
+          {loading ? t('auth.signingIn') : t('auth.signIn')}
+        </Button>
       </div>
     </div>
   );

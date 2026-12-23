@@ -15,7 +15,12 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
+import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
+import org.springframework.security.oauth2.jwt.JwtIssuerValidator;
+import org.springframework.security.oauth2.jwt.JwtTimestampValidator;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -54,6 +59,10 @@ public class SecurityConfig implements WebMvcConfigurer {
 
     @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
     private String issuerUri;
+
+    // Expected audience claim — must match the Keycloak client ID configured as audience mapper
+    @Value("${spring.security.oauth2.resourceserver.jwt.audience:vve-backend}")
+    private String expectedAudience;
 
     private static final String[] PUBLIC_URLS = {
         "/api/v1/auth/**",
@@ -107,13 +116,34 @@ public class SecurityConfig implements WebMvcConfigurer {
 
     // ─────────────────────────────────────────────
     // JWT Decoder — validates Keycloak tokens
-    // Uses Keycloak's public key via JWKS endpoint
+    // Validates: signature, expiry, issuer, audience
     // ─────────────────────────────────────────────
     @Bean
     public JwtDecoder jwtDecoder() {
-        return NimbusJwtDecoder
+        NimbusJwtDecoder decoder = NimbusJwtDecoder
             .withJwkSetUri(issuerUri + "/protocol/openid-connect/certs")
             .build();
+
+        // Audience validator: rejects tokens not issued for this client
+        OAuth2TokenValidator<Jwt> audienceValidator = jwt -> {
+            List<String> audiences = jwt.getAudience();
+            if (audiences != null && audiences.contains(expectedAudience)) {
+                return OAuth2TokenValidatorResult.success();
+            }
+            return OAuth2TokenValidatorResult.failure(
+                new org.springframework.security.oauth2.core.OAuth2Error(
+                    "invalid_token",
+                    "Token audience does not include: " + expectedAudience,
+                    null));
+        };
+
+        OAuth2TokenValidator<Jwt> validators = new DelegatingOAuth2TokenValidator<>(
+            new JwtTimestampValidator(),
+            new JwtIssuerValidator(issuerUri),
+            audienceValidator
+        );
+        decoder.setJwtValidator(validators);
+        return decoder;
     }
 
     // ─────────────────────────────────────────────

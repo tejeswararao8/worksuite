@@ -1,48 +1,12 @@
 import api from './axios';
 
-// ─── Auth (Keycloak direct) ───────────────────────────────────────────────────
-// Allowlist of trusted Keycloak origins — prevents SSRF via env var manipulation
-const ALLOWED_KC_ORIGINS = ['http://localhost:8080', 'https://auth.yourdomain.com'];
-const KC_URL = process.env.REACT_APP_KC_URL || 'http://localhost:8080';
-const KC_REALM = process.env.REACT_APP_KC_REALM || 'vve-platform';
-
-if (!ALLOWED_KC_ORIGINS.includes(KC_URL)) {
-  throw new Error(`Untrusted Keycloak URL: ${KC_URL}`);
-}
-
-const KEYCLOAK_TOKEN_URL = `${KC_URL}/realms/${KC_REALM}/protocol/openid-connect/token`;
-const KC_CLIENT_ID = process.env.REACT_APP_KC_CLIENT_ID;
-const KC_CLIENT_SECRET = process.env.REACT_APP_KC_CLIENT_SECRET;
+// Auth delegated to authService.js (PKCE, no client secret)
+export { exchangeCode, refreshToken, KC_AUTH_URL, KC_LOGOUT_URL, KC_CLIENT_ID, KC_REDIRECT_URI } from './authService';
 
 export const authApi = {
-  login: ({ email, password }) => {
-    const params = new URLSearchParams();
-    params.append('grant_type', 'password');
-    params.append('client_id', KC_CLIENT_ID);
-    params.append('client_secret', KC_CLIENT_SECRET);
-    params.append('username', email);
-    params.append('password', password);
-    return import('axios').then(({ default: axios }) =>
-      axios.post(KEYCLOAK_TOKEN_URL, params, {
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      })
-    );
-  },
-  refresh: ({ refreshToken }) => {
-    const params = new URLSearchParams();
-    params.append('grant_type', 'refresh_token');
-    params.append('client_id', KC_CLIENT_ID);
-    params.append('client_secret', KC_CLIENT_SECRET);
-    params.append('refresh_token', refreshToken);
-    return import('axios').then(({ default: axios }) =>
-      axios.post(KEYCLOAK_TOKEN_URL, params, {
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      })
-    );
-  },
-  // Keycloak-backed: the backend verifies the current password and applies the realm policy.
   changePassword: (data) => api.post('/me/change-password', data),
 };
+
 
 // ─── Employee ─────────────────────────────────────────────────────────────────
 export const employeeApi = {

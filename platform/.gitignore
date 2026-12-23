@@ -4,3 +4,14 @@ app/.env
 
 # Runtime logs
 app/backend.log*
+
+# Tokens — never commit live tokens
+tmp_tok.txt
+*.tok
+*.token
+
+# Frontend secrets
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local

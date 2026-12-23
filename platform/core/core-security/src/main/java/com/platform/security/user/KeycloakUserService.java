@@ -21,19 +21,20 @@ import java.util.UUID;
 @Service
 public class KeycloakUserService {
 
-    @Value("${keycloak.auth-server-url:http://localhost:8080}")
+    @Value("${keycloak.auth-server-url}")
     private String keycloakUrl;
 
-    @Value("${keycloak.realm:vve-platform}")
+    @Value("${keycloak.realm}")
     private String realm;
 
     @Value("${keycloak.admin.client-id:admin-cli}")
     private String adminClientId;
 
-    @Value("${keycloak.admin.username:admin}")
+    @Value("${keycloak.admin.username}")
     private String adminUsername;
 
-    @Value("${keycloak.admin.password:admin123}")
+    // No default — must be supplied via environment variable KC_ADMIN_PASSWORD
+    @Value("${keycloak.admin.password}")
     private String adminPassword;
 
     private final RestTemplate restTemplate = new RestTemplate();

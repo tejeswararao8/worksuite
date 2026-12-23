@@ -1,5 +1,6 @@
 import axios from 'axios';
 import storageService from '../services/storageService';
+import { refreshToken } from './authService';
 
 // Custom event — AuthContext listens to this to trigger logout without coupling to router
 export const AUTH_LOGOUT_EVENT = 'hrms:auth:logout';
@@ -29,20 +30,15 @@ api.interceptors.response.use(
 
     if (error.response?.status === 401 && !original._retry) {
       original._retry = true;
-      const refreshToken = storageService.getRefreshToken();
-
-      if (refreshToken) {
+      const storedRefresh = storageService.getRefreshToken();
+      if (storedRefresh) {
         try {
-          const { data } = await axios.post(
-            `${API_BASE}/auth/refresh`,
-            { refreshToken }
-          );
-          const newToken = data.data.accessToken;
+          const { data } = await refreshToken({ refreshToken: storedRefresh });
+          const newToken = data.access_token;
           storageService.setAccessToken(newToken);
           original.headers.Authorization = `Bearer ${newToken}`;
           return api(original);
         } catch {
-          // Refresh failed — fire event so AuthContext can handle logout + redirect
           storageService.clear();
           window.dispatchEvent(new Event(AUTH_LOGOUT_EVENT));
         }
