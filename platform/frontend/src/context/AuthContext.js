@@ -29,7 +29,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => storageService.getUser());
 
   const logout = useCallback(() => {
-    const idToken = storageService.getAccessToken();
+    const idToken = storageService.getIdToken();
     storageService.clear();
     setUser(null);
     // End Keycloak session then redirect back to login
@@ -92,6 +92,7 @@ export function AuthProvider({ children }) {
 
     storageService.setAccessToken(data.access_token);
     storageService.setRefreshToken(data.refresh_token);
+    if (data.id_token) storageService.setIdToken(data.id_token);
 
     const userData = decodeUser(data.access_token);
     storageService.setUser(userData);

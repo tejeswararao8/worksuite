@@ -4,6 +4,7 @@
 const KEYS = {
   ACCESS_TOKEN:  'accessToken',
   REFRESH_TOKEN: 'refreshToken',
+  ID_TOKEN:      'idToken',
   USER:          'user',
   LANGUAGE:      'i18nextLng',
   SIDEBAR_COLLAPSED: 'ui.sidebarCollapsed',
@@ -15,6 +16,9 @@ const storageService = {
 
   getRefreshToken: () => localStorage.getItem(KEYS.REFRESH_TOKEN),
   setRefreshToken: (token) => localStorage.setItem(KEYS.REFRESH_TOKEN, token),
+
+  getIdToken:  () => localStorage.getItem(KEYS.ID_TOKEN),
+  setIdToken:  (token) => localStorage.setItem(KEYS.ID_TOKEN, token),
 
   getUser:  () => {
     const raw = localStorage.getItem(KEYS.USER);
